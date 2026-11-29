@@ -2075,10 +2075,12 @@ document.body.classList.add('d4');
    GRATIS: los 24 regalos son gratis.
    En las dos, un día que todavía no llega muestra un meme. */
 (function(){
-  // Una alumna que entró por /alumnas/ trae su acceso guardado: ve el modo
-  // alumnas. Sin acceso válido, la versión gratis de siempre.
+  // Modo alumnas sólo en /calendario/?alumnas (adonde manda /alumnas/) y con
+  // un acceso válido guardado. El link público /calendario/ siempre muestra la
+  // versión diaria, aunque ese navegador ya haya entrado como alumna.
   const VERSION = (function(){
     try {
+      if (!new URLSearchParams(location.search).has('alumnas')) return 'gratis';
       const t = localStorage.getItem('cym-alumna-acceso'); if (!t) return 'gratis';
       const b = t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
       const c = JSON.parse(atob(b + '==='.slice((b.length + 3) % 4)));

@@ -72,3 +72,15 @@ test('early access opens only gift one while preserving subsequent local release
   today = 0;
   assert.equal(context.window.diaDeHoy(), 1);
 });
+
+test('student mode needs the ?alumnas link as well as a valid token', () => {
+  const fn = html.slice(html.indexOf('  const VERSION = (function(){'), html.indexOf('  const VENTA ='));
+  const payload = Buffer.from(JSON.stringify({ aud: 'cym-advent-2026', scope: 'student', exp: Date.now() / 1000 + 3600 })).toString('base64url');
+  const run = search => {
+    const context = { location: { search }, localStorage: { getItem: () => payload + '.sig' }, atob: s => Buffer.from(s, 'base64').toString('binary'), URLSearchParams, JSON, Date };
+    vm.runInNewContext(fn + ';this.VERSION = VERSION;', context);
+    return context.VERSION;
+  };
+  assert.equal(run(''), 'gratis');
+  assert.equal(run('?alumnas'), 'alumnas');
+});
