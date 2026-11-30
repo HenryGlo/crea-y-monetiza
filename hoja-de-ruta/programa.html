@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programa · Crea y Monetiza Campus</title>
+<meta name="description" content="Programa del Campus de Crea y Monetiza: seis meses de acompañamiento para construir tu propio negocio como creadora con el equipo de Pieri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: cercana y segura, tuteo; Pieri en primera persona. Una sola acción: agendar la llamada.
+   IDEA: el universo del Campus: teclas, parches bordados, stickers y cuaderno.
+   PICTURE: el video de Pieri con la tecla "Clic para agendar"; equipo en cuaderno; capturas reales en collage.
+   COLOUR and TYPE: bandas planas vino, rosa, azul y lima; Outfit 800 para títulos con resaltado, Anton para cifras.
+   LAYOUT: secciones centradas de una idea, movimiento al entrar, carrusel de casos con flechas. */
+:root{
+  --vino:#500711;--vino2:#6a0e1c;--rosa:#F18BC4;--rosa-s:#fde3f0;--azul:#98B7FD;--azul-s:#e3ebff;
+  --lima:#F4F978;--lima-s:#fbfdd0;--blanco:#fff;--ink:#3a0810;--suave:#6b4a51;
+  --display:'Anton','Impact','Arial Narrow Bold',sans-serif;--body:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --h2:clamp(1.9rem,1.25rem + 2.3vw,3rem);--t:clamp(1.02rem,.97rem + .25vw,1.15rem);--sec:clamp(3.5rem,2.4rem + 3.6vw,6rem);
+  --sh:0 22px 48px -24px rgba(80,7,17,.5);color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--blanco);color:var(--ink);font:var(--t)/1.5 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-size:var(--h2);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+h3{font-weight:800;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:max(18px,4vw)}
+.sec{padding-block:var(--sec);position:relative;overflow:clip}
+.center{text-align:center;margin-inline:auto}
+.stack{display:flex;flex-direction:column;align-items:center;gap:clamp(1.2rem,2.4vw,1.8rem)}
+.lead{max-width:50ch;text-wrap:pretty}
+.mark{background:var(--lima);border-radius:.18em;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mark.rosa{background:var(--rosa)} .mark.azul{background:var(--azul)}
+.b-vino{background:var(--vino);color:var(--blanco)} .b-vino .lead{color:var(--rosa-s)}
+.b-rosa{background:var(--rosa)} .b-rosa-s{background:var(--rosa-s)} .b-azul{background:var(--azul)} .b-azul-s{background:var(--azul-s)} .b-lima{background:var(--lima)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:8px}
+
+/* movimiento */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.st{position:absolute;pointer-events:none;z-index:1;animation:flota 6.5s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(58,8,16,.22))}
+.st.b{animation-delay:-2.5s}.st.c{animation-delay:-4.5s}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes bob{0%,100%{transform:rotate(var(--r,8deg)) translateY(0)}50%{transform:rotate(var(--r,8deg)) translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes popin{from{opacity:0;transform:scale(.94) translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,249,120,.65)}50%{box-shadow:0 0 0 16px rgba(244,249,120,0)}}
+
+/* botones: la tecla + el botón */
+.cta{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center}
+.cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.key{display:block;width:112px;flex:none;transition:transform .15s,filter .2s;filter:drop-shadow(0 14px 14px rgba(80,7,17,.32))}
+.tarde{visibility:hidden}
+.tarde.on{visibility:visible}
+.key:hover{transform:translateY(-3px) rotate(-3deg)}
+.key:active{transform:translateY(5px);filter:drop-shadow(0 4px 4px rgba(80,7,17,.32))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:56px;padding:1.05em 1.9em;border-radius:999px;border:0;cursor:pointer;
+  background:var(--vino);color:var(--blanco);font:700 1.08rem/1 var(--body);text-decoration:none;transition:background .18s,transform .18s}
+.btn:hover{background:var(--vino2);transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:1.05em;height:1.05em}
+.b-vino .btn{background:var(--lima);color:var(--vino)} .b-vino .btn:hover{background:var(--rosa)}
+.cta small{font-size:.92rem;color:var(--suave)} .b-vino .cta small{color:var(--rosa-s)} .b-rosa .cta small,.b-azul .cta small,.b-lima .cta small{color:var(--ink)}
+
+/* 1. video */
+.vsl{min-height:100svh;display:flex;flex-direction:column;background:var(--vino);color:var(--blanco);position:relative;overflow:clip}
+.top{display:flex;justify-content:center;padding:22px 0 0;position:relative;z-index:2}
+.top img{height:34px;width:auto}
+.vsl .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.9rem,2vw,1.3rem);padding-block:18px 36px;position:relative;z-index:2;width:100%}
+.vsl h1{font:400 clamp(2.6rem,1.6rem + 4.6vw,5.4rem)/.95 var(--display);text-align:center;letter-spacing:.005em;max-width:14ch}
+.vsl h1 span{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.vsl h1 .y{color:var(--lima)}
+.vsl .sub{color:var(--rosa-s);text-align:center;max-width:52ch;animation:rise .8s .45s both}
+.marco{position:relative;width:100%;max-width:min(880px,calc((100svh - 300px) * 1.7778));min-width:min(100%,520px);animation:popin .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.marco[data-format=vertical]{max-width:400px}
+.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#1b0206;cursor:pointer;border:4px solid var(--lima);box-shadow:0 34px 70px -28px rgba(0,0,0,.7)}
+.marco[data-format=vertical] .player{aspect-ratio:9/16}
+.player video,.player .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player .poster{display:none}.player.no-video .poster{display:block}.player.no-video video{display:none}
+.player::after{content:"";position:absolute;inset:0;background:rgba(58,8,16,.35);transition:opacity .3s;pointer-events:none}
+.player.playing::after{opacity:0}
+.unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:.6em;padding:.6em 1.1em;border:0;border-radius:999px;background:var(--lima);color:var(--vino);font:800 clamp(.8rem,.7rem + .4vw,1rem)/1.1 var(--body);cursor:pointer;animation:pulse 2.2s ease-in-out infinite;white-space:nowrap}
+.unmute svg{width:1.4em;height:1.4em;flex:none}
+.player.started .unmute{display:none}
+.paused{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--lima);display:none;place-items:center}
+.paused svg{width:30px;height:30px;margin-left:4px}
+.player.started:not(.playing) .paused{display:grid}
+.bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.2);z-index:2}
+.bar i{display:block;height:100%;width:0;background:var(--rosa);transition:width .25s linear}
+.marco .key{position:absolute;right:-30px;top:-38px;width:128px;z-index:4;--r:9deg;animation:bob 3.2s ease-in-out infinite}
+.marco .key:hover{animation-play-state:paused}
+.vsl .s1{width:clamp(70px,9vw,130px);left:4%;top:20%;--r:-10deg}
+.vsl .s2{width:clamp(48px,5vw,76px);right:6%;bottom:14%;--r:10deg}
+.vsl .s3{width:clamp(80px,9vw,128px);left:6%;bottom:9%;--r:-6deg}
+.down{display:none;color:var(--lima);font-weight:700;font-size:.95rem;text-decoration:none;align-items:center;gap:8px;min-height:44px}
+.down svg{width:18px;height:18px;animation:flota 1.6s ease-in-out infinite}
+body.abierta .down{display:inline-flex}
+
+/* revisión del equipo (se quita en la versión final) */
+
+/* 2. intro */
+.intro h2{font-size:clamp(2.3rem,1.4rem + 3.4vw,4rem);max-width:15ch}
+.caras{display:flex;justify-content:center;flex-wrap:wrap}
+.caras img{width:48px;height:48px;border-radius:50%;border:3px solid var(--blanco);margin-left:-12px;object-fit:cover}
+.caras img:first-child{margin-left:0}
+.social{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:.4rem}
+.social p{font-weight:600}
+.social b{font:400 1.7rem/1 var(--display);color:var(--vino);margin-right:.15em;vertical-align:-2px}
+.intro .s1{width:clamp(56px,6vw,84px);right:max(3vw,calc(50% - 560px));top:16%;--r:8deg}
+.intro .s2{width:clamp(60px,6.5vw,92px);left:max(3vw,calc(50% - 560px));top:50%}
+.intro .s3{width:clamp(100px,11vw,150px);right:max(4vw,calc(50% - 600px));bottom:10%;--r:-8deg}
+
+/* 3. pieri */
+.pieri .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.foto{position:relative;padding:18px 18px 0 0}
+.foto .fr{border-radius:28px;overflow:hidden;transform:rotate(-2deg);box-shadow:var(--sh);border:6px solid var(--blanco);transition:transform .5s}
+.foto:hover .fr{transform:rotate(0)}
+.foto .fr img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.foto .st{width:clamp(110px,13vw,170px);right:-24px;bottom:-26px;--r:8deg;z-index:2}
+.pieri h2{max-width:18ch}
+.pieri .lead{margin-top:1rem}
+.teclas{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,1.4vw,1rem)}
+.teclas li{display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center}
+.tecla{position:relative;width:100%;max-width:140px;aspect-ratio:497/427;transition:transform .2s}
+.tecla:hover{transform:translateY(-4px)}
+.tecla img{width:100%;height:100%}
+.tecla b{position:absolute;left:8%;right:8%;top:2%;height:76%;display:grid;place-items:center;white-space:nowrap;font:400 clamp(1.7rem,1.1rem + 2.1vw,2.8rem)/1 var(--display);color:var(--vino)}
+.tecla.dark b{color:var(--lima)}
+.teclas span{font-weight:600;font-size:.92rem;line-height:1.25}
+.montos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.monto{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+.monto .rect{display:grid;width:100%;max-width:300px;aspect-ratio:1710/599;transition:transform .2s}
+.monto .rect:hover{transform:rotate(-2deg)}
+.monto .rect img,.monto .rect b{grid-area:1/1}
+.monto .rect img{width:100%;height:100%}
+.monto .rect b{display:grid;place-items:center;font:400 clamp(1.5rem,1rem + 1.5vw,2.3rem)/1 var(--display);color:var(--vino);padding:0 10%}
+.monto span{font-weight:600;padding-left:.6rem}
+
+/* 4. ruta */
+.fases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,1.8rem);width:100%;position:relative}
+.fases::before{content:"";position:absolute;left:12%;right:12%;top:44px;border-top:4px dashed var(--vino);opacity:.35}
+.fases li{display:flex;flex-direction:column;gap:1rem;position:relative}
+.ftop{position:relative;padding-top:24px;max-width:290px;width:100%;margin-inline:auto;transition:transform .25s}
+.fases li:hover .ftop{transform:rotate(-2deg) scale(1.03)}
+.ftop .circ{position:absolute;top:0;left:-8px;width:66px;aspect-ratio:1;display:grid;z-index:1}
+.ftop .circ img,.ftop .circ b,.ftop .rect img,.ftop .rect b{grid-area:1/1}
+.ftop .circ img{width:100%;height:100%}
+.ftop .circ b{display:grid;place-items:center;font:400 1.9rem/1 var(--display);color:var(--vino)}
+.ftop .rect{display:grid;width:100%;aspect-ratio:1710/599}
+.ftop .rect img{width:100%;height:100%}
+.ftop .rect b{display:grid;place-items:center;font:400 clamp(1.6rem,1.1rem + 1.4vw,2.4rem)/1 var(--display);color:var(--vino);padding:0 10% 0 16%;letter-spacing:.01em}
+.fcard{background:var(--blanco);border-radius:22px;padding:1.3rem 1.3rem 1.1rem;box-shadow:var(--sh);flex:1}
+.fcard h3{font-size:1.15rem;color:var(--vino);margin-bottom:.7rem}
+.fcard ul{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
+.fcard li{display:grid;grid-template-columns:20px 1fr;gap:.6rem;line-height:1.4;font-size:.98rem}
+.fcard li svg{width:20px;height:20px;margin-top:2px}
+.ruta .s1{width:clamp(90px,10vw,140px);right:max(2vw,calc(50% - 620px));top:7%;--r:8deg}
+.ruta .s2{width:clamp(60px,6vw,86px);left:max(2vw,calc(50% - 600px));top:9%}
+
+/* 5. casos */
+.casos .head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:clamp(1.2rem,2.4vw,1.8rem)}
+.flechas{display:flex;align-items:center;gap:.6rem}
+.flechas span{font-weight:600;font-size:.95rem;color:var(--suave);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.flecha{width:52px;height:52px;border-radius:50%;border:0;background:var(--vino);color:var(--lima);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
+.flecha:hover{background:var(--vino2);transform:scale(1.07)}
+.flecha svg{width:22px;height:22px}
+.slider{overflow:hidden;border-radius:28px}
+.pista{display:flex;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.slide{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--azul-s);border-radius:28px;overflow:hidden;min-height:clamp(420px,44vw,540px)}
+.tablero{position:relative;background:var(--c);overflow:hidden;min-height:320px}
+.shot{position:absolute;border:0;padding:0;background:var(--blanco);border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 18px 34px -16px rgba(58,8,16,.55);transition:transform .3s}
+.shot:hover{transform:translateY(-4px) rotate(0deg)!important;z-index:5}
+.shot img{width:100%;height:auto}
+.shot.alto img{height:100%;object-fit:cover;object-position:top}
+.tablero .patch{position:absolute;z-index:4;display:grid;width:clamp(130px,16vw,200px);aspect-ratio:1710/599;pointer-events:none}
+.tablero .patch img,.tablero .patch b{grid-area:1/1}
+.tablero .patch b{display:grid;place-items:center;font:400 clamp(1.2rem,.9rem + 1vw,1.8rem)/1 var(--display);color:var(--vino);padding:0 10%}
+.tablero .st{width:clamp(60px,7vw,90px)}
+.relato{padding:clamp(1.4rem,3vw,2.6rem);display:flex;flex-direction:column;justify-content:center;gap:.9rem}
+.quien{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.quien h3{font-size:1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.45em .9em;font:700 .85rem/1 var(--body);background:var(--c2,var(--lima));color:var(--vino)}
+.chip img{width:18px;height:18px}
+.grande{font:400 clamp(3.2rem,2.4rem + 3vw,5rem)/.9 var(--display);color:var(--vino)}
+.relato .dato{font-weight:700;font-size:1.12rem;line-height:1.3;max-width:28ch}
+.relato ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.relato li{display:flex;gap:.6rem;align-items:flex-start;line-height:1.4}
+.relato li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--rosa);margin-top:.5em}
+.relato li b{color:var(--vino)}
+.puntos{display:flex;justify-content:center;gap:.5rem;margin-top:1rem}
+.puntos button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:var(--rosa-s);cursor:pointer;transition:width .25s,background .25s}
+.puntos button[aria-current="true"]{width:30px;background:var(--vino)}
+.r-story{left:30%;top:6%;width:40%;height:88%;transform:rotate(-2deg)}
+.s-story{left:32%;top:6%;width:36%;height:88%;z-index:2;transform:rotate(1.5deg)}
+.s-post{right:3%;top:10%;width:38%;z-index:3;transform:rotate(3deg)}
+.s-fotos{left:3%;bottom:9%;width:36%;z-index:3;transform:rotate(-3deg)}
+.casos .cta{margin-top:clamp(1.6rem,3vw,2.4rem)}
+
+/* 6. equipo */
+.equipo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.6rem,1.6vw,1.1rem);width:100%}
+.equipo li{display:flex;flex-direction:column;gap:.5rem;align-items:center;text-align:center}
+.equipo .ph{width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:var(--sh);transition:transform .3s}
+.equipo li:hover .ph{transform:translateY(-6px) rotate(-1.5deg)}
+.equipo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.equipo b{font-size:1.05rem;color:var(--vino)}
+.equipo span{font-weight:500;font-size:.9rem;line-height:1.25;margin-top:-.3rem}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--blanco);border-radius:999px;padding:.55rem 1.05rem .55rem .6rem;font-weight:700;font-size:.98rem}
+.pill img{width:28px;height:28px}
+.equipo-sec .s1{width:clamp(90px,10vw,140px);left:max(1vw,calc(50% - 640px));top:6%;--r:-8deg}
+.equipo-sec .s2{width:clamp(56px,6vw,84px);right:max(2vw,calc(50% - 600px));bottom:12%}
+
+/* 7. incluye */
+.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem);width:100%;max-width:880px}
+.inc li{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.inc .tecla{max-width:170px}
+.inc .tecla b{font-size:clamp(2.6rem,1.9rem + 3.2vw,4rem)}
+.inc .tecla b.l{font-size:clamp(2rem,1.4rem + 2.4vw,3.1rem)}
+.inc span{font-weight:600;color:var(--rosa-s);line-height:1.25}
+.extras{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:860px}
+.extras span{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.55rem 1rem .55rem .6rem;font-weight:600;color:var(--blanco)}
+.extras img{width:26px;height:26px}
+.cinta{width:100vw;overflow:hidden;margin-top:.6rem}
+.cinta .rail{display:flex;gap:.9rem;width:max-content;animation:cinta 55s linear infinite}
+.cinta:hover .rail{animation-play-state:paused}
+.cinta img{width:clamp(220px,24vw,300px);aspect-ratio:900/463;object-fit:cover;border-radius:14px}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.incluye .s1{width:clamp(56px,6vw,82px);right:max(2vw,calc(50% - 600px));top:8%}
+.incluye .s2{width:clamp(90px,10vw,140px);left:max(2vw,calc(50% - 620px));top:12%;--r:-8deg}
+
+/* 8. encaje */
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:100%;max-width:960px}
+.col{border-radius:26px;padding:clamp(1.3rem,2.6vw,2rem);display:flex;flex-direction:column;gap:1rem;transition:transform .25s}
+.col:hover{transform:translateY(-4px)}
+.col.si{background:var(--vino);color:var(--blanco)}
+.col.no{background:var(--blanco)}
+.col h3{font-size:1.4rem}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.col li{display:flex;gap:.75rem;align-items:flex-start;line-height:1.4}
+.col li svg{flex:none;width:24px;height:24px;margin-top:1px}
+.encaje .s1{width:clamp(64px,7vw,100px);right:max(1vw,calc(50% - 610px));top:6%}
+.encaje .s2{width:clamp(80px,9vw,120px);left:max(1vw,calc(50% - 620px));bottom:8%;--r:-6deg}
+
+/* 9. entrevista */
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%}
+.pasos li{background:var(--blanco);border-radius:24px;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;box-shadow:var(--sh);transition:transform .25s}
+.pasos li:hover{transform:translateY(-4px)}
+.pasos .tecla{width:84px}
+.pasos .tecla b{font-size:2rem}
+.pasos b.t{font-size:1.15rem;color:var(--vino)}
+
+/* 10. preguntas */
+.lista{width:100%;max-width:780px;display:grid;gap:.6rem}
+.lista details{background:var(--azul);border-radius:18px;transition:background .2s}
+.lista details[open]{background:var(--rosa-s)}
+.lista summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 1.25rem;font-weight:700;font-size:1.05rem;min-height:56px}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--vino);display:grid;place-items:center;transition:transform .25s}
+.lista summary i::before{content:"+";font-style:normal;font-weight:700;color:var(--lima);font-size:1.25rem;line-height:1}
+.lista details[open] summary i{transform:rotate(45deg)}
+.lista details p{padding:0 1.25rem 1.2rem;max-width:62ch}
+
+/* 11. cierre */
+.cierre h2{max-width:18ch;font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem)}
+.bigkey{display:inline-block;width:clamp(180px,22vw,250px);--r:-4deg;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 22px 22px rgba(80,7,17,.4))}
+.bigkey:hover{animation-play-state:paused}
+.cierre .s1{width:clamp(58px,6vw,88px);left:max(2vw,calc(50% - 600px));top:12%;--r:-6deg}
+.cierre .s2{width:clamp(56px,6vw,86px);right:max(3vw,calc(50% - 560px));bottom:14%}
+.cierre .s3{width:clamp(90px,10vw,140px);right:max(6vw,calc(50% - 520px));top:10%;--r:8deg}
+footer{background:var(--vino);padding-block:1.6rem}
+footer .wrap{display:flex;justify-content:center}
+footer img{height:28px;width:auto}
+
+/* ventanas */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(58,8,16,.6)}
+.modal .box{background:var(--blanco);border-radius:24px;max-width:460px;width:100%;padding:1.6rem;display:flex;flex-direction:column;gap:1rem;max-height:100%;overflow:auto}
+.modal h3{font-size:1.35rem}
+.cerrar{align-self:flex-end;border:0;background:var(--rosa-s);border-radius:999px;padding:.55em 1.1em;font:700 .9rem var(--body);color:var(--vino);cursor:pointer;min-height:40px}
+.zoom .box{max-width:min(940px,100%);padding:.8rem}
+.modal form{display:flex;flex-direction:column;gap:.55rem}
+.modal label{font-weight:700;font-size:.95rem}
+.modal input[type=email],.modal input[type=text]{font:500 1rem var(--body);color:var(--ink);background:#F8F3EF;border:2px solid transparent;border-radius:14px;padding:.85rem 1rem;margin-bottom:.4rem;width:100%}
+.modal input:focus{outline:none;border-color:var(--azul)}
+.modal select,.modal input[type=tel]{font:500 1rem var(--body);color:var(--ink);background:#F8F3EF;border:2px solid transparent;border-radius:14px;padding:.85rem 1rem;margin-bottom:.4rem;width:100%}
+.modal .wa{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:.5rem}
+.modal select:focus{outline:none;border-color:var(--azul)}
+.modal .wa select{padding-inline:.6rem}
+@media (max-width:420px){.modal .wa{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr)}}
+.modal .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:600;background:var(--lima-s);border-radius:14px;padding:.85rem 1rem;cursor:pointer;margin-top:.2rem}
+.modal .check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--vino)}
+.aster{font-size:.82rem;color:var(--suave);margin:-.15rem 0 .3rem .2rem}
+.error{color:#b0122d;font-weight:600;font-size:.9rem;min-height:1.2em}
+.modal .btn{width:100%}
+.pend{display:inline-block;background:var(--lima);border:1.5px dashed var(--vino);border-radius:6px;padding:.1em .45em;font-size:.8rem;font-weight:700;color:var(--vino)}
+.zoom img{width:100%;height:auto;border-radius:12px}
+
+@media (max-width:960px){
+  .pieri .grid{grid-template-columns:1fr}
+  .pieri .foto{max-width:400px;margin-inline:auto}
+  .slide{grid-template-columns:1fr;min-height:0}
+  .tablero{min-height:0;aspect-ratio:4/3}
+  .equipo{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin-inline:auto}
+  .inc{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}
+  .fases{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .fases::before{display:none}
+  .hide-m{display:none}
+}
+@media (max-width:640px){
+  .teclas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;margin-inline:auto}
+  .inc{max-width:330px;gap:.9rem 1.1rem}
+  .inc .tecla{max-width:116px}
+  .inc .tecla b{font-size:2.7rem}
+  .inc .tecla b.l{font-size:2.05rem}
+  .montos{grid-template-columns:1fr;justify-items:center}
+  .monto{align-items:center;text-align:center}
+  .monto span{padding-left:0}
+  .equipo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;margin-inline:calc(-1 * max(18px,4vw));padding-inline:max(18px,4vw);scrollbar-width:none;width:calc(100% + 2 * max(18px,4vw));max-width:none}
+  .equipo::-webkit-scrollbar{display:none}
+  .equipo li{flex:0 0 46%;scroll-snap-align:start}
+  .dos,.pasos{grid-template-columns:1fr}
+  .casos .head h2{font-size:1.6rem}
+  .flecha{width:44px;height:44px}
+  .flechas span{display:none}
+  .grande{font-size:3rem}
+  .btn{width:100%;max-width:360px}
+  .cta-row{width:100%;flex-wrap:nowrap}
+  .cta-row .btn{flex:1;min-width:0;padding-inline:1.1em}
+  .key{width:92px}
+  .marco{min-width:0}
+  .marco .key{position:relative;display:block;width:118px;margin:14px auto 0;right:auto;top:auto}
+  body.abierta .vsl{min-height:auto}
+  body.abierta .vsl .wrap{justify-content:flex-start;padding-block:10px 22px}
+  .vsl .wrap{gap:.8rem;padding-block:10px 22px}
+  .down{margin-top:2px}
+  .vsl .s1,.vsl .s3{display:none}
+  .intro .s1,.intro .s2,.equipo-sec .s1,.incluye .s2,.encaje .s2,.cierre .s3,.ruta .s2{display:none}
+  .intro .s3{width:70px;right:8px;bottom:12px}
+  .ruta .s1{width:70px;right:8px;top:12px}
+  .tablero .patch{width:120px}
+  .incluye .s1,.encaje .s1,.equipo-sec .s2,.cierre .s1{display:none}
+  .monto .rect{max-width:230px}
+  .ftop{max-width:240px}
+  .cierre .s2{width:54px;right:10px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+.saltar{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));border:1.5px dashed var(--vino);background:var(--lima);color:var(--vino);font:600 .8rem var(--body);border-radius:999px;padding:.55em 1em;cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#500711"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></g></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F4F978"/><path d="M7 12.5l3.2 3 6.5-6.8" fill="none" stroke="#500711" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#500711"/><path d="M7 12.5l3.2 3 6.5-6.8" fill="none" stroke="#F4F978" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F18BC4"/><path d="M8.3 8.3l7.4 7.4M15.7 8.3l-7.4 7.4" stroke="#500711" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- 1. Video: lo único visible al entrar. El resto aparece a los 90 s de reproducción. -->
+<header class="vsl" id="video">
+  <img class="st s1" src="assets/star-rosa.webp" alt="">
+  <img class="st s2 b" src="assets/rayo-lima.webp" alt="">
+  <div class="top"><img src="assets/logo-crema.png" alt="Crea y Monetiza Campus" width="440" height="129"></div>
+  <div class="wrap">
+    <h1 aria-label="Lanza tu primer producto como creadora"><span>Lanza</span> <span style="animation-delay:.08s">tu</span> <span style="animation-delay:.16s">primer</span> <span class="y" style="animation-delay:.24s">producto</span> <span style="animation-delay:.32s">como</span> <span style="animation-delay:.4s">creadora</span></h1>
+    <p class="sub">Te cuento en 2 minutos cómo lanzar tu mentoría, curso, producto digital o comunidad con el Campus.</p>
+    <div class="marco" data-format="horizontal">
+      <div class="player no-video" id="player">
+        <!-- Video: súbelo como video/master.mp4 junto a esta página y pon VIDEO_SRC = 'video/master.mp4' en el script -->
+        <video id="vsl" playsinline muted preload="metadata" poster="assets/pieri-video.webp" aria-label="Video de Pieri"></video>
+        <img class="poster" src="assets/pieri-video.webp" alt="Pieri grabando un video" width="1600" height="899">
+        <button class="unmute" id="unmute" type="button"><svg aria-hidden="true"><use href="#i-sound"/></svg>Haz clic y activa el sonido</button>
+        <span class="paused" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+      <a class="key tarde" data-agenda href="#agendar" aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479"></a>
+    </div>
+    <a class="down" href="#master"><svg aria-hidden="true"><use href="#i-down"/></svg>Sigue bajando</a>
+  </div>
+</header>
+
+<main id="resto" hidden>
+
+<!-- 2. El programa -->
+<section class="sec intro" id="master">
+  <img class="st s1" src="assets/rayo-azul.webp" alt="">
+  <img class="st s2 b" src="assets/star-lima.webp" alt="">
+  <div class="wrap stack center">
+    <h2 class="rv">Lanza tu negocio digital con el <span class="mark">Campus</span></h2>
+    <p class="lead rv d1">Este programa es para creadoras que ya tienen negocio, comunidad o ventas y quieren construir su propio negocio a partir de su experiencia: una mentoría, un curso, un producto digital, un servicio o su propia comunidad. Seis meses para que lo construyas tú, con el mismo equipo que hace mis lanzamientos.</p>
+    <div class="cta rv d2">
+      <div class="cta-row">
+        <a class="key" data-agenda href="#agendar" aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479" loading="lazy"></a>
+      </div>
+      <small>Una llamada para conocer tu negocio y ver si el programa es para ti.</small>
+    </div>
+    <div class="social rv d3">
+      <div class="caras" aria-hidden="true">
+        <img src="assets/alumna-1.webp" alt=""><img src="assets/alumna-2.webp" alt=""><img src="assets/alumna-3.webp" alt=""><img src="assets/alumna-4.webp" alt=""><img src="assets/alumna-5.webp" alt=""><img src="assets/alumna-6.webp" alt=""><img src="assets/alumna-7.webp" alt=""><img src="assets/alumna-8.webp" alt=""><img src="assets/alumna-9.webp" alt=""><img src="assets/alumna-10.webp" alt=""><img src="assets/alumna-11.webp" alt=""><img src="assets/alumna-12.webp" alt="">
+      </div>
+      <p><b>+270</b> creadoras formadas en el Campus</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Pieri en primera persona -->
+<section class="sec pieri b-rosa-s" id="pieri">
+  <div class="wrap grid">
+    <div class="foto rv">
+      <div class="fr"><img src="assets/pieri-grabando.webp" alt="Pieri grabando contenido" width="900" height="1199" loading="lazy"></div>
+      <img class="st" src="assets/st-estrategia-lima.webp" alt="">
+    </div>
+    <div>
+      <h2 class="rv">Lancé mi academia con mi equipo. <span class="mark rosa">Ahora lo hacemos contigo.</span></h2>
+      <p class="lead rv d1">Soy Pieri. Llevo más de seis ediciones lanzando mi academia con el mismo equipo que hoy forma el Campus. En el programa te acompañamos con ese mismo equipo, desde la estrategia hasta el día que abres las ventas.</p>
+      <ul class="teclas">
+        <li class="rv d1"><div class="tecla"><img src="assets/key-lima.webp" alt=""><b data-count="270" data-pre="+">+270</b></div><span>alumnas formadas</span></li>
+        <li class="rv d2"><div class="tecla"><img src="assets/key-azul.webp" alt=""><b data-count="6" data-pre="+">+6</b></div><span>ediciones lanzadas</span></li>
+        <li class="rv d3"><div class="tecla"><img src="assets/key-lima.webp" alt=""><b data-count="6" data-pre="+">+6</b></div><span>países de Europa, Latam y EE.&nbsp;UU.</span></li>
+        <li class="rv d4"><div class="tecla dark"><img src="assets/key-vino.webp" alt=""><b data-count="12">12</b></div><span>alumnas el primer mes de mi último lanzamiento</span></li>
+      </ul>
+      <div class="montos">
+        <div class="monto rv d2"><span class="rect"><img src="assets/rect-lima.webp" alt=""><b data-count="16000" data-pre="+" data-suf=" €">+16.000 €</b></span><span>en un solo lanzamiento</span></div>
+        <div class="monto rv d3"><span class="rect"><img src="assets/rect-azul.webp" alt=""><b data-count="30000" data-pre="+" data-suf=" €">+30.000 €</b></span><span>en una de mis ediciones</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. La ruta -->
+<section class="sec ruta b-azul" id="ruta">
+  <img class="st s1" src="assets/rayo-rosa.webp" alt="">
+  <img class="st s2 b" src="assets/star-rosa.webp" alt="">
+  <div class="wrap stack">
+    <h2 class="center rv">Tu lanzamiento, en <span class="mark">3 fases</span></h2>
+    <p class="lead center rv d1">Lanzas tú, paso a paso, con el equipo a tu lado en cada fase.</p>
+    <ol class="fases">
+      <li class="rv">
+        <div class="ftop"><span class="circ"><img src="assets/circ-lima.webp" alt=""><b>1</b></span><span class="rect"><img src="assets/rect-rosa.webp" alt=""><b>Antes</b></span></div>
+        <div class="fcard"><h3>Antes del lanzamiento</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Defines tu producto, tu oferta y tu meta de lanzamiento.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Ordenas qué vas a crear y tu ecosistema digital.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Trabajas la arquitectura de tu marca.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Defines qué perfiles y herramientas necesita tu embudo.</li>
+        </ul></div>
+      </li>
+      <li class="rv d1">
+        <div class="ftop"><span class="circ"><img src="assets/circ-rosa.webp" alt=""><b>2</b></span><span class="rect"><img src="assets/rect-lima.webp" alt=""><b>Durante</b></span></div>
+        <div class="fcard"><h3>Durante el lanzamiento</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Construyes tu producto o servicio en una mentoría de IA.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Revisas con dos mentoras cómo va tu lanzamiento y decides qué impulsar, cambiar, empezar o dejar.</li>
+        </ul></div>
+      </li>
+      <li class="rv d2">
+        <div class="ftop"><span class="circ"><img src="assets/circ-azul.webp" alt=""><b>3</b></span><span class="rect"><img src="assets/rect-azul.webp" alt=""><b>Después</b></span></div>
+        <div class="fcard"><h3>Después del lanzamiento</h3><ul>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Aprendes a sacar insights de tus datos y a usarlos para decidir.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Escalas tu producto, tu servicio y tu marca personal.</li>
+        </ul></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Casos: carrusel con flechas -->
+<section class="sec casos" id="casos">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Creadoras que ya están <span class="mark">lanzando</span></h2>
+      <div class="flechas">
+        <button class="flecha" type="button" id="prev" aria-label="Caso anterior"><svg><use href="#i-izq"/></svg></button>
+        <span id="contador">1 / 2</span>
+        <button class="flecha" type="button" id="next" aria-label="Caso siguiente"><svg><use href="#i-der"/></svg></button>
+      </div>
+    </div>
+    <div class="slider rv d1" aria-roledescription="carrusel">
+      <div class="pista" id="pista">
+
+        <article class="slide" aria-label="Caso de Reni" style="background:var(--rosa-s)">
+          <div class="tablero" style="--c:var(--rosa)">
+            <button class="shot alto r-story" type="button" data-zoom="assets/reni-historia.webp" aria-label="Ampliar la historia de Reni"><img src="assets/reni-historia.webp" alt="Historia sobre la formación Canvas UGC que construye Reni" loading="lazy"></button>
+            <span class="patch" style="left:4%;top:14%;transform:rotate(-8deg)"><img src="assets/rect-lima.webp" alt=""><b>+50 %</b></span>
+            <span class="patch" style="right:4%;bottom:14%;transform:rotate(6deg)"><img src="assets/rect-azul.webp" alt=""><b>+10 h libres</b></span>
+            <img class="st" src="assets/star-azul.webp" alt="" style="right:8%;top:8%;--r:12deg">
+          </div>
+          <div class="relato">
+            <div class="quien"><h3>Reni</h3><span class="chip" style="--c2:var(--lima)"><img src="assets/star-rosa.webp" alt="">Formación Canvas UGC</span></div>
+            <div class="grande">+50 %</div>
+            <p class="dato">en el precio de su mentoría individual.</p>
+            <ul>
+              <li><span><b>+200 %</b> en el precio de su mentoría grupal.</span></li>
+              <li><span><b>−37,5 %</b> en el costo de edición por video.</span></li>
+              <li><span><b>+10 h</b> libres a la semana (aprox.).</span></li>
+              <li><span>Construye su formación Canvas UGC con lista de espera y está <b>próxima a sacar su academia</b>.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide" aria-label="Caso de Sharon">
+          <div class="tablero" style="--c:var(--azul)">
+            <button class="shot alto s-story" type="button" data-zoom="assets/sharon-historia.webp" aria-label="Ampliar la historia de Sharon"><img src="assets/sharon-historia.webp" alt="Historia sobre Sharon: escalar para no depender solo de UGC" loading="lazy"></button>
+            <button class="shot s-post" type="button" data-zoom="assets/sharon-post.webp" aria-label="Ampliar la publicación de Sharon"><img src="assets/sharon-post.webp" alt="Publicación de Sharon: mi primer contenido después de un bloqueo" loading="lazy"></button>
+            <button class="shot s-fotos" type="button" data-zoom="assets/sharon-fotos.webp" aria-label="Ampliar las fotos del contenido de Sharon"><img src="assets/sharon-fotos.webp" alt="Fotos del contenido que grabó Sharon" loading="lazy"></button>
+            <span class="patch" style="left:4%;top:6%;transform:rotate(-7deg)"><img src="assets/rect-rosa.webp" alt=""><b>+5.000 €</b></span>
+          </div>
+          <div class="relato">
+            <div class="quien"><h3>Sharon</h3><span class="chip" style="--c2:var(--azul)"><img src="assets/star-lima.webp" alt="">Primer producto propio</span></div>
+            <div class="grande">+5.000 €</div>
+            <p class="dato">facturados en más de 4 años como creadora, dependiendo solo de las marcas, pero sin tiempo y sin un sistema.</p>
+            <ul><li><span>Construyó una comunidad desde cero para ofrecer servicios de forma independiente.</span></li><li><span>Creó su primer workshop y lanzó su primer producto: una formación de edición con Claude.</span></li><li><span>Aprendió cómo se estructura un negocio como creadora y cómo dejar de depender de las marcas.</span></li><li><span>Salió de un bloqueo y hoy es más constante en redes.</span></li><li><span>Descubrió que su experiencia tiene valor para otras mujeres que quieren aprender de ella.</span></li></ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+    <div class="puntos" id="puntos"></div>
+    <div class="cta rv">
+      <div class="cta-row">
+        <a class="btn" data-agenda href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agenda tu llamada</a>
+      </div>
+      <small>Una llamada para conocer tu negocio y ver si el programa es para ti.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Equipo -->
+<section class="sec equipo-sec b-rosa-s" id="equipo">
+  <img class="st s1" src="assets/st-iso-vino.webp" alt="">
+  <img class="st s2 b" src="assets/rayo-azul.webp" alt="">
+  <div class="wrap stack">
+    <h2 class="center rv">No lanzas sola: <span class="mark rosa">te acompañamos</span></h2>
+    <p class="lead center rv d1">Pieri y el equipo del Campus, cada una en su especialidad.</p>
+    <ul class="equipo">
+      <li class="rv"><div class="ph"><img src="assets/mentora-pieri.webp" alt="Pierina" loading="lazy"></div><b>Pieri</b><span>Estrategia y creación</span></li>
+      <li class="rv d1"><div class="ph"><img src="assets/mentora-natha.webp" alt="Natha" loading="lazy"></div><b>Natha</b><span>IA y organización</span></li>
+      <li class="rv d2"><div class="ph"><img src="assets/mentora-marlu.webp" alt="Marlú" loading="lazy"></div><b>Marlú</b><span>Coach de lanzamiento</span></li>
+      <li class="rv d3"><div class="ph"><img src="assets/mentora-pao.webp" alt="Paola" loading="lazy"></div><b>Paola</b><span>Seguimiento</span></li>
+      <li class="rv d4"><div class="ph"><img src="assets/mentora-fabiola.webp" alt="Fabiola" loading="lazy"></div><b>Fabiola</b><span>Mentalidad</span></li>
+    </ul>
+    <div class="pills rv">
+      <span class="pill"><img src="assets/star-rosa.webp" alt="">Mentorías en cada fase</span>
+      <span class="pill"><img src="assets/star-azul.webp" alt="">Clases en vivo</span>
+      <span class="pill"><img src="assets/star-lima.webp" alt="">Sesiones de mentalidad</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Qué incluye -->
+<section class="sec incluye b-vino" id="incluye">
+  <img class="st s1" src="assets/rayo-lima.webp" alt="">
+  <div class="wrap stack center">
+    <h2 class="rv">Todo lo que incluye el programa</h2>
+    <p class="lead rv d1">El acompañamiento para tu lanzamiento y todo lo que vive la comunidad del Campus.</p>
+    <ul class="inc">
+      <li class="rv"><div class="tecla"><img src="assets/key-lima.webp" alt=""><b>6</b></div><span>meses de acompañamiento</span></li>
+      <li class="rv d1"><div class="tecla"><img src="assets/key-rosa.webp" alt=""><b>3</b></div><span>fases con mentorías</span></li>
+      <li class="rv d2"><div class="tecla"><img src="assets/key-azul.webp" alt=""><b>1 año</b></div><span>de acceso a la comunidad</span></li>
+      <li class="rv d3"><div class="tecla"><img src="assets/key-lima.webp" alt=""><b class="l">+95</b></div><span>clases grabadas</span></li>
+    </ul>
+    <div class="extras rv">
+      <span><img src="assets/star-rosa.webp" alt="">+5 clases en vivo cada mes</span>
+      <span><img src="assets/star-lima.webp" alt="">Comunidad de creadoras</span>
+      <span><img src="assets/star-azul.webp" alt="">Eventos del Campus</span>
+      <span><img src="assets/star-rosa.webp" alt="">Sesiones de mentalidad con Fabiola</span>
+    </div>
+  </div>
+  <div class="cinta" aria-label="Algunas portadas de clases">
+    <div class="rail" id="rail">
+      <img src="assets/clase-1.webp" alt="Kit técnico inicial" loading="lazy">
+      <img src="assets/clase-3.webp" alt="UGC profesional" loading="lazy">
+      <img src="assets/clase-8.webp" alt="Marca personal" loading="lazy">
+      <img src="assets/clase-5.webp" alt="IA para creadoras" loading="lazy">
+      <img src="assets/clase-2.webp" alt="Onboarding" loading="lazy">
+      <img src="assets/clase-9.webp" alt="Crea contenido como una pro" loading="lazy">
+      <img src="assets/clase-6.webp" alt="Edición de videos" loading="lazy">
+      <img src="assets/clase-4.webp" alt="Conviértete en una CEO" loading="lazy">
+      <img src="assets/clase-7.webp" alt="Masterclass de organización" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 8. Encaje -->
+<section class="sec encaje b-lima" id="encaje">
+  <img class="st s1" src="assets/star-rosa.webp" alt="">
+  <div class="wrap stack">
+    <h2 class="center rv">¿Es tu momento de escalar?</h2>
+    <div class="dos">
+      <div class="col si rv">
+        <h3>Sí es tu momento si</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Estás lista para comprometerte y pasar a la acción cada semana.</li>
+          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Ya tienes un negocio, una comunidad o ventas previas, aunque todavía no hayas vendido lo que quieres lanzar.</li>
+          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Quieres lanzar un producto digital, un servicio o una comunidad.</li>
+          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Quieres aprender a lanzar y escalar tú misma, con un equipo que te acompañe.</li>
+          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Estás dispuesta a definir desde el inicio una meta de lanzamiento medible y a trabajar por ella.</li>
+        </ul>
+      </div>
+      <div class="col no rv d1">
+        <h3>Todavía no es tu momento si</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Estás empezando y aún no tienes audiencia, comunidad ni ventas.</li>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Prefieres que otras personas hagan el lanzamiento por ti.</li>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Buscas una garantía de ingresos.</li>
+        <li><svg aria-hidden="true"><use href="#i-no"/></svg>Esperas que alguien te escriba todos los días para hacer lo que te toca.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Entrevista de diagnóstico -->
+<section class="sec entrevista b-azul" id="entrevista">
+  <div class="wrap stack">
+    <h2 class="center rv">Tu entrevista de <span class="mark azul">diagnóstico</span></h2>
+    <p class="lead center rv d1">Una llamada con nuestro equipo para conocer tu negocio y ver si el programa es para ti.</p>
+    <ol class="pasos">
+      <li class="rv"><div class="tecla"><img src="assets/key-lima.webp" alt=""><b>1</b></div><b class="t">Agenda tu llamada</b><p>Eliges día y hora. Al agendar, te pido la palabra clave que digo en el video.</p></li>
+      <li class="rv d1"><div class="tecla"><img src="assets/key-rosa.webp" alt=""><b>2</b></div><b class="t">Cuéntame de tu negocio</b><p>Revisamos juntas tu negocio, tu comunidad y lo que quieres lanzar.</p></li>
+      <li class="rv d2"><div class="tecla"><img src="assets/key-azul.webp" alt=""><b>3</b></div><b class="t">Decidimos con claridad</b><p>Si el programa encaja contigo, te explico cómo empezar. Si no, te lo digo.</p></li>
+    </ol>
+    <div class="cta rv">
+      <div class="cta-row">
+        <a class="key" data-agenda href="#agendar" aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479" loading="lazy"></a>
+      </div>
+      <small>Una llamada para conocer tu negocio y ver si el programa es para ti.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Preguntas frecuentes -->
+<section class="sec faq" id="preguntas">
+  <div class="wrap stack">
+    <h2 class="center rv">Preguntas frecuentes</h2>
+    <div class="lista rv d1">
+            <details><summary>¿Necesito experiencia previa?<i></i></summary><p>Sí. Necesitas un negocio, una comunidad o ventas previas. Lo que vas a lanzar puede ser nuevo.</p></details>
+      <details><summary>¿Tengo que haber vendido ya lo que quiero lanzar?<i></i></summary><p>No. Lo que vas a lanzar puede ser nuevo.</p></details>
+      <details><summary>¿Sirve si quiero lanzar un servicio o una comunidad?<i></i></summary><p>Sí. El programa está pensado para lanzar un producto digital, un servicio, una mentoría o una comunidad.</p></details>
+      <details><summary>¿Cuánto dura?<i></i></summary><p>El programa dura 6 meses y el acceso a la plataforma y a la comunidad dura 1 año. El seguimiento intensivo ocurre durante las fases de base estratégica, profesionalización y monetización. Al terminar los 6 meses ya no hay seguimiento personalizado: sigues teniendo acceso a la plataforma y a la comunidad hasta completar el año.</p></details>
+      <details><summary>¿Quién forma parte del acompañamiento?<i></i></summary><p>Yo, Pierina Alves, y una mentora especializada dentro del campus. Tendrás las clases grupales y espacios 1 a 1 con el resto de mentoras en tu ruta personalizada.</p></details>
+      <details><summary>¿Acompañar significa que ustedes ejecutan por mí?<i></i></summary><p>No. Acompañar es enseñarte a hacer un lanzamiento y a construir tu propio negocio como creadora, con estrategia, revisión de tu caso y feedback. La ejecución es tuya: tú creas, publicas y vendes. El equipo no ejecuta por ti.</p></details>
+      <details><summary>¿Me garantizan resultados?<i></i></summary><p>No hay una garantía de ingresos, porque el resultado depende de que ejecutes lo que aprendes. Lo que sí hay es un método: llevo más de 6 ediciones lanzando mi academia y acompañando a creadoras cuyos productos ya generan más de lo que ganaban trabajando con marcas. Sé que la fórmula funciona, pero quien la ejecuta eres tú. Desde el inicio defines con el equipo una meta de lanzamiento medible.</p></details>
+      <details><summary>¿Cuánto cuesta y cómo se paga?<i></i></summary><p>La inversión y las formas de pago te las explicamos en la llamada.</p></details>
+      <details><summary>¿Por qué me piden una palabra clave al agendar?<i></i></summary><p>La digo yo en el video. Así sé que lo viste antes de la llamada y la aprovechamos mejor.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Cierre -->
+<section class="sec cierre b-rosa" id="empieza">
+  <img class="st s1" src="assets/rayo-azul.webp" alt="">
+  <img class="st s2 b" src="assets/star-lima.webp" alt="">
+  <div class="wrap stack center">
+    <h2 class="rv">Ya no lo sigas postergando: es momento de escalar tu negocio</h2>
+    <p class="lead rv d1">Agenda tu entrevista de diagnóstico y vemos juntas si el programa es para ti.</p>
+    <a class="bigkey rv d2" data-agenda href="#agendar" aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479" loading="lazy"></a>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="assets/logo-crema.png" alt="Crea y Monetiza Campus" width="440" height="129" loading="lazy"></div></footer>
+</main>
+
+<div class="modal" id="agendar" hidden role="dialog" aria-modal="true" aria-labelledby="agT">
+  <div class="box">
+    <button class="cerrar" type="button" data-cerrar>Cerrar</button>
+    <h3 id="agT">Agenda tu llamada</h3>
+    <form id="agForm" novalidate>
+      <label for="agCorreo">Tu correo</label>
+      <input id="agCorreo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+      <label for="agClave">Palabra clave del video</label>
+      <input id="agClave" name="palabra_clave" type="text" autocomplete="off" autocapitalize="characters" placeholder="La dice Pieri al final del video" required>
+      <label class="check" for="agInvertir"><input id="agInvertir" name="lista_para_invertir" type="checkbox" required><span>Puedo invertir al menos 1.300 € para empezar mi formación.*</span></label>
+      <p class="aster">*Este no es el valor total del programa.</p>
+      <p class="error" id="agError" role="alert"></p>
+      <button class="btn" type="submit">Confirmar y elegir horario</button>
+    </form>
+    <p class="ok" id="agOk" hidden>Listo. Te estamos llevando al calendario para que elijas tu horario…</p>
+  </div>
+</div>
+<div class="modal zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <div class="box"><button class="cerrar" type="button" data-cerrar>Cerrar</button><img id="zoomImg" alt=""></div>
+</div>
+
+
+<script>
+{
+  const VIDEO_SRC = 'assets/video-senior.mp4';
+  // Agenda: el correo dice de qué setter es la persona y se abre el Calendly de su
+  // closer. Pao → Natha · Mari → Bárbara · sin setter → al azar. El flujo de
+  // PerfectFlow solo responde el código de la setter; la regla vive aquí.
+  const REPARTO_URL = 'https://automation.creaymonetiza.perfectflow.cloud/api/v1/webhooks/rqFTE75714smYPPtfk54D/sync';
+  const CLOSERS = { natha: 'https://calendly.com/encuentronl/45min', barbara: 'https://calendly.com/llamada-admisioncreaymonetiza/30min' };
+  const SETTERS = { paola: { closer: 'natha', correo: 'perezpaoola26@gmail.com' }, maria: { closer: 'barbara', correo: 'espinozamari444@gmail.com' } };
+  async function setterDe(correo) {
+    try {
+      const r = await fetch(REPARTO_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'route', email: correo }), signal: AbortSignal.timeout(6000) });
+      return r.ok ? ((await r.json()).setter || null) : null;
+    } catch (e) { return null; }   // si el CRM no responde, se reparte al azar
+  }
+  function calendly(correo, setter) {
+    const s = SETTERS[setter], closer = s ? s.closer : (Math.random() < .5 ? 'natha' : 'barbara');
+    const q = new URLSearchParams({ email: correo });
+    if (s) { q.set('utm_source', 'instagram'); q.set('utm_medium', 'setter'); q.set('utm_campaign', 'campus-cym'); q.set('utm_content', s.correo); }
+    else { q.set('utm_source', 'hoja-de-ruta'); q.set('utm_medium', 'landing'); q.set('utm_campaign', 'senior'); }
+    return CLOSERS[closer] + '?' + q.toString();
+  }
+  const CLAVE = 'LANZAMIENTO2027'; // palabra clave que dice Pieri en el video
+  const REVEAL_AT = 120;        // últimos 30 s: aparecen el resto de la página y el botón para agendar
+  const DEMO_LENGTH = 150;      // duración simulada mientras no hay video
+  const KEY = 'master-lanzamientos-abierta';
+
+  const body = document.body, player = document.getElementById('player'), video = document.getElementById('vsl');
+  const unmute = document.getElementById('unmute'), bar = document.getElementById('bar'), rest = document.getElementById('resto');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = new Intl.NumberFormat('es-ES');
+
+  const io = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15 }) : null;
+  const countIo = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return; countIo.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
+      const step = (t) => { const k = Math.min((t - t0) / 1400, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = pre + fmt.format(v) + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .6 }) : null;
+
+  function reveal() {
+    if (!rest.hidden) return;
+    rest.hidden = false; body.classList.add('abierta'); document.querySelectorAll('.tarde').forEach((el) => el.classList.add('on'));
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    document.querySelectorAll('.rv').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+    if (countIo) document.querySelectorAll('[data-count]').forEach((b) => countIo.observe(b));
+  }
+  let seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) reveal();
+
+  // Video real o simulación
+  const hasVideo = !!VIDEO_SRC; let demo = { on: false, t: 0, timer: null };
+  if (hasVideo) {
+    player.classList.remove('no-video'); video.src = VIDEO_SRC; video.muted = true; video.play().catch(() => {});
+    video.addEventListener('timeupdate', () => {
+      if (!player.classList.contains('started')) return;
+      if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
+      const corte = video.duration > 40 ? video.duration - 30 : REVEAL_AT; if (video.currentTime >= corte) reveal();
+    });
+    video.addEventListener('play', () => player.classList.add('playing'));
+    video.addEventListener('pause', () => player.classList.remove('playing'));
+    video.addEventListener('ended', reveal);
+  }
+  function tick() { demo.t += .25; bar.style.width = Math.min(demo.t / DEMO_LENGTH * 100, 100) + '%'; if (demo.t >= REVEAL_AT) reveal(); if (demo.t >= DEMO_LENGTH) stopDemo(); }
+  function startDemo() { demo.on = true; player.classList.add('playing'); demo.timer = setInterval(tick, 250); }
+  function stopDemo() { demo.on = false; player.classList.remove('playing'); clearInterval(demo.timer); }
+  unmute.addEventListener('click', (e) => { e.stopPropagation(); player.classList.add('started');
+    if (hasVideo) { video.muted = false; video.currentTime = 0; video.play().catch(() => {}); } else startDemo(); });
+  player.addEventListener('click', () => {
+    if (!player.classList.contains('started')) { unmute.click(); return; }
+    if (hasVideo) { video.paused ? video.play() : video.pause(); }
+    else if (demo.on) stopDemo(); else { if (demo.t >= DEMO_LENGTH) demo.t = 0; startDemo(); }
+  });
+
+  // Carrusel de casos
+  const pista = document.getElementById('pista'), slides = pista.children, n = slides.length, puntos = document.getElementById('puntos'), cont = document.getElementById('contador');
+  let i = 0;
+  for (let k = 0; k < n; k++) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Caso ' + (k + 1)); b.addEventListener('click', () => ir(k)); puntos.appendChild(b); }
+  function ir(j) { i = (j + n) % n; pista.style.transform = 'translateX(' + (-100 * i) + '%)';
+    [...puntos.children].forEach((b, x) => b.setAttribute('aria-current', x === i ? 'true' : 'false'));
+    [...slides].forEach((s, x) => { s.setAttribute('aria-hidden', x === i ? 'false' : 'true'); s.inert = x !== i; });
+    cont.textContent = (i + 1) + ' / ' + n; }
+  document.getElementById('prev').addEventListener('click', () => ir(i - 1));
+  document.getElementById('next').addEventListener('click', () => ir(i + 1));
+  let x0 = null;
+  pista.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  pista.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  document.querySelector('.slider').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') ir(i - 1); if (e.key === 'ArrowRight') ir(i + 1); });
+  ir(0);
+
+  // Cinta de portadas
+  const rail = document.getElementById('rail'); rail.innerHTML += rail.innerHTML;
+  rail.querySelectorAll('img').forEach((img, x) => { if (x >= 9) { img.alt = ''; img.setAttribute('aria-hidden', 'true'); } });
+
+
+  // Ventanas: agenda y capturas
+  const ag = document.getElementById('agendar'), zoom = document.getElementById('zoom'), zimg = document.getElementById('zoomImg');
+  document.querySelectorAll('[data-agenda]').forEach((a) => {
+    a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); ag.hidden = false; document.getElementById('agCorreo').focus(); });
+  });
+  // Formulario de agenda: correo, palabra clave y compromiso de inversión
+  const form = document.getElementById('agForm'), err = document.getElementById('agError'), ok = document.getElementById('agOk');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const correo = form.correo.value.trim(), clave = form.palabra_clave.value.replace(/\s+/g, '').toUpperCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { err.textContent = 'Escribe un correo válido.'; form.correo.focus(); return; }
+    if (clave !== CLAVE) { err.textContent = 'Esa no es la palabra clave. La dice Pieri en el video.'; form.palabra_clave.focus(); return; }
+    if (!form.lista_para_invertir.checked) { err.textContent = 'Marca la casilla para continuar.'; return; }
+    err.textContent = '';
+    const boton = form.querySelector('button[type=submit]'); boton.disabled = true; boton.textContent = 'Buscando tu calendario…';
+    setterDe(correo.toLowerCase()).then((setter) => { form.hidden = true; ok.hidden = false; location.href = calendly(correo, setter); });
+  });
+  document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => { zimg.src = b.dataset.zoom; zimg.alt = b.querySelector('img').alt; zoom.hidden = false; zoom.querySelector('.cerrar').focus(); }));
+  [ag, zoom].forEach((m) => m.addEventListener('click', (e) => { if (e.target === m || e.target.hasAttribute('data-cerrar')) m.hidden = true; }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ag.hidden = true; zoom.hidden = true; } });
+}
+</script>
+</body>
+</html>
