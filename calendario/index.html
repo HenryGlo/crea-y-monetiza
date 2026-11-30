@@ -542,20 +542,20 @@
 
   /* ===================== MEMES (día que aún no llega) ===================== */
   .velo{overflow-y:auto}
-  body.d4 .tarjeta.meme{aspect-ratio:auto;max-width:380px;width:min(92vw,380px);display:block;overflow:visible;background:#FFF7EC;margin:auto}
-  body.d4 .tarjeta.meme .blob,body.d4 .tarjeta.meme #fondoCaja{display:none}
-  body.d4 .tarjeta.meme .hoja{width:100%;padding:22px 22px 18px;display:flex;flex-direction:column;align-items:center}
-  body.d4 .tarjeta.meme .dia{font-size:46px}
-  body.d4 .tarjeta.meme .etq{display:inline-block;margin:8px 0 0;background:#FBE7BF;color:#8A5A0B}
-  body.d4 .tarjeta.meme h2{font-size:21px;margin:12px 0 0}
-  body.d4 .tarjeta.meme #m-texto{font-size:14px;line-height:1.45;color:#6E3A50;margin-top:6px;max-width:30ch}
-  .meme-fig{margin:14px auto 2px;width:100%;max-width:280px;background:#fff;padding:8px 8px 10px;border-radius:14px;box-shadow:0 12px 26px rgba(74,13,34,.2);transform:rotate(-2deg)}
+  body.d4 .tarjeta.meme{aspect-ratio:auto;max-width:400px;width:min(92vw,400px);display:block;overflow:visible;background:#fff;margin:auto;border-radius:24px}
+  body.d4 .tarjeta.meme .blob,body.d4 .tarjeta.meme #fondoCaja,body.d4 .tarjeta.meme .sello{display:none}
+  body.d4 .tarjeta.meme .hoja{width:100%;padding:24px 22px 18px;display:flex;flex-direction:column;align-items:center}
+  body.d4 .tarjeta.meme .etq{display:inline-block;margin:0 44px 0;background:#F7D9E4;color:#A3254F;font-size:11.5px;padding:5px 12px}
+  body.d4 .tarjeta.meme .nav-fila{margin-top:14px}
+  body.d4 .tarjeta.meme h2{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.2;letter-spacing:0;text-transform:none;color:#4A0D22;margin:12px 0 0;max-width:24ch;text-wrap:balance}
+  body.d4 .tarjeta.meme #m-texto{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:17px;line-height:1.4;color:#4A0D22;font-weight:700;margin-top:14px;max-width:30ch;text-wrap:balance}
+  .meme-fig{margin:14px auto 0;width:100%;padding:0;background:none;border-radius:14px;box-shadow:none;transform:none}
   .meme-fig[hidden]{display:none}
-  .meme-fig img{display:block;width:100%;height:min(30vh,250px);object-fit:cover;border-radius:8px;background:#F7D9E4}
+  .meme-fig img{display:block;width:100%;height:auto;max-height:min(36vh,320px);object-fit:contain;border-radius:14px;background:#F7EEF1}
   .tarjeta:not(.meme) .meme-fig{display:none}
   .meme-nota{margin-top:12px;padding:10px 12px;border-radius:14px;background:#F7D9E4;font-size:12.5px!important;line-height:1.4!important;color:#6E3A50!important;text-align:center}
   .meme-nota .pay-link{margin-top:4px}
-  @media (max-height:700px){ .meme-fig img{height:24vh} body.d4 .tarjeta.meme .dia{font-size:38px} }
+  @media (max-height:700px){ .meme-fig img{max-height:26vh} }
 
   /* barra de vista previa */
   .demo-barra .seg{display:inline-flex;background:rgba(255,239,217,.12);border-radius:999px;padding:3px;gap:2px}
@@ -571,16 +571,6 @@
 
 
   .cinta[hidden]{display:none}
-  /* registro con correo */
-  body.d4 .tarjeta.registro .meme-fig{display:none}
-  .reg-form{display:grid;gap:9px;margin-top:14px;width:100%;text-align:left}
-  .reg-form input[type=text],.reg-form input[type=email]{width:100%;height:44px;border-radius:999px;border:1.5px solid #E9C3D2;background:#fff;padding:0 16px;font:inherit;font-size:15px;color:#4A0D22}
-  .reg-form input[type=text]:focus,.reg-form input[type=email]:focus{outline:none;border-color:#A3254F;box-shadow:0 0 0 3px rgba(163,37,79,.15)}
-  .reg-ok{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#7A4A5C;cursor:pointer}
-  .reg-ok input{accent-color:#A3254F;width:17px;height:17px;margin:1px 0 0;flex:none}
-  .reg-form .btn-oro{margin-top:2px;padding:12px 16px;font-size:15px}
-  .reg-form .pay-err:empty{display:none}
-  .reg-mini{font-size:11.5px!important;line-height:1.4!important;color:#9A7080!important;text-align:center;margin:0!important}
 
   /* alumnas: botón de modo */
   .modo-alumna{pointer-events:auto;display:inline-flex;gap:2px;margin-top:18px;padding:4px;border-radius:999px;background:rgba(255,239,217,.12);box-shadow:0 0 0 1px rgba(245,184,61,.55) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none}
@@ -588,6 +578,57 @@
   .modo-alumna button[aria-pressed="true"]{background:#F5B83D;color:#4A0D22}
   .modo-alumna button:focus-visible{outline:2px solid #FFEFD9;outline-offset:2px}
   @media (max-width:400px){ .modo-alumna button{padding:7px 10px;font-size:12px} }
+
+  /* formulario de acceso (página pública) */
+  .reg-velo{position:fixed;inset:0;z-index:40;background:rgba(40,4,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .reg-velo.abierto{opacity:1;visibility:visible}
+  .reg-caja{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:#F7D9E4;color:#4A0D22;border-radius:26px;padding:28px 26px 22px;box-shadow:0 24px 60px rgba(30,0,10,.45);font-family:'Agrandir',system-ui,sans-serif;transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.3,1.15)}
+  .reg-velo.abierto .reg-caja{transform:none}
+  .reg-caja{color-scheme:light}
+  .reg-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#4A0D22;font-size:22px;line-height:1;cursor:pointer}
+  .reg-vista[hidden]{display:none}
+  .reg-centro{text-align:center}
+  .reg-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A3254F}
+  .reg-caja .reg-ok a{color:#A3254F;font-weight:700}
+  .reg-caja h2{margin:0 40px 14px 0;font-family:'Londrina Solid',system-ui,sans-serif;font-weight:900;font-size:clamp(26px,6.4vw,34px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+  .reg-centro h2{margin-right:0}
+  .reg-sub{margin:0 0 16px;font-size:15px;line-height:1.45;color:#6E3A50}
+  .reg-ya{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;background:#fff;color:#4A0D22;border-radius:16px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.35;margin:0 0 18px;box-shadow:0 3px 0 #E5A9C0;transition:transform .12s}
+  .reg-ya:hover{transform:translateY(-1px)} .reg-ya b{display:block;font-size:15px}
+  .reg-f{display:grid;gap:12px}
+  .reg-f fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+  .reg-f legend{padding:0;margin:4px 0 10px;font-family:'Agrandir Grand','Agrandir',system-ui,sans-serif;font-weight:800;font-size:16px;color:#4A0D22}
+  .reg-f fieldset+fieldset{margin-top:8px;padding-top:16px;border-top:1.5px dashed #E5A9C0}
+  .reg-f label:not(.reg-ok){display:grid;gap:5px;font-size:13.5px;font-weight:700;color:#4A0D22}
+  .reg-l{font-size:13.5px;font-weight:700}
+  .reg-f input[type=text],.reg-f input[type=email],.reg-f input[type=tel],.reg-f input[type=number]{width:100%;min-width:0;height:46px;border-radius:14px;border:1.5px solid #fff;background:#fff;padding:0 14px;font:inherit;font-weight:400;font-size:16px;color:#4A0D22}
+  .reg-f input::placeholder{color:#C4A2B0}
+  .reg-f input:focus{outline:none;border-color:#A3254F;box-shadow:0 0 0 3px rgba(163,37,79,.15)}
+  .reg-f input[aria-invalid=true]{border-color:#D23B5E;background:#FFF1F4}
+  .reg-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .reg-f label,.reg-f fieldset{min-width:0}
+  .reg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px}
+  .reg-chips label{display:block!important;cursor:pointer}
+  .reg-chips input{position:absolute;opacity:0;pointer-events:none}
+  .reg-chips span{display:block;padding:10px 16px;border-radius:999px;border:1.5px solid #fff;background:#fff;font-size:14px;font-weight:700;color:#7A4A5C;transition:background .15s,color .15s,border-color .15s}
+  .reg-chips input:checked+span{background:#4A0D22;border-color:#4A0D22;color:#FFEFD9}
+  .reg-chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(163,37,79,.3)}
+  .reg-caja .reg-ok{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;color:#7A4A5C;cursor:pointer;margin-top:4px}
+  .reg-caja .reg-ok input{accent-color:#A3254F;width:18px;height:18px;margin:1px 0 0;flex:none}
+  .reg-caja .btn-oro{width:100%;padding:14px 16px;font-size:16px;text-align:center;background:#4A0D22!important;color:#FFF7EC!important;box-shadow:0 4px 0 #2A0512}
+  .reg-caja .pay-err:empty{display:none}
+  .reg-caja .pay-err{display:block;background:#fff;color:#A3254F;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700}
+  .reg-mini{font-size:12px;line-height:1.4;color:#7A4A5C;text-align:center;margin:0}
+  .reg-volver{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#A3254F;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+  .reg-nota{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:#4A0D22}
+  .reg-nota b{display:block;margin-bottom:2px}
+  @media (max-width:480px){ .reg-velo{padding:0;align-items:flex-end} .reg-caja{border-radius:24px 24px 0 0;max-height:94dvh;padding:24px 18px 18px} .reg-2{gap:10px} }
+
+  /* enlaces legales (LSSI): discretos, abajo a la derecha */
+  .legal{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:6;display:flex;gap:6px;align-items:center;font:600 11px/1.2 'Agrandir',system-ui,sans-serif;color:rgba(255,239,217,.55);background:rgba(58,6,22,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:2px 10px;border-radius:999px;transition:opacity .6s}
+  .legal a{color:rgba(255,239,217,.75);text-decoration:none;padding:4px 2px}
+  .legal a:hover,.legal a:focus-visible{color:#FFEFD9;text-decoration:underline;text-underline-offset:2px}
+  body.intro-on .legal{opacity:0;pointer-events:none}
 
   :root{color-scheme:dark}
 </style>
@@ -671,27 +712,27 @@ const DIAS = [
            texto: 'Compara los 6 modelos de monetización y descubre con cuál empezar, con tu frase y tu primer paso.',
            boton: 'Descubrir mi camino', enlace: 'regalos/dia-01/index.html' },
   /*  2 */ { titulo: 'Tu perfil, listo para marcas ✨', tipo: 'Plantilla de Canva',
-           texto: 'Rediseña tu perfil de Instagram (foto, bio, destacadas y fijados) sin tocar el original, con ejemplos para 4 perfiles.',
-           boton: 'Optimizar mi perfil', enlace: 'https://canva.link/gwl5z593cw6v2gq' },
-  /*  3 */ { titulo: 'Claude, tu nueva asistente 💻', tipo: 'Tutorial en video + PDF',
-           texto: 'Monta tu sistema en Claude paso a paso: proyecto, base de conocimiento e instrucciones. Incluye guía para replicarlo.',
-           boton: 'Ver el tutorial', enlace: '' },
-  /*  4 */ { titulo: 'Podcasts para tu chispa 🎧', tipo: 'Playlist',
-           texto: '4 episodios para encender tu mentalidad creativa.',
-           boton: 'Escuchar la playlist', enlace: '' },
+           texto: 'Ejemplos para 4 perfiles y prompts para ChatGPT y Claude que te ayudan a mejorar tu nombre, bio, destacadas y fijados.',
+           boton: 'Optimizar mi perfil', enlace: 'https://www.canva.com/design/DAHHsZBrGMA/JkiTLvxDhxmBU3CFLFsO7Q/view?utm_content=DAHHsZBrGMA&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink&mode=preview' },
+  /*  3 */ { titulo: 'Tu álbum de historias navideñas 🎄', tipo: 'Álbum interactivo',
+           texto: '39 stickers, 20 fondos y 4 ideas para que tus historias de diciembre se vean como tú. Guárdalos o arma tu historia aquí mismo.',
+           boton: 'Abrir el álbum', enlace: 'regalos/dia-03/index.html' },
+  /*  4 */ { titulo: 'Reto creativo 🎥', tipo: 'Reto interactivo + playlist',
+           texto: '16 retos para perderle el miedo a la cámara, de menos a más exposición, y una playlist de 4 podcasts para tu chispa. Marca cada casilla, haz línea y comparte tu cartón en historias.',
+           boton: 'Empezar el reto', enlace: 'regalos/dia-04.html' },
   /*  5 */ { titulo: 'Los formatos del 2027 🎬', tipo: 'PDF',
            texto: 'Los 4 formatos de video que van a destacar en 2027, con ejemplos y cómo aplicarlos a tu contenido.',
-           boton: 'Descargar la guía', enlace: 'https://drive.google.com/file/d/1HqCVWEVv0GuP-AgTnYjQlQYPUc39UwZl/view?usp=sharing' },
+           boton: 'Descargar la guía', enlace: 'pdf/dia-05.pdf' },
   /*  6 */ { titulo: 'Correos que sí responden 💌', tipo: 'Plantilla editable',
            texto: '3 plantillas para escribirle a marcas: primer contacto, seguimiento y respuesta cuando muestran interés.',
-           boton: 'Ver mis plantillas', enlace: 'https://docs.google.com/document/d/12rGBJ0_lAAriQEJScvgyogf27hYUkB0t/edit' },
+           boton: 'Ver mis plantillas', enlace: 'https://docs.google.com/document/d/1hfI6qWceODvid1ADOVnP2nAjMDv6MgrUoWUvs7kQln8/edit' },
   /*  7 */ { titulo: 'Hooks para tus videos 🎣', tipo: 'Guía interactiva',
            texto: 'Fórmulas, un generador con tus datos y una forma de evaluar cada idea antes de grabar.',
            boton: 'Crear mis hooks', enlace: 'regalos/dia-07.html',
            artefacto: 'https://claude.ai/artifact/TYYdAzEZVHsJCbjdg6tTGA' },
-  /*  8 */ { titulo: 'Crear sin que parezca anuncio 🎀', tipo: 'PDF',
-           texto: 'Enfoques y estructuras para crear contenido con marcas que conecta y no se siente como un anuncio.',
-           boton: 'Descargar la guía', enlace: 'https://drive.google.com/file/d/1KmUBoZRu8659OUH-M_WnE5gTaQf2w6Me/view?usp=drive_link' },
+  /*  8 */ { titulo: 'Crear sin que parezca anuncio 🎀', tipo: 'Herramienta web + guía PDF',
+           texto: 'Elige tu producto y un enfoque y arma la estructura de tu video paso a paso. Incluye la guía de contenido en PDF para descargar.',
+           boton: 'Armar mi video', enlace: 'regalos/dia-08.html' },
   /*  9 */ { titulo: '¿Cuánto cobro? 💸', tipo: 'Herramienta web',
            texto: 'Calcula tus tarifas con tiempo, gastos, margen, revisiones, derechos de uso y exclusividad.',
            boton: 'Abrir la calculadora', enlace: 'regalos/dia-09.html' },
@@ -704,24 +745,24 @@ const DIAS = [
   /* 12 */ { titulo: 'El internet secreto 🔍', tipo: 'Biblioteca web',
            texto: '20 rincones de internet para desbloquear tu creatividad, con enlaces y ejercicios.',
            boton: 'Explorar la biblioteca', enlace: 'regalos/dia-12.html' },
-  /* 13 */ { titulo: 'Lo que no me llevo a 2027 🕊️', tipo: 'PDF',
-           texto: 'Tu balance de fin de año: auditoría de 2026, filtro de decisiones para 2027 y compromiso de 30 días.',
-           boton: 'Hacer mi balance', enlace: '' },
-  /* 14 */ { titulo: 'Gimnasio creativo 🧠', tipo: 'Skill de Claude',
-           texto: 'Retos creativos inesperados que cambian las reglas y te hacen pensar a ti, no a la IA.',
-           boton: 'Entrenar mi creatividad', enlace: '' },
+  /* 13 */ { titulo: '¿Qué te llevas al 2027? 🕊️', tipo: 'Ejercicio interactivo',
+           texto: 'Tu balance de fin de año en 4 pasos: tu rueda de la vida, un repaso a tu año y qué hábitos y compromisos te llevas al 2027 y cuáles sueltas.',
+           boton: 'Hacer mi balance', enlace: 'regalos/dia-13.html' },
+  /* 14 */ { titulo: 'Gimnasio creativo 🧠', tipo: 'Reto de 5 días',
+           texto: 'Un reto al día durante cinco días para entrenar tu criterio creativo: las ideas y las decisiones salen de ti, no de la IA.',
+           boton: 'Empezar el reto', enlace: 'regalos/dia-14.html' },
   /* 15 */ { titulo: 'Tu 2027 con plan ⭐', tipo: 'PDF + Plantilla de Canva',
            texto: 'Ejercicios y plantilla de vision board para que cada sueño tenga un plan y una primera acción.',
-           boton: 'Diseñar mi 2027', enlace: 'https://canva.link/fzfjj2ewu11llr3' },
-  /* 16 */ { titulo: 'Portafolio sin excusas 📂', tipo: 'Plantilla de Canva',
-           texto: 'Plantillas de portafolio para UGC, fotógrafas, editoras, influencers y modelos.',
-           boton: 'Elegir mi plantilla', enlace: '' },
-  /* 17 */ { titulo: 'Historias que conversan 💬', tipo: 'Kit',
-           texto: 'Dinámicas para tus historias con plantillas editables en Canva y qué hacer cuando te responden.',
-           boton: 'Abrir el playbook', enlace: '' },
+           boton: 'Diseñar mi 2027', enlace: 'https://canva.link/ionewowrgnngone' },
+  /* 16 */ { titulo: 'Portafolio sin excusas 📂', tipo: 'Tutorial + plantillas de Canva',
+           texto: 'Nueve plantillas de portafolio en Canva y un tutorial para usarlas, para UGC, fotógrafas, editoras, influencers y modelos.',
+           boton: 'Elegir mi plantilla', enlace: 'regalos/dia-16/index.html' },
+  /* 17 */ { titulo: 'Stories Play 💬', tipo: 'Laboratorio interactivo',
+           texto: '10 dinámicas para activar a tu comunidad en Instagram Stories: elige una, juégala en el teléfono y publícala en 24 horas.',
+           boton: 'Entrar al laboratorio', enlace: 'regalos/dia-17.html' },
   /* 18 */ { titulo: 'Series que enganchan 📺', tipo: 'PDF',
            texto: 'Ideas de series de contenido que no son aburridas, con nombre, concepto y frecuencia.',
-           boton: 'Ver las ideas', enlace: 'https://drive.google.com/file/d/1DdplGT5ddeVqGvJpAktGqNJIlsirDZFy/view?usp=sharing' },
+           boton: 'Ver las ideas', enlace: 'pdf/dia-18.pdf' },
   /* 19 */ { titulo: 'Foto de producto con IA 📸', tipo: 'Tutorial en video',
            texto: 'Crea fotos de producto con IA a partir de una foto tuya, con una misma dirección visual.',
            boton: 'Ver el tutorial', enlace: '' },
@@ -733,14 +774,15 @@ const DIAS = [
            boton: 'Escribir mi carta', enlace: 'regalos/dia-21.html' },
   /* 22 */ { titulo: 'Que la marca vuelva 🔁', tipo: 'Plantilla editable',
            texto: '5 mensajes para pedir feedback, conseguir testimonios, retomar el contacto y proponer nuevas colaboraciones.',
-           boton: 'Ver mis mensajes', enlace: 'https://docs.google.com/document/d/1HjgzlleDRfAr_dISZbru_l8JmkrTwMUK/edit?usp=sharing&ouid=117198932822303196533&rtpof=true&sd=true' },
+           boton: 'Ver mis mensajes', enlace: 'https://docs.google.com/document/d/1UruQIlJiBHfxCC5Aklj7HB-jysphKfahEYYNwyR8NAc/edit' },
   /* 23 */ { titulo: 'Lanza y vende 🚀', tipo: 'Herramienta web',
            texto: 'Mapa de oferta, plan de calentamiento, calendario de lanzamiento y checklist para vender tu próximo lanzamiento.',
            boton: 'Planear mi lanzamiento', enlace: 'regalos/dia-23.html' },
   /* 24 */ { titulo: 'Tu 2027 por temporadas 🌸', tipo: 'Herramienta web',
-           texto: 'Organiza tu año en 4 temporadas, con una prioridad para cada una.',
-           boton: 'Planear mi año', enlace: '' },
+           texto: 'Organiza tu 2027 en 4 temporadas de 3 meses, con una prioridad para cada una.',
+           boton: 'Planear mi año', enlace: 'regalos/dia-24.html' },
 ];
+// Cualquier regalo sin enlace sale «Muy pronto 🎁 · Aún estamos envolviendo este regalo» (hoy, el 19).
 DIAS.forEach(day => { if (!day.enlace) day.pendiente = true; });
 /* ======================================== */
 
@@ -1657,7 +1699,7 @@ function iconoDe(tipo){
   const t = (tipo||'').toLowerCase();
   if (/tutorial|video|playlist/.test(t)) return ICONOS.ver;
   if (/^skill/.test(t)) return ICONOS.chispa;
-  if (/app|herramienta|web|guía/.test(t)) return ICONOS.abrir;
+  if (/app|herramienta|web|guía|reto/.test(t)) return ICONOS.abrir;
   if (/plantilla/.test(t)) return ICONOS.editar;
   if (/pdf|kit/.test(t)) return ICONOS.descargar;
   return ICONOS.regalo;
@@ -1670,7 +1712,7 @@ function mostrar(n){
   $('m-tipo').textContent = (bloq || pend) ? '' : d.tipo;
   $('m-tipo').style.display = (bloq || pend) ? 'none' : '';
   $('m-titulo').textContent = bloq ? 'Todavía no, ¡paciencia!' : (pend ? 'Muy pronto 🎁' : d.titulo);
-  $('m-texto').textContent = bloq ? `Este regalo se abre el ${n} de diciembre.` : (pend ? 'Estamos envolviendo este regalo. ¡Vuelve pronto!' : d.texto);
+  $('m-texto').textContent = bloq ? `Este regalo se abre el ${n} de diciembre.` : (pend ? 'Aún estamos envolviendo este regalo 💗' : d.texto);
   const a = $('m-enlace');
   a.style.display = bloq ? 'none' : '';
   $('m-boton').textContent = pend ? 'Muy pronto' : d.boton;
@@ -1678,7 +1720,7 @@ function mostrar(n){
   const activo = !bloq && !pend && !!d.enlace;
   a.classList.toggle('off', pend);
   a.classList.toggle('sin-enlace', !pend && !d.enlace);
-  if (activo){ a.href = d.enlace; a.removeAttribute('aria-disabled'); a.removeAttribute('title'); a.setAttribute('target','_blank'); }
+  if (activo){ a.href = d.enlace; a.removeAttribute('aria-disabled'); a.removeAttribute('title'); if (/^pdf\//.test(d.enlace)){ a.setAttribute('download',''); a.removeAttribute('target'); } else { a.removeAttribute('download'); a.setAttribute('target','_blank'); } }
   else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.removeAttribute('target'); a.title = pend ? 'Muy pronto' : 'Enlace pendiente'; }
   const art = $('m-art'), uArt = (!bloq && !pend && d.artefacto) || '';
   art.hidden = !uArt; if (uArt) art.href = uArt;
@@ -2058,6 +2100,7 @@ document.body.classList.add('d4');
   </div>
 </div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<nav class="legal" aria-label="Información legal"><a href="https://campuscreaymonetiza.com/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a><span aria-hidden="true">·</span><a href="https://campuscreaymonetiza.com/privacidad.html#calendario" target="_blank" rel="noopener">Privacidad</a></nav>
 <div class="demo-barra" id="demo-barra">
   <b>VISTA</b>
   <div class="seg" role="group" aria-label="Vista previa">
@@ -2075,19 +2118,10 @@ document.body.classList.add('d4');
    GRATIS: los 24 regalos son gratis.
    En las dos, un día que todavía no llega muestra un meme. */
 (function(){
-  // Modo alumnas sólo en /calendario/?alumnas (adonde manda /alumnas/) y con
-  // un acceso válido guardado. El link público /calendario/ siempre muestra la
-  // versión diaria, aunque ese navegador ya haya entrado como alumna.
-  const VERSION = (function(){
-    try {
-      if (!new URLSearchParams(location.search).has('alumnas')) return 'gratis';
-      const t = localStorage.getItem('cym-alumna-acceso'); if (!t) return 'gratis';
-      const b = t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
-      const c = JSON.parse(atob(b + '==='.slice((b.length + 3) % 4)));
-      if (c.aud === 'cym-advent-2026' && c.scope === 'student' && c.exp * 1000 > Date.now()) return 'alumnas';
-    } catch (e) {}
-    return 'gratis';
-  })();
+  // La versión de alumnas vive aparte, en /calendario/alumnas/. Los enlaces
+  // viejos a /calendario/?alumnas la siguen encontrando.
+  if (new URLSearchParams(location.search).has('alumnas')) { location.replace('alumnas/'); return; }
+  const VERSION = 'gratis';
   const VENTA = VERSION === 'venta';
   const ALUMNAS = VERSION === 'alumnas';
   const K_MODO = 'adv-alumnas-modo';   // 'dia' = un regalo al día · 'todo' = todo desbloqueado
@@ -2102,29 +2136,29 @@ document.body.classList.add('d4');
   const ICO_ABIERTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg>';
 
   /* ---- memes del tablero de Pieri ---- */
-  const MEMES = [
-    ['m01','Lo decreto: hoy es {n} de diciembre ✨ El calendario: no. {faltan}.','Chica haciendo un marco con los dedos'],
-    ['m02','Yo, sonriendo amablemente mientras te digo que no. El {n} se abre {en} 🙂','Gato con sonrisa incómoda'],
-    ['m03','Esa emoción guárdala para el {n} de diciembre. {faltan}.','Hormiga con ojos enormes y emocionada'],
-    ['m04','Yo refrescando la página cada 5 minutos a ver si ya se abrió el {n}.','Gato frente a un portátil'],
-    ['m05','Te vi intentando abrir el {n} antes de tiempo 👀','Pez mirando de reojo'],
-    ['m06','Perdón, de verdad, pero no 😭 El {n} se abre el {n} de diciembre.','Chica llorando con un pañuelo'],
-    ['m07','Ni pagando se abre antes, amiga. Vuelve {en} 💸','Muñeca secándose una lágrima con un billete'],
-    ['m08','Leyendo la letra pequeña: «un regalo por día». Sí, dice eso.','Oso leyendo un papel, confundido'],
-    ['m09','Cuando ya abriste el de hoy y quieres más. Te entiendo, pero el {n} llega {en}.','Muñeca con la mano en la frente'],
-    ['m10','Yo, esperando {dias} más por el regalo {n}:','Criatura gritando entre llamas'],
-    ['m11','Cargando regalo {n}… ⏳ Tiempo estimado: {dias}.','Pez azul con ícono de carga'],
-    ['m12','Pensaste que ibas a ver el {n} antes que nadie, ¿verdad? Casi.','Niña con sonrisa pícara'],
-    ['m13','¿Y qué quieres que haga? El calendario dice {n} de diciembre.','Gato blanco encogiéndose de hombros'],
-    ['m14','El regalo {n} te manda saludos y te espera {en} ✌️','Hámster saludando'],
-    ['m15','Yo haciéndome la tranquila mientras faltan {dias} para el regalo {n} 🔥','Chica sonriendo mientras todo explota detrás'],
-    ['m16','—¿Y si lo abro solo un poquito? 👉👈 —No. Se abre el {n} de diciembre.','Pato tímido juntando los dedos'],
-    ['m17','Yo cuando me preguntan qué hay en el regalo {n}: 🤐','Pato nervioso'],
-    ['m18','⚠️ Alerta de spoiler: el regalo {n} sigue envuelto. Vuelve {en}.','Perro con señal de alerta'],
-    ['m19','Mirando de cerquita a ver si se ve algo del regalo {n}… nada. {faltan}.','Chico entrecerrando los ojos'],
-    ['m20','El calendario cuando intentas abrir el {n} antes de tiempo:','Mono de peluche mirando de reojo, incómodo']
-  ];
-  const TITULOS = ['¡Todavía no! 🙈','Ey, ¿adónde vas? ✋','Paciencia, amiga ✨','Spoiler: todavía no','Casi, pero no 😌'];
+  // [imagen, título (arriba), frase (abajo), descripción de la imagen]. Tokens: {n} regalo · {en} "mañana"/"en X días" · {faltan} "Faltan X días" · {dias} "X días"
+  const MEMES = {
+    m01:['m01','Paciencia, amiga ✨','Ya prontooo se desbloquea este regalito 🤭','Chica haciendo un marco con los dedos'],
+    m02:['m02','Spoiler: todavía no','Yo, sonriendo amablemente mientras te digo que no 🙂','Gato con sonrisa incómoda'],
+    m03:['m03','Esa emoción guárdala para el {n} de diciembre 😉','{faltan} ✨','Hormiga con ojos enormes y emocionada'],
+    m04:['m04','¡Todavía no! 🙈','Yo refrescando la página cada 5 minutos a ver si ya se abrió el {n}.','Gato frente a un portátil'],
+    m05:['m05','Hey, ¿adónde vas? ✋','Te vi intentando abrir el {n} antes de tiempo 👀','Pez mirando de reojo'],
+    m06:['m06','Paciencia, amiga ✨','Perdón, de verdad, pero no 😭 El {n} se abre el {n} de diciembre.','Chica llorando con un pañuelo'],
+    m07:['m07','Spoiler: todavía no','Ni pagando se abre antes, amiga. Vuelve {en} 💸','Muñeca secándose una lágrima con un billete'],
+    m08:['m08','Déjame revisar… 🧐','Nop. Aquí dice clarito que el {n} se abre {en} 😅','Oso leyendo un papel, confundido'],
+    m09:['m09','Casi, pero no 😌','Cuando ya abriste el de hoy y quieres más. Te entiendo, pero el {n} llega {en}.','Muñeca con la mano en la frente'],
+    m10:['m10','¡Nooo, espera! 😱','Así nos pusimos cuando vimos que intentabas abrir el {n} antes de tiempo 🔥','Criatura gritando entre llamas'],
+    m11:['m11','¿Se te olvidó? 🐟','Es un regalito por díaaa 🫶 El {n} llega {en}.','Pez azul con ícono de carga'],
+    m12:['m12','Spoiler: todavía no','Pensaste que ibas a ver el {n} antes que nadie, ¿verdad? Casi.','Niña con sonrisa pícara'],
+    m13:['m13','Casi, pero no 😌','¿Y qué quieres que haga? El calendario dice {n} de diciembre.','Gato blanco encogiéndose de hombros'],
+    m14:['m14','¡Todavía no! 🙈','El regalo {n} te manda saludos y te espera {en} ✌️','Hámster saludando'],
+    m15:['m15','Yo viendo cómo te está encantando el calendario 🥹','Nos vemos {en} 💗','Chica sonriendo mientras todo explota detrás'],
+    m16:['m16','Paciencia, amiga ✨','Ya falta poquito… ya prontooo lo ves, amoooor 💗','Pato tímido juntando los dedos'],
+    m18:['m18','Spoiler: todavía no','⚠️ Alerta de spoiler: el regalo {n} sigue envuelto. Vuelve {en}.','Perro con señal de alerta'],
+    m20:['m20','Hey, ¿adónde vas? ✋','El calendario cuando intentas abrir el {n} antes de tiempo:','Mono de peluche mirando de reojo, incómodo']
+  };
+  // qué meme sale en cada regalo (1 → 24). Los favoritos se repiten en los huecos.
+  const MEME_DIA = ['m05','m01','m02','m03','m04','m05','m06','m07','m08','m09','m10','m11','m12','m13','m14','m15','m16','m14','m18','m06','m20','m07','m09','m12'];
   function faltan(n){
     if (PREVIEW) return n - diaDeHoy();
     const hoy = new Date(); hoy.setHours(0,0,0,0);
@@ -2272,49 +2306,51 @@ document.body.classList.add('d4');
   }
 
 
-  /* ---- registro con correo (versión gratis) ----
-     Se pide una sola vez por dispositivo, cuando abre su primer regalo.
-     Luego cuenta en silencio sus visitas (una por día) y qué regalos abre. */
+  /* ---- formulario de acceso (página pública) ----
+     La casita y los regalos se abren libres. La PRIMERA vez que toca un botón de recurso
+     (descargar, ver, abrir, artefacto…) sale el formulario. Se llena una sola vez por dispositivo.
+     En otro dispositivo: botón "Ya llené mis datos" → escribe su correo → se verifica con el CRM. */
   const REGISTRO = {
     activo: VERSION === 'gratis',
-    url: 'https://automation.creaymonetiza.perfectflow.cloud/api/v1/webhooks/jcYp3yEe3GHSoyglbdaFG/sync', // ← URL que recibe los datos (Kit, Brevo, Google Sheets o una función de Netlify). Vacío = solo en este navegador.
-    volverAPedirHoras: 48, // horas que pasan antes de volver a pedirle que confirme su correo (ya viene escrito: es un toque). 0 = nunca.
-    formato: 'json'        // 'json' = cuerpo JSON (text/plain) · 'form' = campos de formulario (application/x-www-form-urlencoded)
+    url: 'https://automation.creaymonetiza.perfectflow.cloud/api/v1/webhooks/jcYp3yEe3GHSoyglbdaFG/sync', // flujo «Calendario de Adviento · Acceso de alumnas y registro CRM» (Activepieces de PerfectFlow)
+    verificarUrl: 'https://automation.creaymonetiza.perfectflow.cloud/api/v1/webhooks/jcYp3yEe3GHSoyglbdaFG/sync', // mismo flujo, acción «exists»: responde {existe:true|false}
+    formato: 'json',
+    etiqueta: 'Calendario de Adviento'
   };
-  const K_REG = 'adv-registro';
+  const K_REG = 'adv-registro', K_DEMO = 'adv-correos-demo';
   function leerReg(){ try{ return JSON.parse(LS.get(K_REG) || 'null'); }catch(e){ return null; } }
   function escribirReg(r){ LS.set(K_REG, JSON.stringify(r)); }
-  function registrada(){
-    if (!REGISTRO.activo) return true;
-    const r = leerReg(); if (!r || !r.correo) return false;
-    if (REGISTRO.volverAPedirHoras > 0 && Date.now() - (r.confirmado || 0) >= REGISTRO.volverAPedirHoras * 36e5) return false;
-    return true;
-  }
+  function registrada(){ if (!REGISTRO.activo) return true; const r = leerReg(); return !!(r && r.correo); }
+  // Los eventos van por una cola local con reintentos: si la red falla, salen después.
+  // Cada uno lleva su event_id, así que un reintento no duplica nada en el CRM.
   const eventQueue = AdventEvents.create({ url: REGISTRO.url, wrap: event => ({ action: 'event', event }) });
+  const TIPOS = { registro: 'registration', acceso: 'access', recurso: 'resource', visita: 'visit', apertura: 'open' };
   function enviar(tipo, datos){
-    if (!REGISTRO.url) return;
-    const r = leerReg() || {};
-    const types = { registro: 'registration', reconfirmacion: 'confirmation', visita: 'visit', apertura: 'open' };
-    const extra = datos || {};
-    eventQueue.enqueue({ event_id: crypto.randomUUID(), event_type: types[tipo], email: r.correo || '',
+    if (!REGISTRO.url || !TIPOS[tipo]) return;
+    const r = leerReg() || {}, extra = datos || {};
+    const ev = { event_id: crypto.randomUUID(), event_type: TIPOS[tipo], email: r.correo || '',
       name: r.nombre || '', device: r.id || '', occurred_at: new Date().toISOString(),
-      page: location.origin + location.pathname, day: extra.dia, count: extra.veces || extra.visitas,
-      consent: (tipo === 'registro' || tipo === 'reconfirmacion') ? true : undefined,
-      consent_text: document.getElementById('reg-acepto')?.closest('label')?.textContent.trim() || '' });
+      page: location.origin + location.pathname, label: REGISTRO.etiqueta, origin: 'calendario-adviento',
+      day: extra.dia === '' || extra.dia == null ? undefined : +extra.dia, count: extra.veces || extra.visitas,
+      button: extra.boton, verified: extra.verificado };
+    if (tipo === 'registro'){
+      ev.consent = extra.acepto === 'sí';
+      ev.consent_text = document.querySelector('.reg-ok')?.textContent.trim() || '';
+      ev.answers = { instagram: extra.instagram, edad: extra.edad, pais: extra.pais, ocupacion: extra.ocupacion,
+        punto: extra.punto, dificultad: extra.dificultad, meta_2027: extra.meta_2027, ingreso_deseado: extra.ingreso_deseado };
+    }
+    eventQueue.enqueue(ev);
   }
   const hoyISO = () => AdventClock.localDate();
   function guardarReg(correo, nombre){
     const prev = leerReg() || {};
     const sameEmail = prev.correo === correo;
     escribirReg({ correo, nombre, id: prev.id || (Math.random().toString(36).slice(2) + Date.now().toString(36)),
-      fecha: sameEmail ? (prev.fecha || Date.now()) : Date.now(), confirmado: Date.now(),
-      visitas: sameEmail ? (prev.visitas || 1) : 1, ultimaVisita: hoyISO(),
-      aperturas: sameEmail ? (prev.aperturas || {}) : {} });
-    enviar(sameEmail ? 'reconfirmacion' : 'registro');
-    if (!sameEmail) enviar('visita', { visitas: 1 });
+      fecha: sameEmail ? (prev.fecha || Date.now()) : Date.now(), visitas: sameEmail ? (prev.visitas || 1) : 1,
+      ultimaVisita: hoyISO(), aperturas: sameEmail ? (prev.aperturas || {}) : {} });
   }
   (function contarVisita(){
-    const r = leerReg(); if (!r || !r.correo || r.ultimaVisita === hoyISO()) return;
+    const r = leerReg(); if (!REGISTRO.activo || !r || !r.correo || r.ultimaVisita === hoyISO()) return;
     r.ultimaVisita = hoyISO(); r.visitas = (r.visitas || 0) + 1; escribirReg(r);
     enviar('visita', { visitas: r.visitas });
   })();
@@ -2323,32 +2359,179 @@ document.body.classList.add('d4');
     r.aperturas = r.aperturas || {}; r.aperturas[n] = (r.aperturas[n] || 0) + 1; escribirReg(r);
     enviar('apertura', { dia: n, veces: r.aperturas[n] });
   }
-  function formRegistro(cont, n){
-    const prev = leerReg() || {};
-    cont.innerHTML = `
-      <form class="reg-form" novalidate>
-        <input type="text" id="reg-nombre" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre" value="${(prev.nombre||'').replace(/"/g,'&quot;')}">
-        <input type="email" id="reg-correo" placeholder="tu@correo.com" autocomplete="email" aria-label="Tu correo" value="${(prev.correo||'').replace(/"/g,'&quot;')}">
-        <label class="reg-ok"><input type="checkbox" id="reg-acepto"${prev.correo ? ' checked' : ''}> <span>Acepto recibir los regalos y novedades del Campus por correo.</span></label>
-        <button class="btn btn-oro" type="submit">Abrir mi regalo 🎁</button>
-        <span class="pay-err" aria-live="polite"></span>
-        <p class="reg-mini">${prev.correo ? 'Tu correo ya está escrito: solo toca el botón.' : `Lo recordamos en este dispositivo${REGISTRO.volverAPedirHoras ? ` y solo te pediremos confirmarlo cada ${REGISTRO.volverAPedirHoras % 24 === 0 ? (REGISTRO.volverAPedirHoras/24 === 1 ? 'día' : REGISTRO.volverAPedirHoras/24 + ' días') : REGISTRO.volverAPedirHoras + ' horas'}, con un toque` : ''}. Puedes darte de baja cuando quieras.`}</p>
-      </form>`;
-    const f = cont.querySelector('form'), err = f.querySelector('.pay-err');
-    const correo = f.querySelector('#reg-correo'), acepto = f.querySelector('#reg-acepto');
-    (prev.correo ? f.querySelector('button') : f.querySelector('#reg-nombre')).focus();
-    f.addEventListener('input', () => err.textContent = '');
-    f.addEventListener('submit', e => {
-      e.preventDefault();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())){ err.textContent = 'Escribe un correo válido, por ejemplo tu@correo.com.'; correo.focus(); return; }
-      if (!acepto.checked){ err.textContent = 'Marca la casilla para recibir tus regalos por correo.'; return; }
-      guardarReg(correo.value.trim().toLowerCase(), f.querySelector('#reg-nombre').value.trim());
-      aviso('¡Lista! Ya tienes acceso a todos tus regalos 💗');
-      tarjeta.classList.remove('meme', 'registro');
-      mostrar(n);
-      if (!FX.empezar(ventanas[n])) $('cerrar').focus();
-    });
+  // ¿este correo ya llenó el formulario? → true / false / null (no se pudo comprobar)
+  async function yaRegistrada(correo){
+    if (!REGISTRO.verificarUrl){
+      if (!PREVIEW) return null;
+      try{ return JSON.parse(LS.get(K_DEMO) || '[]').includes(correo); }catch(e){ return false; }
+    }
+    try{
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 7000);
+      const res = await fetch(REGISTRO.verificarUrl, { method:'POST', body: JSON.stringify({ action: 'exists', email: correo }),
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal: ctl.signal });
+      clearTimeout(t);
+      if (!res.ok) return null;
+      const j = await res.json();
+      return typeof j.existe === 'boolean' ? j.existe : null;
+    }catch(e){ return null; }
   }
+
+  const PUNTOS = ['Estoy empezando', 'Ya me han pagado', 'Vivo de esto'];
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const regVelo = document.createElement('div');
+  regVelo.className = 'reg-velo'; regVelo.setAttribute('aria-hidden', 'true');
+  regVelo.innerHTML = `
+    <div class="reg-caja" role="dialog" aria-modal="true" aria-labelledby="reg-t">
+      <button type="button" class="cerrar reg-x" aria-label="Cerrar">×</button>
+      <div class="reg-vista" data-v="form">
+        <p class="reg-kicker">Una sola vez y listo ✨</p>
+        <h2 id="reg-t">Antes de abrir tu regalo, cuéntanos de ti</h2>
+        <button type="button" class="reg-ya">💌 <span><b>¿Ya llenaste esto en otro celular o compu?</b> Toca aquí y entra solo con tu correo</span></button>
+        <form class="reg-f" novalidate>
+          <fieldset><legend>Sobre ti</legend>
+            <label>Nombre<input name="nombre" type="text" autocomplete="given-name" required></label>
+            <label>Correo<input name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required></label>
+            <label>Instagram<input name="instagram" type="text" autocapitalize="off" autocomplete="off" placeholder="@tucuenta" required></label>
+            <div class="reg-2">
+              <label>Edad<input name="edad" type="number" inputmode="numeric" min="18" max="99" required></label>
+              <label>País<input name="pais" type="text" autocomplete="country-name" required></label>
+            </div>
+            <label>¿A qué te dedicas ahora?<input name="ocupacion" type="text" placeholder="Ej: diseñadora, estudiante, mamá y creadora…" required></label>
+          </fieldset>
+          <fieldset><legend>Tu momento como creadora</legend>
+            <div class="reg-l" id="reg-punto-t">¿En qué punto estás?</div>
+            <div class="reg-chips" role="radiogroup" aria-labelledby="reg-punto-t">
+              ${PUNTOS.map(p => `<label><input type="radio" name="punto" value="${p}" required><span>${p}</span></label>`).join('')}
+            </div>
+            <label>¿Qué es lo que más te cuesta?<input name="dificultad" type="text" placeholder="Ej: ser constante, vender sin sentirme vendedora…" required></label>
+            <label>¿Qué quieres conseguir en 2027?<input name="meta_2027" type="text" required></label>
+            <label>¿Cuánto te gustaría ganar al mes?<input name="ingreso_deseado" type="text" placeholder="Ej: 1.500 €" required></label>
+          </fieldset>
+          <label class="reg-ok"><input type="checkbox" name="acepto"> <span>Acepto la <a href="https://campuscreaymonetiza.com/privacidad.html#calendario" target="_blank" rel="noopener">Política de Privacidad</a> y recibir los regalos y novedades del Campus por correo.</span></label>
+          <span class="pay-err" aria-live="polite"></span>
+          <button class="btn btn-oro" type="submit">Listo, abrir mi regalo 🎁</button>
+          <p class="reg-mini">Lo llenas una sola vez: este dispositivo te recordará. Puedes darte de baja cuando quieras.</p>
+        </form>
+      </div>
+      <div class="reg-vista" data-v="ya" hidden>
+        <p class="reg-kicker">¡Qué bueno verte de nuevo! 💗</p>
+        <h2>Entra con tu correo</h2>
+        <p class="reg-sub">Escribe el correo con el que llenaste el formulario y seguimos.</p>
+        <form class="reg-f reg-f-ya" novalidate>
+          <label>Correo<input name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required></label>
+          <span class="pay-err" aria-live="polite"></span>
+          <button class="btn btn-oro" type="submit">Continuar 🎁</button>
+          <button type="button" class="reg-volver">Todavía no lo he llenado</button>
+        </form>
+      </div>
+      <div class="reg-vista reg-centro" data-v="listo" hidden>
+        <p class="reg-kicker">Te encontramos 💗</p>
+        <h2>¡Bienvenida de vuelta!</h2>
+        <p class="reg-sub">Este dispositivo ya te recuerda. Tu regalo te espera:</p>
+        <a class="btn btn-oro reg-abrir" href="#" target="_blank" rel="noopener">Abrir mi regalo 🎁</a>
+      </div>
+    </div>`;
+  document.body.appendChild(regVelo);
+  const vista = v => { regVelo.querySelectorAll('.reg-vista').forEach(x => x.hidden = x.dataset.v !== v); regVelo.querySelector('.reg-caja').scrollTop = 0; };
+  const fForm = regVelo.querySelector('.reg-f:not(.reg-f-ya)'), fYa = regVelo.querySelector('.reg-f-ya');
+  let pendiente = null, focoAntes = null;   // el enlace que quería abrir
+
+  function abrirForm(enlace){
+    pendiente = enlace; focoAntes = document.activeElement;
+    vista('form');
+    const nota = fForm.querySelector('.reg-nota'); if (nota) nota.remove();
+    fForm.querySelector('.pay-err').textContent = ''; fYa.querySelector('.pay-err').textContent = '';
+    regVelo.classList.add('abierto'); regVelo.setAttribute('aria-hidden', 'false');
+    setTimeout(() => regVelo.querySelector('.reg-ya').focus(), 60);
+  }
+  function cerrarForm(){
+    if (!regVelo.classList.contains('abierto')) return;
+    regVelo.classList.remove('abierto'); regVelo.setAttribute('aria-hidden', 'true');
+    pendiente = null; if (focoAntes && focoAntes.focus) focoAntes.focus();
+  }
+  function seguir(msg){
+    const e = pendiente;
+    regVelo.classList.remove('abierto'); regVelo.setAttribute('aria-hidden', 'true'); pendiente = null;
+    if (e){
+      enviar('recurso', { dia: actual || '', boton: e.id === 'm-art' ? 'artefacto' : 'recurso' });
+      const t = document.createElement('a'); t.href = e.href; t.target = '_blank'; t.rel = 'noopener';
+      document.body.appendChild(t); t.click(); t.remove();
+    }
+    aviso(msg);
+  }
+  regVelo.querySelector('.reg-x').addEventListener('click', cerrarForm);
+  regVelo.addEventListener('click', e => { if (e.target === regVelo) cerrarForm(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && regVelo.classList.contains('abierto')){ e.stopPropagation(); cerrarForm(); } }, true);
+  regVelo.querySelector('.reg-ya').addEventListener('click', () => {
+    const c = fForm.elements.correo.value.trim(); if (c) fYa.elements.correo.value = c;
+    vista('ya'); setTimeout(() => fYa.elements.correo.focus(), 30);
+  });
+  regVelo.querySelector('.reg-volver').addEventListener('click', () => { vista('form'); setTimeout(() => fForm.elements.nombre.focus(), 30); });
+  [fForm, fYa].forEach(f => f.addEventListener('input', e => { f.querySelector('.pay-err').textContent = ''; e.target.removeAttribute('aria-invalid'); }));
+
+  const ERR = { nombre:'Cuéntanos tu nombre 💗', correo:'Escribe un correo válido, por ejemplo tu@correo.com.',
+    instagram:'Déjanos tu Instagram, por ejemplo @tucuenta.', edad:'Escribe tu edad en números.', pais:'¿Desde qué país nos escribes?', ocupacion:'Cuéntanos a qué te dedicas ahora.',
+    punto:'Elige en qué punto estás.', dificultad:'Cuéntanos qué es lo que más te cuesta.', meta_2027:'Cuéntanos qué quieres conseguir en 2027.', ingreso_deseado:'Dinos cuánto te gustaría ganar al mes.' };
+  const correoOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  fForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const el = fForm.elements, v = k => (el[k].value || '').trim(), err = fForm.querySelector('.pay-err');
+    const ig = v('instagram').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[\/?].*$/, '').replace(/^@+/, '');
+    const malo = Object.keys(ERR).find(k =>
+      k === 'correo' ? !correoOk(v(k)) :
+      k === 'instagram' ? !ig :
+      k === 'edad' ? !(+v(k) >= 18 && +v(k) <= 99) :
+      k === 'punto' ? !fForm.querySelector('input[name=punto]:checked') : !v(k));
+    if (malo){
+      const ed = +v('edad');
+      err.textContent = malo === 'edad' && ed >= 1 && ed < 18 ? 'El calendario es solo para mayores de 18 años 💗' : ERR[malo];
+      const campo = malo === 'punto' ? fForm.querySelector('input[name=punto]') : el[malo];
+      if (malo !== 'punto') campo.setAttribute('aria-invalid', 'true');
+      campo.focus(); return;
+    }
+    if (!el.acepto.checked){ err.textContent = 'Marca la casilla para recibir tus regalos.'; el.acepto.focus(); return; }
+    const correo = v('correo').toLowerCase();
+    guardarReg(correo, v('nombre'));
+    enviar('registro', { instagram: '@' + ig, edad: v('edad'), pais: v('pais'), ocupacion: v('ocupacion'),
+      punto: fForm.querySelector('input[name=punto]:checked').value, dificultad: v('dificultad'), meta_2027: v('meta_2027'),
+      ingreso_deseado: v('ingreso_deseado'), acepto: 'sí' });
+    enviar('visita', { visitas: 1 });   // la visita de hoy: contarVisita ya corrió al cargar, sin registro
+    seguir('¡Lista! Ya tienes acceso a todos tus regalos 💗');
+  });
+  fYa.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = fYa.querySelector('.pay-err'), correo = fYa.elements.correo.value.trim().toLowerCase(), b = fYa.querySelector('button[type=submit]');
+    if (!correoOk(correo)){ err.textContent = ERR.correo; fYa.elements.correo.focus(); return; }
+    b.disabled = true; b.textContent = 'Buscándote… 🔎';
+    const ok = await yaRegistrada(correo);
+    b.disabled = false; b.textContent = 'Continuar 🎁';
+    if (ok === false){
+      vista('form');
+      fForm.elements.correo.value = correo;
+      let nota = fForm.querySelector('.reg-nota');
+      if (!nota){ nota = document.createElement('div'); nota.className = 'reg-nota'; fForm.prepend(nota); }
+      nota.innerHTML = '<b>Ups, parece que todavía no te tenemos en nuestra lista 🥺</b> No pasa nada: completa el formulario (es rapidito) y disfruta tus regalos 💗';
+      setTimeout(() => fForm.elements.nombre.focus(), 30);
+      return;
+    }
+    guardarReg(correo, '');
+    enviar('acceso', { verificado: ok === true ? 'sí' : 'no se pudo comprobar' });
+    if (!pendiente){ cerrarForm(); aviso('¡Te encontramos! Disfruta tus regalos 💗'); return; }
+    const lnk = regVelo.querySelector('.reg-abrir');
+    lnk.href = pendiente.href; lnk.dataset.boton = pendiente.id === 'm-art' ? 'artefacto' : 'recurso';
+    vista('listo'); setTimeout(() => lnk.focus(), 30);
+  });
+  regVelo.querySelector('.reg-abrir').addEventListener('click', e => {
+    enviar('recurso', { dia: actual || '', boton: e.currentTarget.dataset.boton });
+    regVelo.classList.remove('abierto'); regVelo.setAttribute('aria-hidden', 'true'); pendiente = null;
+  });
+  // primer clic en un recurso → formulario; después, cuenta el clic
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#m-enlace, #m-art');
+    if (!a || !REGISTRO.activo || !a.getAttribute('href')) return;
+    if (!registrada()){ e.preventDefault(); abrirForm(a); return; }
+    enviar('recurso', { dia: actual || '', boton: a.id === 'm-art' ? 'artefacto' : 'recurso' });
+  }, true);
 
   /* ---- alumnas: botón de modo arriba ---- */
   if (ALUMNAS){
@@ -2371,38 +2554,27 @@ document.body.classList.add('d4');
   const tarjeta = document.querySelector('.tarjeta');
   const fig = document.createElement('figure'); fig.className = 'meme-fig'; fig.hidden = true;
   fig.innerHTML = '<img alt="" decoding="async">';
-  $('m-titulo').before(fig);
+  $('m-titulo').after(fig);
   const extra = document.createElement('div'); extra.id = 'pay-tarjeta';
   $('m-texto').after(extra);
   const _mostrar = window.mostrar;
   window.mostrar = function(n){
     _mostrar(n);
     extra.innerHTML = '';
-    tarjeta.classList.remove('premium', 'meme', 'con-nota', 'registro');
+    tarjeta.classList.remove('premium', 'meme', 'con-nota');
     fig.hidden = true;
     if (estaBloqueada(n)){
-      const [id, txt, alt] = MEMES[(n - 2 + 20) % 20];
+      const [id, tit, txt, alt] = MEMES[MEME_DIA[n - 1]];
       tarjeta.classList.add('meme');
       fig.hidden = false;
       const img = fig.querySelector('img'); img.src = `memes/${id}.jpg`; img.alt = 'Meme: ' + alt;
       $('m-tipo').style.display = ''; $('m-tipo').textContent = `Se abre el ${n} de diciembre`;
-      $('m-titulo').textContent = TITULOS[n % TITULOS.length];
+      $('m-titulo').textContent = copy(tit, n);
       $('m-texto').textContent = copy(txt, n);
       if (esPremium(n)){
         extra.innerHTML = `<div class="meme-nota">Y cuando llegue, es uno de los 21 regalos premium.<br><button type="button" class="pay-link">Desbloquear los 24 · ${PRECIO}</button></div>`;
         extra.querySelector('button').addEventListener('click', () => checkout(extra));
       }
-      return;
-    }
-    if (!registrada()){
-      tarjeta.classList.add('meme', 'registro');
-      vistas.delete(n); guardar(); _pintar();
-      $('m-enlace').style.display = 'none'; $('m-art').hidden = true;
-      $('m-tipo').style.display = ''; $('m-tipo').textContent = `Regalo ${n} · gratis`;
-      const prev = leerReg();
-      $('m-titulo').textContent = prev && prev.correo ? 'Hola de nuevo 👋' : '¿A dónde te mandamos tus regalos?';
-      $('m-texto').textContent = prev && prev.correo ? 'Solo confirma que eres tú y sigue abriendo tus regalos.' : 'Déjanos tu correo y abre los 24 regalos. Cada mañana te avisamos cuando se abre uno nuevo.';
-      formRegistro(extra, n);
       return;
     }
     contarApertura(n);
@@ -2420,7 +2592,7 @@ document.body.classList.add('d4');
   };
   const _abrir = window.abrir;
   window.abrir = function(n){
-    if ((esPremium(n) || !registrada()) && !estaBloqueada(n)){
+    if (esPremium(n) && !estaBloqueada(n)){
       const g = ventanas[n]; ultimoFoco = g;
       mostrar(n); FX.limpiar();
       velo.classList.add('abierto'); velo.setAttribute('aria-hidden','false');
@@ -2447,7 +2619,8 @@ document.body.classList.add('d4');
       ['¿Cómo entro desde otro dispositivo?','Escribe tu correo y te llega un enlace para entrar. Sin contraseñas.'],
       ['Soy alumna del Campus, ¿tengo que pagar?','No. Entras gratis con el correo con el que te registraste en el Campus.']
     ] : [
-      ['¿Qué pasa si intento abrir un día antes?','Nada grave: te sale un meme y te esperamos ese día. 😌']
+      ['¿Qué pasa si intento abrir un día antes?','Nada grave: te sale un meme y te esperamos ese día. 😌'],
+      ...(REGISTRO.activo ? [['Ya llené el formulario, ¿entro desde otro celular?','Sí. Cuando te salga el formulario, toca «¿Ya llenaste esto en otro celular o compu?» y escribe tu correo.']] : [])
     ]),
     ['¿Qué tipo de regalos son?','Plantillas de Canva, guías en PDF, herramientas web, tutoriales en video y skills de Claude para crear y monetizar tu contenido.']
   ];
@@ -2477,8 +2650,8 @@ document.body.classList.add('d4');
   if (PREVIEW && !VENTA) $('demo-pago-l').remove();
   if (PREVIEW && ALUMNAS) document.querySelector('.demo-barra .seg').remove();   // en alumnas manda el botón de modo de arriba
   if (PREVIEW && REGISTRO.activo){
-    const bc = document.createElement('button'); bc.type = 'button'; bc.textContent = 'Borrar mi correo';
-    bc.addEventListener('click', () => { LS.del(K_REG); if (velo.classList.contains('abierto')) cerrar(); aviso('Correo borrado: al abrir un regalo te lo pedirá de nuevo.'); });
+    const bc = document.createElement('button'); bc.type = 'button'; bc.textContent = 'Borrar mis datos';
+    bc.addEventListener('click', () => { LS.del(K_REG); if (velo.classList.contains('abierto')) cerrar(); aviso('Datos borrados: al tocar un recurso te saldrá el formulario.'); });
     $('demo-min').before(bc);
   }
   for (let n=1;n<=24;n++){ const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); }

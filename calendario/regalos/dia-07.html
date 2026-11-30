@@ -169,6 +169,7 @@ input[type=range]{width:100%;accent-color:var(--cereza);height:32px;margin:0}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:480px){.formula{flex-direction:column;align-items:stretch}.formula .btn{align-self:flex-start}}
 </style>
+<style>.cierre a.btn{text-decoration:none;display:inline-flex;text-align:center;height:auto;min-height:46px;padding-top:12px;padding-bottom:10px}</style><style id="movil-letra">@media (max-width:640px){.eyebrow{font-size:12.5px!important}.dia small{font-size:12.5px!important}.tag{font-size:12.5px!important}.ejemplo .fila b{font-size:12.5px!important}.card .v b{font-size:12.5px!important}.pie{font-size:12.5px!important}}</style>
 </head>
 <body>
 <div class="papel" aria-hidden="true"></div>
@@ -274,8 +275,11 @@ input[type=range]{width:100%;accent-color:var(--cereza);height:32px;margin:0}
   </section>
 
   <div class="cierre">
-    <h3>¿Quieres trabajar tu modelo con más detalle?</h3>
-    <p>Escríbenos por DM a @creaymonetizacampus con las palabras <b>YA TENGO MI MODELO</b>.</p>
+    <div data-cta>
+    <h3>¿Y después del hook qué? 👀</h3>
+    <p>Con esto ya tienes con qué frenar el scroll. Perooo para que tu contenido te traiga clientas o marcas, hace falta una estrategia detrás. En el Campus la armamos contigo, con tu nicho y tus objetivos: te armamos un plan de contenido 100% personalizado 💗</p>
+    <p style="margin:12px 0 14px"><a class="btn pri" data-agenda href="https://ig.me/m/creaymonetizacampus" target="_blank" rel="noopener">Accede a una entrevista de admisión</a></p>
+    </div>
     <div class="pie">Creadora, vuelve mañana por tu regalo · Pieri × Campus</div>
   </div>
 </main>
@@ -524,6 +528,21 @@ input[type=range]{width:100%;accent-color:var(--cereza);height:32px;margin:0}
   b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);});
   document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('cal-claude').contains(e.target))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+<script>
+/* ===== CTA de agendar llamada =====
+   PERFECT FLOW: pega aquí el link de la LANDING DE LAS HOJAS DE RUTA.
+   Mientras esté vacío, el botón «Agenda tu llamada» abre el DM de Instagram del Campus. */
+(function(){
+  const AGENDA_URL="";
+  /* Versión alumnas: el armado lo cambia a true y quita el bloque de CTA. */
+  const SIN_CTA=false;
+  const ap=()=>{
+    if(SIN_CTA){document.querySelectorAll('[data-cta]').forEach(el=>el.remove());return}
+    if(AGENDA_URL)document.querySelectorAll('a[data-agenda]').forEach(a=>{if(a.getAttribute('href')!==AGENDA_URL)a.href=AGENDA_URL});
+  };
+  ap();new MutationObserver(ap).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>

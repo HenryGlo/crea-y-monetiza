@@ -1,8 +1,8 @@
 // Acceso de alumnas. La landing habla directo con el Activepieces del cliente:
 // el flujo «Calendario de Adviento · Acceso de alumnas y registro CRM» pregunta
 // a PerfectFlow si el correo es una alumna y, si lo es, le manda el código.
-// Los regalos son los mismos del calendario público: el acceso sólo abre el
-// modo alumnas («Todo desbloqueado») en /calendario/?alumnas, no protege archivos.
+// La página de alumnas es /calendario/alumnas/ (sus regalos van sin CTA de venta).
+// El acceso guarda el token que esa página pide para mostrarse; no protege archivos.
 (() => {
   const ENDPOINT = 'https://automation.creaymonetiza.perfectflow.cloud/api/v1/webhooks/jcYp3yEe3GHSoyglbdaFG/sync';
   const KEY = 'cym-alumna-acceso';
@@ -14,7 +14,7 @@
   try {
     const t = localStorage.getItem(KEY), b = t && t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
     const c = b && JSON.parse(atob(b + '==='.slice((b.length + 3) % 4)));
-    if (c && c.aud === 'cym-advent-2026' && c.scope === 'student' && c.exp * 1000 > Date.now()) { location.replace('/calendario/?alumnas'); return; }
+    if (c && c.aud === 'cym-advent-2026' && c.scope === 'student' && c.exp * 1000 > Date.now()) { location.replace('/calendario/alumnas/'); return; }
   } catch (_) {}
   let checking = false, busy = false;
   restart.addEventListener('click', () => {
@@ -35,7 +35,7 @@
       if (!response.ok || !result.ok) throw new Error(result.message || 'No pudimos completar el acceso. Intenta de nuevo en un minuto.');
       if (checking) {
         try { localStorage.setItem(KEY, result.token); } catch (_) {}
-        location.replace('/calendario/?alumnas');
+        location.replace('/calendario/alumnas/');
         return;
       }
       checking = true; email.readOnly = true; codeField.hidden = false; otp.required = true;

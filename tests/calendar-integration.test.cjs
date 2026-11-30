@@ -22,15 +22,14 @@ test('approved student version retains both daily and all-open modes', () => {
   assert.equal(context.window.diaDeHoy(), 24);
 });
 
-test('requires reconfirmation after 48 hours and supports disabling reconfirmation', () => {
-  const fn = html.slice(html.indexOf('  function registrada(){'), html.indexOf('  const eventQueue'));
-  let elapsed = 47 * 3600000;
-  const context = { REGISTRO: { activo: true, volverAPedirHoras: 48 }, leerReg: () => ({ correo: 'test@example.com', confirmado: 1000 }), Date: { now: () => 1000 + elapsed } };
+test('the form is asked once per device: no reconfirmation', () => {
+  const fn = html.slice(html.indexOf('  function registrada(){'), html.indexOf('  // Los eventos van por una cola'));
+  const context = { REGISTRO: { activo: true }, leerReg: () => ({ correo: 'test@example.com', confirmado: 1000 }) };
   vm.runInNewContext(fn, context);
   assert.equal(context.registrada(), true);
-  elapsed = 48 * 3600000;
+  context.leerReg = () => null;
   assert.equal(context.registrada(), false);
-  context.REGISTRO.volverAPedirHoras = 0;
+  context.REGISTRO.activo = false;
   assert.equal(context.registrada(), true);
 });
 
@@ -40,20 +39,30 @@ test('keeps the approved campus destination and marks unfinished gift CTAs', () 
   assert.doesNotMatch(html, /const PREVIEW = .*location.search/);
 });
 
-test('records the first daily visit after registration and preserves retry ordering', () => {
-  const source = fs.readFileSync('calendario/index.html', 'utf8');
-  const fn = source.slice(source.indexOf('  function guardarReg('), source.indexOf('  (function contarVisita()'));
-  const events = [];
-  let record = null;
-  const context = { leerReg: () => record, escribirReg: value => { record = value; }, hoyISO: () => '2026-12-01',
-    enviar: type => events.push(type), Date, Math };
-  vm.runInNewContext(fn, context);
-  context.guardarReg('test@example.com', 'Test');
-  assert.deepEqual(events, ['registro', 'visita']);
-  context.guardarReg('test@example.com', 'Test');
-  assert.deepEqual(events, ['registro', 'visita', 'reconfirmacion']);
+test('registration sends the answers first, then the day visit, in that order', () => {
+  const at = html.indexOf("enviar('registro', {");
+  const block = html.slice(at, html.indexOf("seguir(", at));
+  assert.ok(block.indexOf("enviar('registro'") < block.indexOf("enviar('visita'"));
+  for (const k of ['instagram', 'edad', 'pais', 'ocupacion', 'punto', 'dificultad', 'meta_2027', 'ingreso_deseado']) assert.match(block, new RegExp(k + ':'));
 });
 
+test('events map to the flow types and carry the form answers', () => {
+  const fn = html.slice(html.indexOf('  const TIPOS ='), html.indexOf('  const hoyISO'));
+  const sent = [];
+  const context = { REGISTRO: { url: 'x', etiqueta: 'Calendario de Adviento' }, eventQueue: { enqueue: e => sent.push(e) },
+    leerReg: () => ({ correo: 'a@b.co', nombre: 'Ana', id: 'dev12345' }), crypto: { randomUUID: () => 'id-12345678' },
+    location: { origin: 'https://x', pathname: '/calendario/' }, document: { querySelector: () => ({ textContent: ' Acepto ' }) } };
+  vm.runInNewContext(fn, context);
+  context.enviar('registro', { instagram: '@ana', edad: '30', pais: 'España', ocupacion: 'x', punto: 'Vivo de esto', dificultad: 'y', meta_2027: 'z', ingreso_deseado: '1.500 €', acepto: 'sí' });
+  context.enviar('recurso', { dia: 5, boton: 'artefacto' });
+  context.enviar('acceso', { verificado: 'sí' });
+  context.enviar('reconfirmacion');
+  assert.deepEqual(sent.map(e => e.event_type), ['registration', 'resource', 'access']);
+  assert.equal(sent[0].consent, true);
+  assert.equal(sent[0].answers.punto, 'Vivo de esto');
+  assert.equal(sent[1].day, 5); assert.equal(sent[1].button, 'artefacto');
+  assert.equal(sent[2].verified, 'sí');
+});
 
 test('early access opens only gift one while preserving subsequent local release dates', () => {
   let today = 0;
@@ -73,14 +82,27 @@ test('early access opens only gift one while preserving subsequent local release
   assert.equal(context.window.diaDeHoy(), 1);
 });
 
-test('student mode needs the ?alumnas link as well as a valid token', () => {
-  const fn = html.slice(html.indexOf('  const VERSION = (function(){'), html.indexOf('  const VENTA ='));
-  const payload = Buffer.from(JSON.stringify({ aud: 'cym-advent-2026', scope: 'student', exp: Date.now() / 1000 + 3600 })).toString('base64url');
-  const run = search => {
-    const context = { location: { search }, localStorage: { getItem: () => payload + '.sig' }, atob: s => Buffer.from(s, 'base64').toString('binary'), URLSearchParams, JSON, Date };
-    vm.runInNewContext(fn + ';this.VERSION = VERSION;', context);
-    return context.VERSION;
+test('the public page is always the public version; old ?alumnas links go to the student page', () => {
+  assert.match(html, /has\('alumnas'\)\) \{ location.replace\('alumnas\/'\); return; \}\n  const VERSION = 'gratis';/);
+});
+
+test('the student page is a separate copy, gated by the access token, without registration', () => {
+  const st = fs.readFileSync('calendario/alumnas/index.html', 'utf8');
+  assert.match(st, /const VERSION = 'alumnas';/);
+  assert.match(st, /<meta name="robots" content="noindex,nofollow">/);
+  const gate = st.slice(st.indexOf('<script>\n// Sólo con un acceso'), st.indexOf('</script>', st.indexOf('// Sólo con un acceso')));
+  const run = token => {
+    let went = null;
+    const context = { localStorage: { getItem: () => token }, atob: s => Buffer.from(s, 'base64').toString('binary'), JSON, Date,
+      location: { replace: u => { went = u; } } };
+    vm.runInNewContext(gate.replace('<script>', ''), context);
+    return went;
   };
-  assert.equal(run(''), 'gratis');
-  assert.equal(run('?alumnas'), 'alumnas');
+  const ok = Buffer.from(JSON.stringify({ aud: 'cym-advent-2026', scope: 'student', exp: Date.now() / 1000 + 3600 })).toString('base64url');
+  const old = Buffer.from(JSON.stringify({ aud: 'cym-advent-2026', scope: 'student', exp: Date.now() / 1000 - 1 })).toString('base64url');
+  assert.equal(run(ok + '.sig'), null);
+  assert.equal(run(old + '.sig'), '/alumnas/');
+  assert.equal(run(null), '/alumnas/');
+  for (const day of ['dia-03/index.html', 'dia-13.html', 'dia-16/index.html', 'dia-17.html', 'dia-24.html'])
+    assert.match(fs.readFileSync('calendario/alumnas/regalos/' + day, 'utf8'), /const SIN_CTA\s*=\s*true/);
 });
