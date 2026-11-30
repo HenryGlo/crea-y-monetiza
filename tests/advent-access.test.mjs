@@ -55,7 +55,9 @@ test('invalid engagement and missing consent never reach the CRM',async()=>{
  const h=harness();const result=await h.run({action:'event',event:{event_type:'registration',email:'student@example.com',event_id:'valid-id-123',device:'device',consent:false}});
  assert.equal(result.status,422);
 });
-test('existing contact registration preserves profile and opt-out, records consent in engagement and retries once',async()=>{
+// A CRM double: `contacto` lookups by email, POSTs answered as PerfectFlow does
+// (201 new, 200 + deduplicated when the email exists), every write recorded.
+function crmHarness({existing=null}={}){
  const values=new Map();const state=async(command,...args)=>{
   if(command==='GET')return values.get(args[0])||null;
   if(command==='SET'){if(args.includes('NX')&&values.has(args[0]))return null;values.set(args[0],String(args[1]));return'OK';}
@@ -63,17 +65,60 @@ test('existing contact registration preserves profile and opt-out, records conse
  };
  const writes=[];const request=async(url,options)=>{
   const u=new URL(url);let body;
-  if(options.method==='GET'&&u.searchParams.get('model')==='contacto'){assert.equal(u.searchParams.get('email'),'student@example.com');assert.equal(u.searchParams.get('limit'),'1');body={records:[{id:42,email:'student@example.com',full_name:'Existing name',marketing_opt_out_at:'2026-01-01'}]};}
+  if(options.method==='GET'&&u.searchParams.get('model')==='contacto')body={records:existing?[existing]:[]};
   else if(options.method==='GET')body={records:[]};
-  else{writes.push(JSON.parse(options.body));body={id:51};}
+  else{const sent=JSON.parse(options.body);writes.push({method:options.method,path:u.pathname+u.search,key:options.headers['Idempotency-Key'],...sent});
+   body=options.method==='POST'&&u.search.includes('model=contacto')?(existing?{id:existing.id,deduplicated:true}:{id:77}):{id:51};}
   return{ok:true,json:async()=>body};
  };
- const handler=makeHandler({state,request}),input={gatewayKey:'key',signingKey:'sign',headers:{'x-advent-gateway':'key'},payload:{action:'event',client_ip:'test',event:{event_type:'registration',event_id:'repeat-event-123',email:'student@example.com',device:'device',consent:true,consent_text:'Accepted'}}};
- assert.equal((await handler(input)).status,202);assert.equal((await handler(input)).status,202);
- assert.equal(writes.length,2);assert.deepEqual(writes[0],{record:{tags:{add:['Calendario de Adviento']}}});
- assert.equal(writes[1].record.custom_fields.consent,true);
- assert.equal(writes[1].record.subject_links.campaign_engagement_contact,42);
- assert.equal(writes[0].record.email,undefined);
+ const handler=makeHandler({state,request});
+ const base={gatewayKey:'key',signingKey:'sign',headers:{'x-advent-gateway':'key'}};
+ const send=payload=>handler({...base,payload:{client_ip:'test',...payload}});
+ return {send,event:ev=>send({action:'event',event:{email:'student@example.com',device:'device',...ev}}),writes,values};
+}
+const answers={instagram:'@ana',edad:'30',pais:'España',ocupacion:'Diseñadora',punto:'Vivo de esto',dificultad:'Ser constante',meta_2027:'Lanzar',ingreso_deseado:'1.500 €'};
+test('registration creates or enriches the contact with the form answers, tags it and records consent once',async()=>{
+ const h=crmHarness({existing:{id:42,email:'student@example.com',full_name:'Existing name'}});
+ const ev={event_type:'registration',event_id:'repeat-event-123',name:'Ana',consent:true,consent_text:'Accepted',answers};
+ assert.equal((await h.event(ev)).status,202);assert.equal((await h.event(ev)).status,202);
+ assert.equal(h.writes.length,3);
+ const [alta,tag,engagement]=h.writes;
+ // The answers go through the create endpoint: PerfectFlow deduplicates by email and only fills blanks.
+ assert.equal(alta.method,'POST');assert.match(alta.path,/model=contacto/);assert.equal(alta.key,'advent-registration-repeat-event-123');
+ assert.deepEqual({...alta.record.custom_fields,consentimiento_fecha:undefined,consentimiento_texto:undefined},{instagram:'@ana',pais:'España',ocupacion:'Diseñadora',edad:30,punto_calendario:'Vivo de esto',dificultad:'Ser constante',meta_2027:'Lanzar',ingreso_deseado:'1.500 €',via_entrada:'Calendario de Adviento',canal:'Landing',campana:'Adviento 2026',consentimiento:true,consentimiento_fecha:undefined,consentimiento_via:'Calendario de Adviento',consentimiento_texto:undefined});
+ assert.deepEqual(tag.record,{tags:{add:['Calendario de Adviento']}});assert.equal(tag.path,'/api/v1/automation/records/Entity/42');
+ assert.equal(engagement.record.custom_fields.consent,true);assert.equal(engagement.record.subject_links.campaign_engagement_contact,42);
+});
+test('answers outside the form rules are dropped, not stored',async()=>{
+ const h=crmHarness();
+ await h.event({event_type:'registration',event_id:'bad-answers-123',consent:true,answers:{edad:'15',punto:'Otra cosa',pais:'  ',instagram:'@ana'}});
+ assert.deepEqual(Object.keys(h.writes[0].record.custom_fields).filter(k=>['edad','punto_calendario','pais','instagram'].includes(k)),['instagram']);
+});
+test('"exists" answers yes only for an email that registered or entered with its email, and says nothing else',async()=>{
+ const h=crmHarness({existing:{id:42,email:'student@example.com'}});
+ assert.deepEqual((await h.send({action:'exists',email:'student@example.com'})).result,{existe:false});
+ await h.event({event_type:'registration',event_id:'reg-event-1234',consent:true,answers});
+ const yes=await h.send({action:'exists',email:' Student@Example.com '});
+ assert.equal(yes.status,200);assert.deepEqual(yes.result,{existe:true});
+ assert.deepEqual((await h.send({action:'exists',email:'other@example.com'})).result,{existe:false});
+ assert.deepEqual((await h.send({action:'exists',email:'not-an-email'})).result,{existe:false});
+});
+test('access from another device tags an existing contact; for an unknown email it records nothing',async()=>{
+ const known=crmHarness({existing:{id:42,email:'student@example.com'}});
+ assert.equal((await known.event({event_type:'access',event_id:'access-event-123',verified:'sí'})).status,202);
+ assert.deepEqual(known.writes[0].record,{tags:{add:['Calendario de Adviento']}});
+ assert.deepEqual((await known.send({action:'exists',email:'student@example.com'})).result,{existe:true});
+ const unknown=crmHarness();
+ assert.equal((await unknown.event({event_type:'access',event_id:'access-event-456'})).status,422);
+ assert.equal(unknown.writes.length,0);
+});
+test('resource clicks are recorded with their day and button; malformed ones are refused',async()=>{
+ const h=crmHarness({existing:{id:42,email:'student@example.com'}});
+ assert.equal((await h.event({event_type:'resource',event_id:'resource-event-1',day:5,button:'artefacto'})).status,202);
+ assert.equal(h.writes.length,1);
+ assert.equal(h.writes[0].record.custom_fields.button,'artefacto');assert.equal(h.writes[0].record.custom_fields.day,5);
+ assert.equal((await h.event({event_type:'resource',event_id:'resource-event-2',day:5,button:'otro'})).status,422);
+ assert.equal((await h.event({event_type:'resource',event_id:'resource-event-3',day:30,button:'recurso'})).status,422);
 });
 
 test('published artifacts must contain the tested source and reject an accidentally substituted test file',async()=>{

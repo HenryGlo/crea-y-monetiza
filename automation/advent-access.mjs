@@ -41,13 +41,15 @@ export function makeHandler({state=redis,now=()=>Date.now(),random=()=>crypto.ra
   // The last X-Forwarded-For entry is the one our proxy added; earlier ones come from the browser.
   const clientIp=fromGateway?p.client_ip:(headers['x-real-ip']||String(headers['x-forwarded-for']||'').split(',').pop().trim());
   const action=p.action,ip=hash(String(clientIp||'unknown'));
-  if(!['request','verify','event'].includes(action))return response(400,{ok:false});
-  const cap=action==='request'?10:action==='verify'?30:180,ttl=action==='verify'?600:3600;
+  if(!['request','verify','event','exists'].includes(action))return response(400,{ok:false});
+  const cap=action==='request'?10:action==='verify'||action==='exists'?30:180,ttl=action==='verify'||action==='exists'?600:3600;
   if(await state('EVAL',countScript,1,namespace+'rate:'+action+':'+ip,ttl)>cap)return response(429,{ok:false,message:'Espera unos minutos antes de intentar de nuevo.'});
   if(action==='event')return captureEvent(inputs,p.event,state,request,now);
   const email=String(p.email||'').trim().toLowerCase(),emailHash=hash(email);
   const allowed=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=254;
   const key=namespace+'otp:'+emailHash;
+  // «¿Ya llenaste esto en otro celular?»: sólo sí o no, ningún dato de la persona.
+  if(action==='exists')return response(200,{existe:allowed&&Boolean(await state('GET',registeredKey(emailHash)))});
   if(action==='request'){
    if(!allowed)return response(200,{ok:true});
    let member=false;
@@ -72,13 +74,31 @@ export function makeHandler({state=redis,now=()=>Date.now(),random=()=>crypto.ra
   return response(200,{ok:true,token:body+'.'+crypto.createHmac('sha256',inputs.signingKey).update(body).digest('base64url')});
  };
 }
+// Quien llenó el formulario (o entró con su correo desde otro dispositivo).
+// Responde a «exists»; dura más que el calendario.
+const registeredKey=emailHash=>namespace+'registered:'+emailHash;
+const PUNTOS=['Estoy empezando','Ya me han pagado','Vivo de esto'];
+const text=(value,max)=>typeof value==='string'&&value.trim()?value.trim().slice(0,max):undefined;
+// Las respuestas del formulario → campos del contacto. Al crear se escriben
+// todas; si el contacto ya existía, PerfectFlow sólo rellena lo que estaba
+// vacío (el merge de la deduplicación nunca pisa).
+function answerFields(a){
+ a=a&&typeof a==='object'?a:{};
+ const edad=Number.parseInt(a.edad,10),out={
+  instagram:text(a.instagram,100),pais:text(a.pais,100),ocupacion:text(a.ocupacion,200),
+  edad:edad>=18&&edad<=120?edad:undefined,punto_calendario:PUNTOS.includes(a.punto)?a.punto:undefined,
+  dificultad:text(a.dificultad,2000),meta_2027:text(a.meta_2027,2000),ingreso_deseado:text(a.ingreso_deseado,100)};
+ return Object.fromEntries(Object.entries(out).filter(([,v])=>v!==undefined));
+}
 async function captureEvent(inputs,event,state,request,now){
- const e=parse(event),types=['registration','confirmation','visit','open'];
+ const e=parse(event),types=['registration','confirmation','visit','open','access','resource'];
+ const dayEvent=e&&(e.event_type==='open'||e.event_type==='resource');
  if(!e||!types.includes(e.event_type)||!/^[-\w]{8,128}$/.test(String(e.event_id||''))||
     typeof e.email!=='string'||e.email.length>254||!/^\S+@\S+\.\S+$/.test(e.email)||
     typeof e.device!=='string'||!e.device.length||e.device.length>128||
     (e.event_type==='registration'&&e.consent!==true)||
-    (e.event_type==='open'&&(!Number.isInteger(e.day)||e.day<1||e.day>24)))return response(422,{ok:false});
+    (e.event_type==='resource'&&!['recurso','artefacto'].includes(e.button))||
+    (dayEvent&&(!Number.isInteger(e.day)||e.day<1||e.day>24)))return response(422,{ok:false});
  const email=e.email.trim().toLowerCase(),contactKey=namespace+'contact:'+hash(email),lock=contactKey+':lock',owner=crypto.randomUUID();
  if(!(await state('SET',lock,owner,'NX','EX',45)))return response(503,{ok:false});
  const eventKey=namespace+'event:'+e.event_id;
@@ -92,22 +112,29 @@ async function captureEvent(inputs,event,state,request,now){
    if(!r.ok)throw new Error('CRM request failed '+r.status);return r.json();
   };
   let contactId=await state('GET',contactKey),existing;
+  // El registro siempre pasa por el alta: crea el contacto o, si ya existía,
+  // PerfectFlow lo deduplica por correo y rellena con las respuestas lo que
+  // estaba vacío. Una clave por evento: llenar el formulario otra vez desde
+  // otro dispositivo vuelve a rellenar, no repite la primera respuesta.
+  if(e.event_type==='registration'){
+   const saved=await call('POST','/records/Entity?model=contacto',{record:{email,full_name:String(e.name||email).slice(0,200),tags:['Calendario de Adviento'],custom_fields:{...answerFields(e.answers),via_entrada:'Calendario de Adviento',canal:'Landing',campana:'Adviento 2026',consentimiento:true,consentimiento_fecha:new Date(now()).toISOString().slice(0,10),consentimiento_texto:String(e.consent_text||'').slice(0,2000),consentimiento_via:'Calendario de Adviento'}}},'advent-registration-'+e.event_id);
+   contactId=saved.id;
+  }
   if(!contactId){
    const page=await call('GET','/records/Entity?model=contacto&email='+encodeURIComponent(email)+'&limit=1');
    existing=page.records[0];
    if(existing)contactId=existing.id;
   }
-  if(!contactId){
-   if(e.event_type!=='registration')return response(422,{ok:false});
-   const saved=await call('POST','/records/Entity?model=contacto',{record:{email,full_name:String(e.name||email).slice(0,200),tags:['Calendario de Adviento'],custom_fields:{via_entrada:'Calendario de Adviento',canal:'Landing',campana:'Adviento 2026',consentimiento:true,consentimiento_fecha:new Date(now()).toISOString().slice(0,10),consentimiento_texto:String(e.consent_text||'').slice(0,2000),consentimiento_via:'Calendario de Adviento'}}},'advent-contact-'+hash(email));
-   contactId=saved.id;
-  }
-  if(!contactId)throw new Error('Missing contact');
+  // Sin contacto y sin registro no hay a quién anotarle el evento.
+  if(!contactId)return response(422,{ok:false});
   await state('SET',contactKey,String(contactId),'EX',86400);
-  if(e.event_type==='registration')await call('PATCH','/records/Entity/'+contactId,{record:{tags:{add:['Calendario de Adviento']}}});
+  if(e.event_type==='registration'||e.event_type==='access'){
+   await call('PATCH','/records/Entity/'+contactId,{record:{tags:{add:['Calendario de Adviento']}}});
+   await state('SET',registeredKey(hash(email)),'1','EX',15552000);
+  }
   const found=await call('GET','/records/Entity?model=campaign_engagement&event_id='+encodeURIComponent(e.event_id)+'&limit=1');
   if(!found.records.length){
-   const fields={event_id:e.event_id,event_type:e.event_type,site_slug:'advent-2026',occurred_at:new Date(now()).toISOString(),day:e.day??null,count:Number.isFinite(e.count)?e.count:null,device:e.device,page:String(e.page||'').slice(0,1000),consent:e.event_type==='registration'&&e.consent===true,consent_text:String(e.consent_text||'').slice(0,2000)};
+   const fields={event_id:e.event_id,event_type:e.event_type,site_slug:'advent-2026',occurred_at:new Date(now()).toISOString(),day:e.day??null,count:Number.isFinite(e.count)?e.count:null,device:e.device,page:String(e.page||'').slice(0,1000),button:e.event_type==='resource'?e.button:null,consent:e.event_type==='registration'&&e.consent===true,consent_text:String(e.consent_text||'').slice(0,2000)};
    await call('POST','/records/Entity?model=campaign_engagement',{record:{full_name:e.event_type+' '+e.event_id,custom_fields:fields,subject_links:{campaign_engagement_contact:Number(contactId)}}},'advent-event-'+e.event_id);
   }
   await state('SET',eventKey,'1','EX',7776000);

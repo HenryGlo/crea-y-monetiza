@@ -218,43 +218,46 @@ h3{font-family:"Londrina Solid",var(--fb);font-weight:900;font-size:24px;letter-
 .hs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;margin:0 -4px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .hs-track::-webkit-scrollbar{display:none}
 .hs-track:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:24px}
-.hs-card{flex:0 0 calc(100% - 34px);scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1.5px var(--line),0 18px 30px -22px rgba(74,14,19,.55)}
+.hs-card{flex:0 0 calc(100% - 34px);scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1.5px #F3DCE5,0 22px 34px -26px rgba(74,13,34,.55)}
 .hs-track.solo .hs-card{flex-basis:100%}
-.hs-media{position:relative;aspect-ratio:5/4;overflow:hidden;background:linear-gradient(160deg,#FCEFF4,#F5DCE6)}
-.hs-media>button{border:0;padding:0;margin:0;background:none;cursor:pointer;width:100%;height:100%;display:grid;place-items:center;font:inherit}
-.hs-shot img{display:block;border-radius:12px;background:#fff;border:4px solid #fff;box-shadow:0 14px 26px -14px rgba(74,14,19,.6);transform:rotate(-2deg)}
-.hs-media.tall .hs-shot{align-items:start}
-.hs-media.tall .hs-shot img{width:60%;height:112%;object-fit:cover;object-position:top;margin-top:8%}
-.hs-media.wide .hs-shot img{width:88%;height:auto;max-height:82%;object-fit:contain}
-.hs-media.photo{aspect-ratio:4/5}
-.hs-media.photo .hs-shot img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;transform:none}
+/* Imagen: siempre cuadrada, para que todas las tarjetas se vean parejas */
+.hs-media{position:relative;aspect-ratio:1/1;overflow:hidden;background:#FCEEF3}
+.hs-media>button{border:0;padding:0;margin:0;background:none;cursor:pointer;width:100%;height:100%;display:grid;place-items:center;font:inherit;color:inherit}
+.hs-media.cap{background:radial-gradient(120% 90% at 50% 0%,#FFF6F9 0%,#FCEEF3 55%,#F8DCE7 100%)}
+.hs-media.cap img{display:block;width:auto;height:auto;max-width:80%;max-height:78%;margin-top:6%;border-radius:14px;background:#fff;border:5px solid #fff;box-shadow:0 18px 30px -16px rgba(74,13,34,.55);transform:rotate(-2.5deg);transition:transform .25s}
+.hs-media.cap .hs-shot:hover img{transform:rotate(0) scale(1.02)}
+.hs-media.pic img,.hs-play img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .hs-play{position:relative}
-.hs-play img{width:100%;height:100%;object-fit:cover;display:block}
-.hs-play i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--crimson);display:grid;place-items:center;font-style:normal;font-size:23px;padding-left:5px;box-shadow:0 12px 26px -10px rgba(0,0,0,.6)}
-.hs-badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;color:var(--night);background:#fff;border-radius:999px;padding:5px 10px;pointer-events:none;box-shadow:0 6px 12px -8px rgba(74,14,19,.6)}
-.hs-tap{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:800;color:#fff;background:rgba(74,14,19,.72);border-radius:999px;padding:4px 10px;pointer-events:none}
-.hs-body{padding:0 16px 18px;display:flex;flex-direction:column;gap:9px}
-.hs-who{display:flex;align-items:flex-start;gap:10px;margin-top:-28px;position:relative}
-.hs-who>div{min-width:0;padding-top:31px}
-.hs-card.nomedia .hs-who{margin-top:16px}
-.hs-card.nomedia .hs-who>div{padding-top:8px}
-.hs-who b{display:block;font-size:17px;line-height:1.15;color:var(--night)}
-.hs-who small{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
-.hs-who a{color:var(--hot);text-decoration:none;font-weight:800}
-.hs-av{flex:none;display:block;width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#F7D154,var(--hot),var(--crimson),var(--plum),#F7D154)}
+.hs-play i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.96);color:var(--crimson);display:grid;place-items:center;font-style:normal;font-size:23px;padding-left:5px;box-shadow:0 14px 28px -10px rgba(0,0,0,.6);transition:transform .2s}
+.hs-play:hover i{transform:translate(-50%,-50%) scale(1.06)}
+.hs-badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;color:var(--night);background:#fff;border-radius:999px;padding:5px 11px;pointer-events:none;box-shadow:0 6px 14px -8px rgba(74,13,34,.6)}
+.hs-zoom{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--night);display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 14px -8px rgba(74,13,34,.6)}
+.hs-body{padding:0 18px 20px;display:flex;flex-direction:column;gap:10px}
+.hs-who{display:flex;align-items:flex-start;gap:12px;margin-top:-33px;position:relative}
+.hs-who>div{min-width:0;padding-top:37px;display:flex;flex-direction:column}
+.hs-card.nomedia .hs-who{margin-top:18px;align-items:center}
+.hs-card.nomedia .hs-who>div{padding-top:0}
+.hs-who b{display:block;font-size:17.5px;line-height:1.15;color:var(--night)}
+.hs-who small{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35}
+.hs-who a{font-size:13.5px;color:var(--hot);text-decoration:none;font-weight:800;overflow-wrap:anywhere;line-height:1.35}
+.hs-who a:hover{text-decoration:underline}
+.hs-av{flex:none;display:block;width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#F7D154,var(--hot),var(--crimson),var(--plum),#F7D154);box-shadow:0 8px 16px -10px rgba(74,13,34,.7)}
 .hs-av>img,.hs-av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:var(--night);color:var(--cream);font-weight:800;font-size:19px}
 .hs-tag{align-self:flex-start;font-size:12px;font-weight:800;color:var(--plum);background:var(--soft);border-radius:999px;padding:3px 10px}
-.hs-stat{font-family:"Londrina Solid",var(--fd);font-weight:900;font-size:clamp(40px,11.5vw,50px);line-height:.92;color:var(--crimson);letter-spacing:.01em;margin-top:2px}
-.hs-sl{font-size:15px;font-weight:800;line-height:1.35;color:var(--night)}
-.hs-head{font-size:18px;font-weight:800;line-height:1.3;color:var(--night)}
-.hs-ba{list-style:none;margin:2px 0 0;padding:10px 12px;display:grid;gap:7px;background:var(--soft);border-radius:14px}
-.hs-ba li{display:block}
-.hs-ba span{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.hs-stat{font-family:"Londrina Solid",var(--fd);font-weight:900;font-size:clamp(40px,11vw,48px);line-height:.92;color:var(--crimson);letter-spacing:.01em;margin-top:4px}
+.hs-sl{font-size:15px;font-weight:800;line-height:1.35;color:var(--night);margin-top:-2px}
+.hs-head{font-size:18px;font-weight:800;line-height:1.3;color:var(--night);margin-top:2px}
+.hs-ba{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1.5px #F6E1E9}
+.hs-ba li{display:block;padding:10px 13px;background:#FFF8FA}
+.hs-ba li+li{background:#FCEEF3}
+.hs-ba span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .hs-ba li+li span{color:var(--crimson)}
-.hs-ba p{font-size:14px;line-height:1.42;color:var(--ink)}
+.hs-ba p{font-size:14px;line-height:1.45;color:var(--ink)}
 .hs-mk{display:flex;flex-wrap:wrap;gap:6px}
-.hs-mk span{font-size:12.5px;font-weight:800;color:var(--night);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:3px 8px}
-.hs-card q{display:block;font-size:14.5px;font-style:italic;line-height:1.45;color:var(--plum);border-left:3px solid var(--blush);padding-left:10px}
+.hs-mk span{font-size:12px;font-weight:800;color:var(--plum);background:#fff;border:1.5px solid #F1D3DF;border-radius:999px;padding:3px 10px}
+.hs-card q{display:block;position:relative;font-size:14.5px;font-style:italic;line-height:1.45;color:var(--plum);padding:2px 0 0 26px;quotes:none}
+.hs-card q::before{content:"“";position:absolute;left:0;top:-6px;font-family:"Londrina Solid",Georgia,serif;font-style:normal;font-size:40px;line-height:1;color:var(--blush)}
+.hs-card q::after{content:none}
 .hs-dots{display:flex;justify-content:center;gap:2px;margin-top:-6px}
 .hs-dots button{width:22px;height:22px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
 .hs-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--soft2);transition:width .2s,background .2s}
@@ -269,9 +272,8 @@ h3{font-family:"Londrina Solid",var(--fb);font-weight:900;font-size:24px;letter-
 #lbCard{width:min(420px,100%);margin:auto 0}
 .lb p#lbCap{color:var(--cream);font-weight:700;font-size:14px;text-align:center;max-width:520px}
 .lbx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--night);font-size:26px;font-weight:800;line-height:1;cursor:pointer;z-index:2}
-@media (max-width:360px){.hs-card{flex-basis:calc(100% - 22px)}.hs-av{width:56px;height:56px}}
+@media (max-width:360px){.hs-card{flex-basis:calc(100% - 22px)}.hs-av{width:58px;height:58px}}
 .hs-track{align-items:flex-start}
-.hs-media.photo.land{aspect-ratio:16/10}
 /* ===== Marco de papel de regalo del día 1 + interior blanco =====
    El papel (rosa con flores vino) va solo en el borde, fijo a la pantalla; dentro, líneas dibujadas a mano y todo en blanco. */
 :root{--sheet:#FFFDF9;--fw:20px;--di:16px;--dw:20px;--pad:calc(var(--di) + var(--dw) + 8px)}
@@ -301,6 +303,170 @@ body{padding-top:calc(var(--di) + var(--dw) - 6px)}
 .btn.slim{min-height:48px;padding:11px 18px;font-size:15.5px}
 .btn.soft{background:#E7B3C6;color:#fff;box-shadow:none}
 @media (max-width:420px){.dock .btn{font-size:15.5px;padding-inline:14px}}
+/* ===== Columnas del paso 6 (en celular se apilan igual que antes) ===== */
+.pcol{display:flex;flex-direction:column;gap:12px}
+
+/* ===== Galería en pantallas medianas: 2 tarjetas visibles ===== */
+@media (min-width:700px){
+  body[data-step] .topbar .in{max-width:720px}
+  body[data-step] .app{max-width:calc(720px + 2 * var(--pad))}
+  body[data-step] .hs-card{flex-basis:calc(50% - 6px)}
+  body[data-step] .hs-track.solo .hs-card{flex-basis:100%}
+}
+
+/* ===== Computadora ===== */
+@media (min-width:960px){
+  :root{--fw:40px;--di:30px;--dw:30px}
+  body[data-step] .topbar .in{max-width:1080px}
+  body[data-step] .screen{gap:20px}
+  body[data-step] .carta{padding:28px 30px}
+  body[data-step] h1{font-size:96px}
+  body[data-step] h2{font-size:44px}
+  body[data-step] .dock .in{max-width:520px}
+  /* El botón va justo después del contenido (y se queda pegado abajo si la página es larga); los enlaces, al final */
+  body[data-step]{display:flex;flex-direction:column}
+  body[data-step] .topbar{order:1}
+  body[data-step] .app{display:contents}
+  body[data-step] #screen{order:2;width:100%;max-width:calc(1080px + 2 * var(--pad));margin:0 auto;padding:26px var(--pad) 0}
+  body[data-step] .dock{order:3;position:sticky;bottom:0;padding-top:22px}
+  body[data-step] .foot{order:4;margin:0;padding:6px var(--pad) calc(var(--di) + var(--dw) + 18px)}
+
+  /* Portada: texto a la izquierda, ruta a la derecha */
+  body[data-step=inicio] .screen{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;min-height:calc(100vh - 330px)}
+  body[data-step=inicio] .hero{gap:18px}
+  body[data-step=inicio] .hero .gift{width:150px;margin:-8px 0 8px 18px}
+  body[data-step=inicio] .hero .hero-sub{font-size:40px}
+  body[data-step=inicio] .hero p{font-size:19px;max-width:44ch}
+  body[data-step=inicio] .chips .chip{font-size:14px;padding:7px 13px}
+  body[data-step=inicio] .map{gap:16px}
+
+  /* Preguntas: una tarjeta centrada, opciones en dos columnas */
+  body[data-step=sobre] .screen{max-width:780px;margin:0 auto}
+  body[data-step=sobre] .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  body[data-step=sobre] .opt{min-height:88px;font-size:16.5px}
+
+  /* Modelos: descripción a la izquierda, pros y contras a la derecha */
+  body[data-step=modelos] .screen{max-width:1000px;margin:0 auto}
+  body[data-step=modelos] .mstrip{gap:12px}
+  body[data-step=modelos] .mchip{height:60px;font-size:28px;border-radius:18px}
+  body[data-step=modelos] .carta{display:grid;grid-template-columns:1.1fr .9fr;column-gap:40px;row-gap:16px;align-content:start}
+  body[data-step=modelos] .carta>*{grid-column:1}
+  body[data-step=modelos] .carta>.pc{grid-column:2;grid-row:1 / span 6;grid-template-columns:1fr;align-self:start;gap:12px}
+  body[data-step=modelos] .pc>div{padding:16px 18px}
+  body[data-step=modelos] .pc ul{font-size:15px;gap:7px}
+
+  /* Filtros: tarjetas en dos columnas */
+  body[data-step=filtros] .screen{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  body[data-step=filtros] .screen>:first-child,body[data-step=filtros] .screen>.note{grid-column:1 / -1}
+
+  /* Resultado: tu camino y el ranking lado a lado */
+  body[data-step=resultado] .screen{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  body[data-step=resultado] .big-e{font-size:72px}
+
+  /* Frase: campos a la izquierda, pruebas a la derecha */
+  body[data-step=frase] .screen{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start}
+  body[data-step=frase] .screen>.carta:nth-child(2){position:sticky;top:110px}
+  body[data-step=frase] .sugs{flex-wrap:wrap;overflow:visible}
+  body[data-step=frase] .preview{font-size:24px;padding:20px 22px}
+
+  /* Primer paso: la acción a la izquierda, fecha y hora a la derecha */
+  body[data-step=paso] .screen{max-width:1000px;margin:0 auto}
+  body[data-step=paso] .screen>.carta:first-child{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  body[data-step=paso] .step30{font-size:17px;padding:18px}
+
+  /* Final: carta en dos columnas, galería en cuadrícula */
+  body[data-step=final] .letter{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:16px;grid-template-areas:"frase frase" "modelo cuando" "paso tener" "sign sign"}
+  body[data-step=final] .letter>.row:nth-child(1){grid-area:modelo}
+  body[data-step=final] .letter>.row:nth-child(2){grid-area:frase}
+  body[data-step=final] .letter>.row:nth-child(3){grid-area:paso}
+  body[data-step=final] .letter>.row:nth-child(4){grid-area:cuando}
+  body[data-step=final] .letter>.row:nth-child(5){grid-area:tener}
+  body[data-step=final] .letter>.sign{grid-area:sign}
+  body[data-step=final] .letter>.row:nth-child(5){border-bottom:1.5px dashed var(--line);padding-bottom:12px}
+  body[data-step=final] .letter .frase{font-size:26px}
+  body[data-step=final] .carta.wine p{max-width:70ch}
+
+  /* Galería: todas las historias a la vista, en columnas */
+  body[data-step] .hs{margin-top:22px;gap:18px}
+  body[data-step] .hs-head-in{align-items:center;text-align:center}
+  body[data-step] .hs .hs-sub{max-width:60ch}
+  body[data-step] .hs-swipe,body[data-step] .hs-dots{display:none}
+  body[data-step] .hs-track{display:block;columns:2;column-gap:22px;overflow:visible;scroll-snap-type:none;padding:4px 0 0;margin:0}
+  body[data-step] .hs-track.n2{columns:2;max-width:760px;margin:0 auto}
+  body[data-step] .hs-card{break-inside:avoid;margin:0 0 22px;width:100%}
+  body[data-step] .hs-track.solo{columns:1;max-width:880px;margin:0 auto}
+  body[data-step] .hs-track.solo .hs-card{display:grid;grid-template-columns:400px 1fr}
+  body[data-step] .hs-track.solo .hs-card .hs-media{aspect-ratio:auto;height:100%;min-height:400px}
+  body[data-step] .hs-track.solo .hs-card .hs-who{margin-top:26px;align-items:center}
+  body[data-step] .hs-track.solo .hs-card .hs-who>div{padding-top:0}
+  body[data-step] .hs-track.solo .hs-card.nomedia{display:flex}
+  body[data-step] .hs-note{margin-top:-6px}
+}
+
+@media (min-width:1400px){
+  body[data-step] h1{font-size:110px}
+}
+@media (min-width:960px){
+  body[data-step=final] .dock .in{flex-direction:row;max-width:700px}
+  body[data-step=final] .dock .in>*{flex:1}
+}
+@media (min-width:1200px){
+  body[data-step] .hs-track{columns:3}
+  body[data-step] .hs-track.n2{columns:2}
+  body[data-step] .hs-track.solo{columns:1}
+}
+/* ===== Tema propio ===== */
+.sugs.wrap{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.sug.nope{background:#fff;border-style:dashed}
+.ej{background:#FCEEF3;border-radius:16px;padding:12px 14px}
+.ej p{font-weight:700;color:var(--night)}
+
+/* ===== Frase: fórmula o libre ===== */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#FCEEF3;border-radius:999px;padding:4px}
+.seg button{border:0;border-radius:999px;padding:10px 8px;white-space:nowrap;min-height:42px;font:inherit;font-size:14.5px;font-weight:800;color:var(--plum);background:transparent;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--night);box-shadow:0 6px 14px -10px rgba(74,13,34,.7)}
+.seg button:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+.fbox{display:flex;flex-direction:column;gap:14px}
+.fbox textarea{min-height:96px}
+.fbox .note{margin-top:6px}
+.fbox .sugs{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.fbox .sug,.sugs.wrap .sug{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left;line-height:1.3}
+
+/* ===== Cierre: llamada al Campus ===== */
+.carta.cta .btn{align-self:stretch;text-align:center;text-decoration:none;margin-top:4px}
+.carta.cta .cta-book{background:#fff;color:var(--crimson);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.cta-dm{border-top:1.5px dashed rgba(255,255,255,.28);padding-top:14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.cta-dm p{font-size:14.5px}
+.cta-dm .dm{margin:0}
+.dm-link{align-self:flex-start;color:#fff;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:44px;display:inline-flex;align-items:center}
+.dock a.btn{text-decoration:none;text-align:center}
+
+@media (min-width:960px){
+  .carta.cta p{max-width:72ch}
+  body[data-step=modelos] .carta>.ej{grid-column:1}
+  body[data-step=sobre] .sugs.wrap{gap:8px}
+}
+/* ===== Pantalla final más despejada: botones al final del contenido (no tapan) y testimonios compactos ===== */
+body[data-step=final] .dock{position:static!important;background:none!important;padding-top:6px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+body[data-step=final] .app{padding-bottom:0!important}
+body[data-step=final] .topbar{position:relative!important;top:auto!important}
+body[data-step=final] .hs-media{aspect-ratio:16/10}
+body[data-step=final] .hs-media.cap img{max-height:84%;margin-top:3%}
+body[data-step=final] .hs-play i{width:52px;height:52px;font-size:19px}
+body[data-step=final] .hs-av{width:52px;height:52px}
+body[data-step=final] .hs-who{margin-top:-26px}
+body[data-step=final] .hs-who>div{padding-top:30px}
+body[data-step=final] .hs-who b{font-size:15.5px}
+body[data-step=final] .hs-who small,body[data-step=final] .hs-who a{font-size:12.5px}
+body[data-step=final] .hs-body{padding:0 14px 14px;gap:7px}
+body[data-step=final] .hs-stat{font-size:clamp(30px,8vw,36px)}
+body[data-step=final] .hs-sl{font-size:13.5px}
+body[data-step=final] .hs-head,body[data-step=final] .hs-card q,body[data-step=final] .hs-ba{display:none}
+body[data-step=final] .hs-tag{font-size:11px}
+@media (min-width:960px){
+  body[data-step=final] .hs-track{max-width:980px;margin:0 auto}
+  body[data-step=final] .hs-card{margin-bottom:16px}
+}
 </style>
 
 <div class="deco" aria-hidden="true"></div>
@@ -359,43 +525,43 @@ const M=[
  cons:["Sin gente a quien venderle, no se vende solo","Hay que comprobar que alguien lo quiere antes de construirlo","Con precio bajo necesitas muchas ventas"],
  paso:"Anota las 3 preguntas que más te repiten sobre tu trabajo. Ahí puede haber un producto.",tener:"3 posibles ideas de producto que ya me piden.",
  sq:["creadoras nuevas","emprendedoras","estudiantes"],sl:["organizar su mes de contenido","ahorrar tiempo","empezar sin miedo"],sc:["una plantilla lista para usar","una guía paso a paso","un pack de recursos"]},
-{id:"mentorias",e:"👩‍🏫",n:"Clases o mentorías",aud:"Audiencia o referidos",ing:"Por persona o programa",t:"Medio a lento",
- que:"Enseñas a otras personas lo que ya sabes hacer, en grupo o uno a uno.",
- fit:"Ya conseguiste un resultado concreto, puedes explicar cómo lo lograste y te gusta acompañar.",
+{id:"mentorias",e:"👩‍🏫",n:"Clases, mentorías o asesorías",aud:"Audiencia o referidos",ing:"Por persona o programa",t:"Medio a lento",
+ que:"Enseñas o asesoras a otras personas con lo que ya sabes: en grupo, uno a uno o como servicio profesional.",
+ fit:"Tienes una profesión, una formación o un resultado concreto, puedes explicarlo y te gusta acompañar.",
  pros:["Mayor valor por cada persona","Necesitas poco inventario","Relación cercana con quien aprende"],
  cons:["Exige resultados propios que puedas mostrar","Requiere tiempo de acompañamiento","Es más difícil si todavía no has cobrado por tu habilidad; muchas llegan aquí después de otro modelo"],
- paso:"Escribe el resultado que ya conseguiste y los 3 pasos que seguiste para lograrlo.",tener:"Mi método en 3 pasos, listo para enseñarlo.",
+ paso:"Escribe el resultado que sabes lograr y los 3 pasos que sigues para conseguirlo.",tener:"Mi método en 3 pasos, listo para enseñarlo.",
  sq:["diseñadoras","creadoras de contenido","emprendedoras"],sl:["conseguir sus primeros clientes","cobrar mejor","crecer con un método"],sc:["un proceso paso a paso","mentorías 1 a 1","un programa en grupo"]}];
 const MI=Object.fromEntries(M.map(m=>[m.id,m]));
 const Q=[
+{k:"tema",txt:1,t:"¿De qué tema sabes mucho?",sub:"Tu profesión, lo que estudiaste o lo que más dominas",o:[]},
 {k:"cam",t:"¿Cómo te sientes frente a la cámara?",o:[["🤩","¡Me encanta grabarme!",{ugc:2,alianzas:1},"te sientes cómoda frente a cámara"],["😅","Depende del día",{ugc:1},null],["🙈","Prefiero estar detrás",{guion:2,gestion:1},"prefieres trabajar detrás de cámara"]]},
 {k:"com",t:"¿Tienes una comunidad que te responde?",o:[["💬","Sí, aunque sea pequeña",{alianzas:2,productos:1,mentorias:1},"ya tienes una comunidad que te responde"],["🌱","Estoy empezando a construirla",{ugc:1,guion:1,gestion:1},"no necesitas audiencia para empezar"]]},
 {k:"gus",t:"¿Qué es lo que más disfrutas?",o:[["🧴","Probar productos y contarlo",{ugc:2},"te gusta probar productos"],["✂️","Escribir o editar",{guion:2},"te gusta escribir o editar"],["📋","Organizar y planear",{gestion:2},"eres organizada y disfrutas el proceso"],["🎀","Crear algo una vez y venderlo",{productos:2},"te gusta crear algo que se entrega solo"],["💗","Enseñar y acompañar",{mentorias:2},"te gusta acompañar"]]},
-{k:"res",t:"¿Ya conseguiste un resultado concreto que puedas enseñar?",o:[["🏆","Sí, y sé cómo lo logré",{mentorias:2,productos:1},"ya tienes un resultado que puedes enseñar"],["✨","Todavía no, estoy en eso",{ugc:1,guion:1},null]]},
+{k:"res",t:"¿Tienes una profesión, formación o resultado que puedas enseñar?",o:[["🎓","Sí, es mi profesión o lo estudié",{mentorias:2,productos:1},"tienes una profesión o formación que otras personas valoran"],["🏆","Conseguí un resultado y sé cómo lo logré",{mentorias:2,productos:1},"ya tienes un resultado que puedes enseñar"],["✨","Todavía no, estoy en eso",{ugc:1,guion:1},null]]},
 {k:"bus",t:"¿Qué te gustaría lograr primero?",o:[["⚡","Empezar a cobrar pronto",{ugc:1,guion:1},"quieres empezar a cobrar pronto"],["🔁","Algo estable cada mes",{gestion:2},"buscas algo más predecible"],["🚀","Algo que crezca sin sumar horas",{productos:2},"buscas algo que no dependa de tus horas"]]}];
 const F=[["🚀","Puedo empezar sin pedir permiso a nadie","puedes empezar hoy mismo"],["💸","Podría cobrar en los próximos 2 o 3 meses","podrías cobrar en 2 o 3 meses"],["💗","Me imagino haciéndolo 6 meses seguidos","te ves haciéndolo 6 meses"]];
 const REACT=[["💖","Me interesa","si"],["🤔","Tal vez","tal"],["🙅‍♀️","No es para mí","no"]];
 const STEPS=[["inicio","Bienvenida"],["sobre","Cuéntame de ti"],["modelos","Los 6 modelos"],["filtros","Los 3 filtros"],["resultado","Tu camino"],["frase","Tu frase"],["paso","Tu primer paso"],["final","Listo"]];
 const IG_DM="https://ig.me/m/creaymonetizacampus";
 /* ===== Historias del Campus (fuente: documento maestro de casos, Lú, Pieri 13/11, web del Campus, Drive · Testimonios, Notion) ===== */
-const CM={ugc:["🎥","UGC para marcas"],guion:["✍️","Guiones y edición por encargo"],gestion:["🗓️","Gestión de contenido mensual"],alianzas:["🤝","Alianzas con marcas usando tu audiencia"],productos:["📦","Productos digitales"],mentorias:["👩‍🏫","Clases o mentorías"],otros:["🧁","Vende sus propios productos"]};
+const CM={ugc:["🎥","UGC para marcas"],guion:["✍️","Guiones y edición por encargo"],gestion:["🗓️","Gestión de contenido mensual"],alianzas:["🤝","Alianzas con marcas usando tu audiencia"],productos:["📦","Productos digitales"],mentorias:["👩‍🏫","Clases, mentorías o asesorías"],otros:["🧁","Vende sus propios productos"]};
 /* en: camino → línea corta. st/sl: dato grande y su explicación. a/h: antes y ahora. mk: marcas. x: textos distintos según el camino.
    media: foto (avatar) · img + ar (alto/ancho) = captura · video + poster. ok:0 = no sale. top:1 = se usa para rellenar caminos con pocos casos. */
 const CASOS=[
-{id:"celeste",n:"Andrea Celeste",ig:"imandreaceleste",pais:"🇺🇸 Estados Unidos",foto:"img/f-andrea-celeste.jpg",en:{ugc:"3.970 $ en colaboraciones pagadas"},st:"3.970 $",sl:"en colaboraciones pagadas con marcas",a:"Sus videos se veían bonitos, pero no tenían hook, estructura ni llamada a la acción.",h:"Cerró con Mi País un contrato de 3 meses: 15 videos por 2.800 $.",mk:["Mi País","Sweet Ginger Roots","Bellwether Farms","Neutrogena"],video:"img/v-andrea-celeste.mp4",poster:"img/p-andrea-celeste.jpg",alt:"Andrea Celeste cuenta su experiencia en el Campus",fu:"Documento maestro · web del Campus (video y foto)",ok:1,top:1},
+{id:"celeste",pin:["ugc"],n:"Andrea Celeste",ig:"imandreaceleste",pais:"🇺🇸 Estados Unidos",foto:"img/f-andrea-celeste.jpg",en:{ugc:"3.970 $ en colaboraciones pagadas"},st:"3.970 $",sl:"en colaboraciones pagadas con marcas",a:"Sus videos se veían bonitos, pero no tenían hook, estructura ni llamada a la acción.",h:"Cerró con Mi País un contrato de 3 meses: 15 videos por 2.800 $.",mk:["Mi País","Sweet Ginger Roots","Bellwether Farms","Neutrogena"],video:"img/v-andrea-celeste.mp4",poster:"img/p-andrea-celeste.jpg",alt:"Andrea Celeste cuenta su experiencia en el Campus",fu:"Documento maestro · web del Campus (video y foto)",ok:1,top:1},
 {id:"alfrelina",n:"Alfrelina Deluna",ig:"alfrelinadeluna",pais:"🇺🇸 Nueva York",foto:"img/f-alfrelina.jpg",en:{ugc:"Negoció con Tymo y pasó de 150 $ a 350 $ por video"},st:"350 $",sl:"por video con Tymo, que empezó ofreciéndole 150 $",a:"Creaba cuando le llegaba la inspiración y no tenía claro cuánto cobrar a una marca.",h:"Trabaja con un flujo propio y cerró colaboraciones con Tymo, Petlabco y Fiera.",mk:["Tymo","Petlabco","Fiera"],q:"Pedí más, y cerré un contrato por más del triple.",img:"img/alfrelina-tymo.jpg",ar:1.74,alt:"Correo de Tymo Beauty con la propuesta de colaboración pagada para Alfrelina",fu:"Documento maestro · web del Campus (foto, captura y cita)",falta:"confirmar el total con Tymo (el documento dice 2.400 $ en el título y 1.600 $ en el texto)",ok:1,top:1},
-{id:"carolina",n:"Carolina Campos",ig:"carolc.ugc",pais:"🇪🇸 España",foto:"img/f-carolc.jpg",en:{ugc:"3.er puesto en el reto UGC y 3 colaboraciones en 3 meses",alianzas:"Decathlon, un evento de Nespresso y una marca de autos que la buscó"},st:"3",sl:"colaboraciones cerradas en sus 3 meses en el Campus",a:"Nunca había hablado con una marca ni negociado una colaboración.",h:"Quedó 3.ª en el reto UGC y cerró con Mes Que Grans, Suvi Spa y Decathlon.",mk:["Mes Que Grans","Suvi Spa","Decathlon"],q:"Gracias por inspirarme a dar lo mejor de mí.",img:"img/carolina-colab.jpg",ar:.45,alt:"Mensaje de Carolina: «Ayer ya tuve mi primera colaboración pagada en el comercio»",
+{id:"carolina",n:"Carolina Campos",ig:"carolc.ugc",pais:"🇪🇸 España",foto:"img/f-carolc.jpg",en:{ugc:"3.er puesto en el reto UGC y 3 colaboraciones en su primer mes",alianzas:"Decathlon, un evento de Nespresso y una marca de autos que la buscó"},st:"3",sl:"colaboraciones cerradas en su primer mes",a:"Nunca había hablado con una marca ni negociado una colaboración.",h:"Quedó 3.ª en el reto UGC y cerró con Mes Que Grans, Suvi Spa y Decathlon.",mk:["Mes Que Grans","Suvi Spa","Decathlon"],q:"Gracias por inspirarme a dar lo mejor de mí.",img:"img/carolina-colab.jpg",ar:.45,alt:"Mensaje de Carolina: «Ayer ya tuve mi primera colaboración pagada en el comercio»",
  x:{alianzas:{st:"Decathlon",sl:"1 video y 2 historias publicadas en su cuenta",a:"Tenía seguidores, pero no se presentaba como creadora profesional.",h:"Nespresso la invitó como creadora a un evento en su ciudad y una marca de autos la contactó para promocionar un modelo.",mk:["Decathlon","Nespresso"]}},fu:"Documento maestro · web del Campus (foto, captura y cita)",falta:"",ok:1},
 {id:"mdm",n:"María del Mar",ig:"mamicreacontenido",pais:"🇪🇸 España",foto:"img/f-mdm.jpg",post:"img/p-mdm.jpg",en:{ugc:"Empezó de cero y la aceptaron en Skeepers con menos de mil seguidores"},st:"0 → 805",sl:"seguidores en Instagram, empezando de cero (y 1.055 en TikTok)",a:"No tenía cuenta, ni nombre de usuario, ni sabía subir una historia.",h:"Grabó 10 videos para el reto UGC y la aceptaron en Skeepers con menos de mil seguidores.",mk:["Skeepers"],fu:"Documento maestro",falta:"",ok:1},
 {id:"andria",n:"Andria Pérez",ig:"andriaperez_",pais:"🇪🇸 España",foto:"img/f-andria.jpg",en:{ugc:"Sus primeros ingresos con UGC: una campaña con Higgsfield AI"},st:"1.ª",sl:"campaña pagada de UGC, con Higgsfield AI",h:"Consiguió sus primeros ingresos con UGC después de la clase del Campus.",mk:["Higgsfield AI"],q:"Estoy tan contenta y agradecida a vosotras.",img:"img/andria.jpg",ar:1.47,alt:"Captura de la campaña de Andria con Higgsfield AI",fu:"Lú · Drive (Testimonios) · Notion (usuario)",falta:"",ok:1},
 {id:"rosario",n:"Rosario Gómez",ig:"",pais:"🇪🇸 España",en:{ugc:"Pasó del miedo a la cámara a negociar con marcas"},st:"630+",sl:"seguidores construidos desde cero",a:"Le costaba grabarse, memorizar guiones y hablar con naturalidad.",h:"Completó el reto UGC y negoció sus primeras colaboraciones con derechos de uso por 3 meses.",mk:["Mister Fútbol","Snoozy"],fu:"Documento maestro",falta:"foto (sin usuario por ahora)",ok:1},
 {id:"marcela",n:"Marcela Faroppa",ig:"marcevisual",pais:"🇪🇸 España",foto:"img/f-marcela.jpg",en:{guion:"Vende paquetes mensuales de edición de más de 500 €"},st:"+500 €",sl:"en paquetes mensuales de edición de video",h:"Definió su servicio de edición y consiguió su primera clienta.",q:"Oficialmente tengo mi primer pago de mi primera clienta de mi primer servicio definido.",img:"img/marcela.jpg",ar:.36,alt:"Mensaje de Marcela al recibir el primer pago de su primera clienta",fu:"Lú · Pieri · Drive (Testimonios)",falta:"",ok:1,top:1},
 {id:"yoselin",n:"Yoselin Echeverría",ig:"soyyosiecheverri",foto:"img/f-yoselin.jpg",post:"img/p-yoselin.jpg",en:{guion:"Creadora UGC que también vende estrategias y guiones"},h:"Además de crear UGC, ya le encargan estrategias y guiones.",fu:"Pieri",falta:"un resultado concreto",ok:1},
-{id:"yessimar",n:"Yessi Tovar",ig:"yessitovar_",pais:"🇪🇸 España",en:{guion:"Edita videos por encargo"},fu:"Lú · Notion",falta:"foto y un resultado concreto",ok:1},
+{id:"yessimar",n:"Yessi Tovar",ig:"yessitovaar",pais:"🇪🇸 España",foto:"img/f-yessi.jpg",post:"img/p-yessi.jpg",en:{guion:"Edita videos por encargo"},fu:"Lú · Notion",falta:"un resultado concreto · confirmar usuario (@yessitovaar en su captura)",ok:1},
 {id:"stephany",n:"Stephany Mishelle Centeno",ig:"soymishellecenteno",pais:"🇪🇸 España",foto:"img/f-stephany.jpg",en:{gestion:"Su primer encargo de gestión de redes"},st:"470 → 1.000+",sl:"seguidores aplicando lo que aprendió en las clases",h:"Hizo su primer encargo de gestión de redes.",q:"Todas tenemos objetivos y uno de los míos era poder ser de ayuda en mi hogar.",img:"img/stephany-evolucion.jpg",ar:.69,alt:"Publicación de Stephany en el Campus: de 470 a más de 1.000 seguidores",fu:"Lú · Pieri · Drive (Testimonios) · web del Campus (seguidores)",falta:"confirmar usuario (Pieri: @soymishellecenteno; Notion: @mishellecentenomakeup)",ok:1},
 {id:"osuna",n:"Adriana Osuna",ig:"crececonosu",foto:"img/f-osuna.jpg",en:{gestion:"Ofrece gestión de contenido"},video:"img/v-osuna.mp4",poster:"img/p-osuna.jpg",alt:"Adriana Osuna cuenta su experiencia en el Campus",fu:"Pieri · web del Campus (video y foto)",falta:"un resultado concreto para la tarjeta",ok:1},
 {id:"fabiola",n:"Fabiola Acuña",ig:"fabiolaacunia",pais:"🇪🇸 España",foto:"img/f-fabiola.jpg",post:"img/p-fabiola.jpg",en:{gestion:"Hizo la cobertura de contenido de un evento"},h:"Su primer encargo: cubrir con contenido un evento.",fu:"Lú · Notion (usuario)",falta:"",ok:1},
-{id:"cynthia",n:"Cynthia Rojas",ig:"cynthia_viajes",pais:"🇲🇽 México",en:{alianzas:"Nickelodeon la eligió para mostrar uno de sus hoteles"},st:"Nickelodeon",sl:"la eligió para mostrar la experiencia de uno de sus hoteles",a:"Trabajaba en una oficina y sus videos eran largos, con hooks que no retenían.",h:"Dejó la oficina para dedicarse a los viajes y al contenido, y una arrendadora de autos la buscó por uno de sus videos.",mk:["Nickelodeon"],fu:"Documento maestro",falta:"foto",ok:1,top:1},
 {id:"wendy",n:"Wendy Then",ig:"",pais:"🇺🇸 Estados Unidos",en:{alianzas:"Sus primeros 400 $ con TikTok Shop"},st:"400 $",sl:"sus primeros ingresos con TikTok Shop",a:"Empezó de cero: no sabía grabarse, editar ni publicar.",h:"Graba y edita sus videos y vende con TikTok Shop.",fu:"Documento maestro",falta:"foto (sin usuario por ahora) · confirmar si va en alianzas",ok:1},
 {id:"andreag",n:"Andrea Gutiérrez",ig:"andreadigitalmente",pais:"🇪🇸 España",foto:"img/f-andreag.jpg",post:"img/p-andreag.jpg",pl:1,en:{productos:"De 3.000 a más de 15.000 seguidores, con más clientes para sus productos",mentorias:"Más clientes para sus programas y su academia"},st:"3.000 → 15.000+",sl:"seguidores en Instagram",a:"Ya vendía productos digitales, pero su oferta no tenía estructura ni identidad.",h:"Uno de sus videos llegó a cerca de 700.000 vistas y cerró numerosos clientes para sus programas.",
  x:{mentorias:{a:"Tenía conocimiento y programas, pero crecía a base de esfuerzo, sin sistema.",h:"Ordenó su oferta y su academia, y cerró numerosos clientes para sus programas."}},fu:"Documento maestro · Pieri",falta:"facturación (pendiente en el documento)",ok:1},
@@ -405,23 +571,27 @@ const vista=(c,m)=>Object.assign({},c,(c.x&&c.x[m])||{});
 const pts=c=>(c.top?3:0)+(c.img||c.video?3:0)+(c.st?2:0)+(c.q?1:0)+(c.foto?2:0)+(c.ig?1:0)+(c.a?1:0);
 const m0=c=>Object.keys(c.en)[0];
 function lista(ids){
-  const per=ids.map(id=>CASOS.filter(c=>c.ok&&c.en[id]).sort((a,b)=>pts(b)-pts(a)).map(c=>({c,m:id})));
+  const pin=(c,id)=>c.pin&&c.pin.includes(id)?1:0;
+  const per=ids.map(id=>CASOS.filter(c=>c.ok&&c.en[id]).sort((a,b)=>(pin(b,id)-pin(a,id))||(pts(b)-pts(a))).map(c=>({c,m:id})));
   const out=[];for(let i=0;per.some(p=>i<p.length);i++)per.forEach(p=>{if(p[i]&&!out.some(o=>o.c===p[i].c))out.push(p[i])});
+  /* Andrea Celeste siempre va primera, elijan el modelo que elijan */
+  const cel=CASOS.find(c=>c.id==="celeste"&&c.ok);
+  if(cel){const k=out.findIndex(o=>o.c===cel);if(k>=0)out.splice(k,1);out.unshift({c:cel,m:m0(cel)})}
   return out;
 }
 function igA(c){return c.ig?`<a href="https://www.instagram.com/${encodeURIComponent(c.ig)}/" target="_blank" rel="noopener">@${esc(c.ig)}</a>`:""}
 function avHTML(c){return `<span class="hs-av">${c.foto?`<img src="${c.foto}" alt="">`:`<span>${esc(ini(c.n))}</span>`}</span>`}
 function mediaHTML(v){
-  if(v.video)return `<div class="hs-media"><button type="button" class="hs-play" data-video="${v.video}" data-img="${v.poster}" data-alt="${esc(v.alt)}" aria-label="Ver video de ${esc(v.n)}"><img src="${v.poster}" alt="" loading="lazy"><i aria-hidden="true">▶</i></button><span class="hs-badge">🎬 Su historia en video</span></div>`;
-  if(v.img)return `<div class="hs-media ${v.ar>1?"tall":"wide"}"><button type="button" class="hs-shot" data-img="${v.img}" data-alt="${esc(v.alt)}" aria-label="Ver captura de ${esc(v.n)}"><img src="${v.img}" alt="" loading="lazy"></button><span class="hs-badge">📸 Captura real</span><span class="hs-tap">Toca para ampliar</span></div>`;
-  if(v.post)return `<div class="hs-media photo${v.pl?" land":""}"><button type="button" class="hs-shot" data-img="${v.post}" data-alt="${esc(v.n)}" aria-label="Ver foto de ${esc(v.n)}"><img src="${v.post}" alt="" loading="lazy"></button></div>`;
+  if(v.video)return `<div class="hs-media vid"><button type="button" class="hs-play" data-video="${v.video}" data-img="${v.poster}" data-alt="${esc(v.alt)}" aria-label="Ver video de ${esc(v.n)}"><img src="${v.poster}" alt="" loading="lazy"><i aria-hidden="true">▶</i></button><span class="hs-badge">🎬 Su historia en video</span></div>`;
+  if(v.img)return `<div class="hs-media cap"><button type="button" class="hs-shot" data-img="${v.img}" data-alt="${esc(v.alt)}" aria-label="Ver captura de ${esc(v.n)}"><img src="${v.img}" alt="" loading="lazy"></button><span class="hs-badge">📸 Captura real</span><span class="hs-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></div>`;
+  if(v.post)return `<div class="hs-media pic"><button type="button" class="hs-shot" data-img="${v.post}" data-alt="${esc(v.n)}" aria-label="Ver foto de ${esc(v.n)}"><img src="${v.post}" alt="" loading="lazy"></button><span class="hs-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></div>`;
   return "";
 }
 function storyHTML({c,m},tag){
   const v=vista(c,m);
   const md=mediaHTML(v);
   return `<article class="hs-card${md?"":" nomedia"}">${md}<div class="hs-body">
-    <div class="hs-who">${avHTML(v)}<div><b>${esc(v.n)}</b><small>${v.pais?esc(v.pais):""}${v.pais&&(v.ig||v.neg)?" · ":""}${v.neg?esc(v.neg)+" · ":""}${igA(v)}</small></div></div>
+    <div class="hs-who">${avHTML(v)}<div><b>${esc(v.n)}</b>${v.pais||v.neg?`<small>${[v.pais,v.neg].filter(Boolean).map(esc).join(" · ")}</small>`:""}${igA(v)}</div></div>
     ${tag?`<span class="hs-tag">${CM[m][0]} ${esc(CM[m][1])}</span>`:""}
     ${v.st?`<p class="hs-stat">${esc(v.st)}</p><p class="hs-sl">${esc(v.sl)}</p>`:`<p class="hs-head">${esc(v.en[m])}</p>`}
     ${v.a||v.h?`<ul class="hs-ba">${v.a?`<li><span>Antes</span><p>${esc(v.a)}</p></li>`:""}${v.h?`<li><span>Ahora</span><p>${esc(v.h)}</p></li>`:""}</ul>`:""}
@@ -433,8 +603,8 @@ function casosCard(ids){
   const name=ids.map(i=>CM[i][1]).join(" y ");
   return `<section class="hs" aria-label="Historias de alumnas del Campus"><div class="hs-head-in"><span class="eyebrow">👯‍♀️ Historias del Campus</span>
     <h2>Ellas ya van por tu camino</h2>
-    <p class="hs-sub">Alumnas del Campus que eligieron ${esc(name)}.${L.length>1?" Desliza para ver cada historia.":""}</p></div>
-    <div class="hs-track${L.length===1?" solo":""}" tabindex="0" aria-label="Historias">${L.map(x=>storyHTML(x,ids.length>1)).join("")}</div>
+    <p class="hs-sub">Alumnas del Campus que eligieron ${esc(name)}.${L.length>1?`<span class="hs-swipe"> Desliza para ver cada historia.</span>`:""}</p></div>
+    <div class="hs-track n${Math.min(L.length,3)}${L.length===1?" solo":""}" tabindex="0" aria-label="Historias">${L.map(x=>storyHTML(x,ids.length>1)).join("")}</div>
     ${L.length>1?`<div class="hs-dots">${L.map((_,i)=>`<button type="button" aria-label="Historia ${i+1}" aria-current="${i===0}" data-i="${i}"></button>`).join("")}</div>`:""}
     <p class="hs-note">Resultados reales de alumnas del Campus. Cada una partió de un punto distinto: no son una promesa de ingresos.</p></section>`;
 }
@@ -459,7 +629,7 @@ document.addEventListener("scroll",e=>{const t=e.target;if(!t.classList||!t.clas
 
 /* ===== Estado ===== */
 const KEY="elige-tu-camino-v2";
-const blank=()=>({s:0,qi:0,mi:0,ans:{},re:{},fl:{},pick:[],quien:"",logro:"",con:"",tests:[false,false,false],dia:"",hora:"",tener:""});
+const blank=()=>({s:0,qi:0,mi:0,ans:{},re:{},fl:{},pick:[],tema:"",temaNo:false,quien:"",logro:"",con:"",libre:false,flib:"",tests:[false,false,false],dia:"",hora:"",tener:""});
 let S=blank();try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x.s==="number")S=Object.assign(blank(),x)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -504,7 +674,7 @@ function render(){
   $("barI").style.width=(frac*100)+"%";
   $("lab").textContent=id==="sobre"?name+" · "+(S.qi+1)+"/"+Q.length:id==="modelos"?name+" · "+(S.mi+1)+"/6":name;
   $("stepn").textContent=S.s+"/"+(STEPS.length-1);
-  const el=$("screen");el.innerHTML="";const sc=h('<div class="screen"></div>');el.appendChild(sc);
+  document.body.dataset.step=id;const el=$("screen");el.innerHTML="";const sc=h('<div class="screen"></div>');el.appendChild(sc);
   ({inicio,sobre,modelos,filtros,resultado,frase,paso,final})[id](sc);
 }
 
@@ -517,7 +687,7 @@ function inicio(c){
     <p>Conoce 6 formas de monetizar, compáralas y descubre con cuál empezar. Al final te llevas tu modelo, tu frase y tu primer paso para esta semana. ✨</p>
     <div class="chips"><span class="chip">⏱️ 5 minutos (aprox.)</span><span class="chip">📱 Desde el celular</span><span class="chip">💾 Se guarda solo</span></div></section>`));
   c.append(h(`<section class="carta"><h2>Así va a ir</h2><ol class="map">
-    <li><div><b>Cuéntame de ti</b><span>5 preguntas rápidas</span></div></li>
+    <li><div><b>Cuéntame de ti</b><span>6 preguntas rápidas</span></div></li>
     <li><div><b>Conoce los 6 modelos</b><span>Y dinos qué sientes con cada uno</span></div></li>
     <li><div><b>Pásalos por 3 filtros</b><span>Para ver cuáles puedes empezar de verdad</span></div></li>
     <li><div><b>Escribe tu frase</b><span>Qué haces y para quién, en una línea</span></div></li>
@@ -548,7 +718,7 @@ function modelos(c){
   c.append(h(`<section class="carta"><div class="mhead"><span class="memo">${m.e}</span><div><span class="eyebrow">Modelo ${S.mi+1} de 6</span><h2>${esc(m.n)}</h2></div></div>
     <div class="chips"><span class="chip">👥 ${esc(m.aud)}</span><span class="chip">💸 ${esc(m.ing)}</span><span class="chip">⏳ ${esc(m.t)}</span></div>
     <div><span class="lbl">Qué es</span><p>${esc(m.que)}</p></div>
-    <div><span class="lbl">Encaja contigo si…</span><p>${esc(m.fit)}</p></div>
+    <div><span class="lbl">Encaja contigo si…</span><p>${esc(m.fit)}</p></div>${temaLine(m)}
     <div class="pc"><div class="pro"><span class="lbl">💗 Lo bueno</span><ul>${m.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="con"><span class="lbl">⚠️ A tener en cuenta</span><ul>${m.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></section>`));
   if(S.mi===0)c.append(h(`<p class="note">Los tiempos son orientativos, no promesas. Dependen de tu punto de partida y del momento de las marcas.</p>`));
   const hint=h(`<span class="hint">${S.re[m.id]?"Ya lo marcaste. Puedes cambiarlo 👇":"¿Qué sientes con este modelo? 👇"}</span>`);
@@ -613,11 +783,11 @@ function paso(c){
   const m=MI[S.pick[0]];if(!S.tener)S.tener=m.tener;
   const today=new Date(),tom=new Date(today);tom.setDate(today.getDate()+1);const sat=new Date(today);sat.setDate(today.getDate()+((6-today.getDay()+7)%7||7));
   const D=[["Hoy",iso(today)],["Mañana",iso(tom)],["El sábado",iso(sat)]].filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i);const T=[["🌅 Mañana · 9:00","09:00"],["☀️ Tarde · 3:00","15:00"],["🌙 Noche · 8:00","20:00"]];
-  const card=h(`<section class="carta"><span class="eyebrow">📅 Tu primer paso</span><h2>30 minutos, con fecha</h2>
+  const card=h(`<section class="carta"><div class="pcol"><span class="eyebrow">📅 Tu primer paso</span><h2>30 minutos, con fecha</h2>
     <div class="step30"><span class="e">⏱️</span><span>${esc(m.paso)}</span></div>
-    <div class="field"><label>¿Qué día?</label><div class="qchips" id="dq"></div><input type="date" id="d1" value="${esc(S.dia)}" aria-label="Otra fecha"></div>
+    </div><div class="pcol"><div class="field"><label>¿Qué día?</label><div class="qchips" id="dq"></div><input type="date" id="d1" value="${esc(S.dia)}" aria-label="Otra fecha"></div>
     <div class="field"><label>¿A qué hora?</label><div class="qchips" id="tq"></div><input type="time" id="h1" value="${esc(S.hora)}" aria-label="Otra hora"></div>
-    <div class="field"><label for="tn">Lo que voy a tener al terminar 🎁</label><textarea id="tn">${esc(S.tener)}</textarea></div></section>`);
+    <div class="field"><label for="tn">Lo que voy a tener al terminar 🎁</label><textarea id="tn">${esc(S.tener)}</textarea></div></div></section>`);
   const nx=btn("Ver mi camino completo 💖",()=>{if(!S.dia){toast("Elige el día de tu primer paso 📅");card.querySelector("#dq").scrollIntoView({behavior:"smooth",block:"center"});return}go(7)});
   const di=card.querySelector("#d1"),hi=card.querySelector("#h1");
   const sync=()=>{card.querySelectorAll("#dq .qchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.dia));card.querySelectorAll("#tq .qchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.hora));di.value=S.dia;hi.value=S.hora;nx.classList.toggle("soft",!S.dia)};
@@ -647,5 +817,137 @@ function final(c){
   const dmb=h(`<a class="btn" href="${IG_DM}" target="_blank" rel="noopener">Copiar mensaje y escribirnos 💖</a>`);dmb.addEventListener("click",()=>copy(msg,"Mensaje copiado. Pégalo en el chat 💖"));
   dock([dmb,btn("Copiar mi camino 📋",()=>copy(resumen(),"Tu camino quedó copiado 💖"),"light")]);
 }
+/* ===== Ajustes 28 nov: tema propio, frase libre y llamada ===== */
+
+/* PERFECT FLOW: pega aquí el link de la LANDING DE LAS HOJAS DE RUTA.
+   Mientras esté vacío, el botón «Agenda tu llamada» copia el mensaje y abre el DM de Instagram. */
+const AGENDA_URL="";
+/* Versión alumnas: el armado lo cambia a true y quita el bloque de CTA (llamada y DM). */
+const SIN_CTA=false;
+
+/* Dentro del visor de artefactos no se pueden abrir pestañas nuevas: ahí los enlaces van sin target. */
+const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if(FRAMED){const unT=()=>document.querySelectorAll("a[target]").forEach(a=>a.removeAttribute("target"));unT();new MutationObserver(unT).observe(document.body,{childList:true,subtree:true})}
+
+/* ----- Tema de cada creadora ----- */
+const TEMAS=["finanzas personales","nutrición","maquillaje","fotografía","repostería","maternidad","viajes","fitness","diseño","moda"];
+const tema=()=>(S.tema||"").trim();
+const T=()=>tema()||"tu tema";
+const EJ={
+  ugc:t=>`Videos para marcas de ${t} que buscan contenido que se sienta real.`,
+  guion:t=>`Guiones o edición para profesionales y negocios de ${t} que graban pero no tienen tiempo.`,
+  gestion:t=>`Llevar cada mes las redes de un negocio o de una profesional de ${t}.`,
+  alianzas:t=>`Que marcas de ${t} te paguen por recomendarlas a tu comunidad.`,
+  productos:t=>`Una guía, una plantilla o un mini curso sobre ${t} que se entrega solo.`,
+  mentorias:t=>`Asesorías, sesiones 1 a 1 o un programa para enseñar ${t}.`};
+function temaLine(m){return tema()?`<div class="ej"><span class="lbl">✨ Con ${esc(tema())} podría ser</span><p>${esc(EJ[m.id](tema()))}</p></div>`:""}
+
+/* ----- Paso 1: preguntas (la primera es abierta) ----- */
+function sobre(c){
+  const q=Q[S.qi];
+  const card=h(`<section class="carta"><div class="qdots">${Q.map((_,i)=>`<i class="${i<=S.qi?"on":""}"></i>`).join("")}</div>
+    <span class="eyebrow">💭 Pregunta ${S.qi+1} de ${Q.length}</span><h2>${esc(q.t)}</h2></section>`);
+  const next=()=>{if(S.qi<Q.length-1){S.qi++;save();render();window.scrollTo({top:0,behavior:"smooth"})}else{S.mi=0;go(2)}};
+  let nx;
+  if(q.txt){
+    const f=h(`<div class="field"><label for="f-tema">${esc(q.sub)}</label><input id="f-tema" autocomplete="off" enterkeyhint="next" value="${esc(S.tema||"")}" placeholder="Ej.: finanzas personales"><div class="sugs wrap"></div></div>`);
+    const inp=f.querySelector("input"),sg=f.querySelector(".sugs");
+    const ok=()=>nx.classList.toggle("soft",!(tema()||S.temaNo));
+    inp.oninput=()=>{S.tema=inp.value;S.temaNo=false;save();ok()};
+    inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();nx.click()}};
+    TEMAS.forEach(x=>{const b=h(`<button type="button" class="sug">${esc(x)}</button>`);b.onclick=()=>{inp.value=x;S.tema=x;S.temaNo=false;save();ok()};sg.appendChild(b)});
+    const no=h(`<button type="button" class="sug nope">🤷‍♀️ Todavía no lo tengo claro</button>`);
+    no.onclick=()=>{inp.value="";S.tema="";S.temaNo=true;save();ok();clearTimeout(timer);timer=setTimeout(next,300)};sg.appendChild(no);
+    card.append(f);c.append(card);
+    c.append(h(`<p class="note">Puede ser tu profesión, algo que estudiaste o lo que más dominas. Lo usamos para darte ejemplos con tu tema.</p>`));
+    nx=btn("Siguiente ›",()=>{clearTimeout(timer);if(!tema()&&!S.temaNo){toast("Escribe tu tema o toca «Todavía no lo tengo claro» 💭");inp.focus();return}S.tema=tema();save();next()},(tema()||S.temaNo)?"":"soft");
+  }else{
+    const os=h('<div class="opts" role="group"></div>');card.append(os);
+    q.o.forEach((o,i)=>{const b=h(`<button type="button" class="opt" aria-pressed="${S.ans[q.k]===i}"><span class="e">${o[0]}</span><span class="t">${esc(o[1])}</span><span class="ck">✓</span></button>`);
+      b.onclick=()=>{S.ans[q.k]=i;save();os.querySelectorAll(".opt").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));nx.classList.remove("soft");clearTimeout(timer);timer=setTimeout(next,380)};os.appendChild(b)});
+    c.append(card);
+    if(S.qi===1)c.append(h(`<p class="note">No hay respuestas buenas o malas. Elige la que más se parezca a ti hoy.</p>`));
+    nx=btn(S.qi<Q.length-1?"Siguiente ›":"Ver los 6 modelos 💎",()=>{clearTimeout(timer);if(S.ans[q.k]==null){toast("Elige una opción para seguir 💭");return}next()},S.ans[q.k]==null?"soft":"");
+  }
+  dock([nx]);
+}
+
+/* ----- Paso 5: frase con ideas de sus modelos y de su tema, o libre ----- */
+const SQ={ugc:t=>`marcas de ${t}`,guion:t=>`negocios y profesionales de ${t}`,gestion:t=>`negocios de ${t}`,alianzas:t=>`marcas de ${t}`,productos:t=>`personas que empiezan en ${t}`,mentorias:t=>`personas que quieren aprender ${t}`};
+const SL={productos:t=>`entender ${t} sin complicarse`,mentorias:t=>`avanzar en ${t} con un plan claro`};
+const SC={ugc:t=>`videos sobre ${t} que se sienten reales`,guion:t=>`guiones y edición de videos sobre ${t}`,gestion:t=>`contenido mensual sobre ${t}`,alianzas:t=>`recomendaciones honestas sobre ${t}`,productos:t=>`una guía práctica de ${t}`,mentorias:t=>`asesorías y mentorías de ${t}`};
+function ideas(k){
+  const ms=S.pick.map(id=>MI[id]),t=tema(),out=[],add=x=>{if(x&&!out.includes(x))out.push(x)};
+  if(t)ms.forEach(m=>{const f=({quien:SQ,logro:SL,con:SC})[k][m.id];if(f)add(f(t))});
+  const key=({quien:"sq",logro:"sl",con:"sc"})[k];
+  if(k==="quien")["mujeres que emprenden","profesionales independientes"].forEach(add);
+  for(let i=0;i<3;i++)ms.forEach(m=>add(m[key][i]));
+  return out.slice(0,6);
+}
+const fraseFormula=()=>`Ayudo a ${S.quien} a ${S.logro} con ${S.con}.`;
+function fraseTxt(){return S.libre?(S.flib||"").trim():fraseFormula()}
+function fraseOk(){return S.libre?!!(S.flib||"").trim():!!(S.quien&&S.logro&&S.con)}
+function frase(c){
+  const pv=h('<div class="preview" aria-live="polite"></div>');
+  const card=h(`<section class="carta"><span class="eyebrow">✍️ Tu frase</span><h2>Qué haces y para quién</h2><p class="muted">Una línea que se entienda en 5 segundos. Las ideas son solo para arrancar: escríbela con tus palabras.</p></section>`);
+  const modes=h(`<div class="seg" role="group" aria-label="Cómo quieres escribirla"><button type="button" data-m="0">Con la fórmula</button><button type="button" data-m="1">A mi manera</button></div>`);
+  const box=h('<div class="fbox"></div>');card.append(modes,box);
+  const nx=btn("Agendar mi primer paso 📅",()=>{
+    if(fraseOk()){go(6);return}
+    if(S.libre){toast("Escribe tu frase ✍️");const i=$("f-libre");if(i)i.focus();return}
+    const ms=[["quien","a quién ayudas"],["logro","qué logran contigo"],["con","con qué lo haces"]].find(([k])=>!S[k]);toast("Te falta: "+ms[1]+" ✍️");
+    const i=$("f-"+ms[0]);if(i){i.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{try{i.focus({preventScroll:true})}catch(e){}},350)}});
+  const upd=()=>{const ph=(v,p)=>v?esc(v):`<span class="ph">${p}</span>`;
+    pv.innerHTML=S.libre?((S.flib||"").trim()?esc(S.flib):'<span class="ph">Tu frase, con tus palabras</span>'):`Ayudo a ${ph(S.quien,"[quién]")} a ${ph(S.logro,"[lograr qué]")} con ${ph(S.con,"[lo que haces]")}.`;
+    nx.classList.toggle("soft",!fraseOk())};
+  const draw=()=>{
+    box.innerHTML="";modes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.m==="1")===!!S.libre)));
+    box.append(pv);
+    if(S.libre){
+      const f=h(`<div class="field"><label for="f-libre">Tu frase ✍️</label><textarea id="f-libre" rows="3" placeholder="Ej.: Acompaño a mujeres que empiezan a invertir a ordenar sus finanzas en 30 días.">${esc(S.flib||"")}</textarea><p class="note">Di para quién es y qué cambia en su vida o en su negocio.</p></div>`);
+      const ta=f.querySelector("textarea");ta.oninput=()=>{S.flib=ta.value;save();upd()};box.append(f);
+    }else [["quien","¿A quién ayudas? 👯‍♀️"],["logro","¿Qué logran contigo? 🌟"],["con","¿Con qué lo haces? 🎀"]].forEach(([k,l])=>{
+      const sg=ideas(k);
+      const f=h(`<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" autocomplete="off" value="${esc(S[k])}" placeholder="${esc(sg[0]||"")}"><div class="sugs"></div></div>`);
+      const inp=f.querySelector("input");inp.oninput=()=>{S[k]=inp.value.trim();save();upd()};
+      sg.forEach(x=>{const b=h(`<button type="button" class="sug">+ ${esc(x)}</button>`);b.onclick=()=>{inp.value=x;S[k]=x;save();upd()};f.querySelector(".sugs").appendChild(b)});
+      box.append(f)});
+    upd()};
+  modes.querySelectorAll("button").forEach(b=>b.onclick=()=>{const lib=b.dataset.m==="1";if(lib&&!(S.flib||"").trim()&&S.quien&&S.logro&&S.con)S.flib=fraseFormula();S.libre=lib;save();draw()});
+  c.append(card);
+  const t=h(`<section class="carta"><h3>3 pruebas rápidas 🔍</h3><ul class="tests"></ul><p class="note">«Hago guiones y edito videos» dice tareas. «Ayudo a ___ a ___ con ___» dice a quién le sirve y qué cambia.</p></section>`);
+  ["¿Se entiende en 5 segundos?","¿Dice un resultado y no una lista de tareas?","¿Alguien diría «eso es para mí»?"].forEach((x,i)=>{const li=h(`<li><label for="t${i}"><input type="checkbox" id="t${i}" ${S.tests[i]?"checked":""}><span>${x}</span></label></li>`);li.querySelector("input").onchange=e=>{S.tests[i]=e.target.checked;save()};t.querySelector(".tests").appendChild(li)});
+  c.append(t);
+  dock([nx]);draw();
+}
+
+/* ----- Paso 7 ----- */
+function resumen(){
+  const ms=S.pick.map(id=>MI[id]);
+  return `Mi camino ✨\n\nMi modelo: ${ms.map(m=>m.e+" "+m.n).join(" + ")}${tema()?"\nMi tema: "+tema():""}\nMi frase: ${fraseTxt()}\nMi primer paso: ${MI[S.pick[0]].paso}\nCuándo: ${fecha()}\nLo que voy a tener: ${S.tener}\n\nElige tu camino · @pierinaalves · @creaymonetizacampus`;
+}
+function final(c){
+  const ms=S.pick.map(id=>MI[id]),msg="YA TENGO MI MODELO ✨ Me salió: "+ms.map(m=>m.n).join(" + ");
+  c.append(h(`<section class="carta pink"><span class="eyebrow">🎉 ¡Lo lograste!</span><h2>Este es tu camino</h2><p>Guárdalo y cúmplete el primer paso. Tu yo de 2027 te lo va a agradecer. 💌</p></section>`));
+  c.append(h(`<section class="carta letter">
+    <div class="row"><span class="lbl">Mi modelo</span><span class="val">${ms.map(m=>m.e+" "+esc(m.n)).join("<br>")}</span></div>
+    <div class="row"><span class="lbl">Mi frase</span><span class="frase">${esc(fraseTxt())}</span></div>
+    <div class="row"><span class="lbl">Mi primer paso</span><span class="val">${esc(MI[S.pick[0]].paso)}</span></div>
+    <div class="row"><span class="lbl">Cuándo</span><span class="val">📅 ${esc(fecha())}</span></div>
+    <div class="row"><span class="lbl">Lo que voy a tener</span><span class="val">${esc(S.tener)}</span></div>
+    <span class="sign">— Con cariño, Campus Crea y Monetiza 💗</span></section>`));
+  {const g=casosCard(S.pick);if(g)c.append(h(g))}
+  const again=h('<button type="button" class="linkbtn">Hacerlo otra vez</button>');again.onclick=()=>{S=blank();save();go(0)};
+  if(SIN_CTA){c.append(again);dock([btn("Copiar mi camino 📋",()=>copy(resumen(),"Tu camino quedó copiado 💖"))]);return}
+  const book=AGENDA_URL||IG_DM;
+  const cta=h(`<section class="carta wine cta"><h2>Convierte tu camino en un plan</h2>
+    <p>En el Campus te armamos un plan de acción personalizado para empezar 2027 con tu modelo, tu oferta y tus primeras clientas, con mentoría y acompañamiento.</p></section>`);
+  const toDM=()=>copy(msg+(AGENDA_URL?"":" · Quiero agendar mi llamada 📅"),"Mensaje copiado. Pégalo en el chat 💖");
+  c.append(cta);
+  c.append(again);
+  const bk=h(`<a class="btn" data-agenda href="${book}" target="_blank" rel="noopener">Conoce el Campus</a>`);if(!AGENDA_URL)bk.addEventListener("click",toDM);
+  dock([bk,btn("Copiar mi camino 📋",()=>copy(resumen(),"Tu camino quedó copiado 💖"),"light")]);
+}
+
 render();
 </script>

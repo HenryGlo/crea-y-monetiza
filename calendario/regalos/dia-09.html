@@ -345,6 +345,23 @@ dialog.doc::backdrop{background:rgba(74,13,34,.55)}
 }
 
 </style>
+<style>
+.cta-campus{max-width:760px;margin:28px auto 10px;background:#5C0A22;color:#FFEFD9;border-radius:22px;padding:24px 20px;text-align:center}
+.cta-campus h3{margin:0 0 10px;font:900 24px/1.1 'Londrina Solid','Arial Black',Impact,sans-serif;letter-spacing:.02em;color:#fff}
+.cta-campus p{margin:0 auto 18px;max-width:58ch;font-size:15.5px;line-height:1.55;color:#FFEFD9}
+.cta-campus a{display:inline-block;background:#F18BC4;color:#5C0A22;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;box-shadow:0 4px 0 #C85C95}
+</style>
+<style id="ligero">
+/* feedback de Ana: la letra gruesa solo para títulos y el precio final; el resto, más ligera */
+.btn{font-family:var(--body);font-weight:700;text-transform:none;letter-spacing:.01em;font-size:15px;padding:12px 20px}
+.btn.sm{font-size:13.5px;padding:9px 14px}
+.tab,.eyebrow,.tag,.expill,.mbar small{font-weight:400}
+.tab[aria-selected=true]{font-weight:700}
+.row.sum span,.row.sum b,.row.muted b,.row.total span{font-weight:400}
+.row.total b{font-weight:900}
+.mbar .btn{font-size:14px}
+</style>
+<style id="movil-letra">@media (max-width:640px){.eyebrow{font-size:12.5px!important}.tag{font-size:12.5px!important}.chip-btn .n{font-size:12.5px!important}.bench .dot i{font-size:12.5px!important}.bench .bl{font-size:12.5px!important}.mbar small{font-size:12.5px!important}.pdoc .lb{font-size:12.5px!important}.pdoc th{font-size:12.5px!important}.pdoc td small{font-size:12.5px!important}.pdoc .small{font-size:12.5px!important}}</style>
 </head>
 <body>
 <div class="app">
@@ -364,6 +381,11 @@ dialog.doc::backdrop{background:rgba(74,13,34,.55)}
     <div class="form" id="form"></div>
     <aside class="result" id="result" aria-live="polite"><div class="res"><div id="rhead"></div><div id="rbody"></div><div class="ract" id="ract"></div></div></aside>
   </div>
+<section class="cta-campus" data-cta>
+  <h3>Ya sabes cuánto vale tu trabajo 💸</h3>
+  <p>Perooo decirlo en voz alta cuando una marca te escribe es otra historia 🫣 En el Campus te ayudamos a armar tus paquetes, defender tus tarifas y negociar sin bajarte el precio al primer «no tenemos presupuesto». Agenda tu llamada y lo vemos con tus números.</p>
+  <a data-agenda href="https://ig.me/m/creaymonetizacampus" target="_blank" rel="noopener">Agenda tu llamada 📅</a>
+</section>
   <footer class="foot">
     <div><a href="https://www.instagram.com/pierinaalves/" target="_blank" rel="noopener">@pierinaalves</a><a href="https://www.instagram.com/creaymonetizacampus/" target="_blank" rel="noopener">@creaymonetizacampus</a></div>
     <p>Regalo 9 de 24 · Calendario de adviento para creadoras</p>
@@ -373,7 +395,7 @@ dialog.doc::backdrop{background:rgba(74,13,34,.55)}
 <div class="toast" id="toast" role="status"></div>
 <dialog class="doc" id="docDlg" aria-labelledby="docT">
   <div class="dw">
-    <div class="dh"><div><h2 id="docT">Descargar presupuesto</h2><p>Rellena tus datos y descárgalo en PDF, en blanco y negro y listo para enviar.</p></div><button class="xbtn" type="button" data-act="docClose" aria-label="Cerrar">×</button></div>
+    <div class="dh"><div><h2 id="docT">Descargar presupuesto</h2><p>Rellena lo que necesites y descárgalo en PDF, en blanco y negro y listo para enviar.</p></div><button class="xbtn" type="button" data-act="docClose" aria-label="Cerrar">×</button></div>
     <div class="db"><div class="dform" id="docForm"></div><div class="dprev" id="dprev"><span class="lbl">Vista previa</span><div class="pv" id="pv"></div></div></div>
     <div class="df"><span class="derr" id="docErr" hidden></span><button class="btn ghost sm m-only" type="button" data-act="docPrev">Vista previa</button><button class="btn" type="button" data-act="docPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Descargar PDF</button></div>
   </div>
@@ -814,7 +836,7 @@ document.addEventListener("change",function(e){var t=e.target,k=t.getAttribute("
 document.addEventListener("toggle",function(e){var t=e.target,k=t.getAttribute&&t.getAttribute("data-open");if(k){S.open[k]=t.open;save()}},true);
 function findF(k){var out=null;C().g.forEach(function(g){(g.f||[]).forEach(function(f){if(f.k===k)out=f});(g.items||[]).forEach(function(it){it.f.forEach(function(f){if(f.k===k)out=f})})});return out}
 
-var ACT={
+var ACT={docClear:function(){var d=D(),f=freshDoc();d.me=f.me;d.cli=f.cli;d.pay='';d.notes='';save();docForm();docPreview()},
  blank:function(){var c=C();S.vals[c.id]=c.blank();S.ex[c.id]=false;all();save();var i=$("#form input");if(i&&matchMedia("(min-width:960px)").matches)i.focus()},
  example:function(){var c=C();S.vals[c.id]=c.ex();S.ex[c.id]=true;all();save()},
  copy:function(){var c=C(),r=c.calc(V());var t=c.n+"\n"+r.main.l+": "+r.main.v+"\n\n"+r.rows.map(function(x){return x.l+(x.s?" ("+x.s+")":"")+": "+x.v}).join("\n");
@@ -881,21 +903,22 @@ function dIn(path,label,o){o=o||{};var val=path.split(".").reduce(function(a,k){
 function docForm(){var d=D(),p=P(),cobro=d.type==="cobro",types=["presupuesto","cotizacion"].concat(p.cc?["cobro"]:[]);
  var curNote=p.cur&&curCode()!==p.cur?'<div class="dnote">Tus importes están en <b>'+esc(curCode()||S.curTxt||"tu moneda")+'</b>. Si cobras en '+p.cur+', cámbialo arriba en <b>Moneda</b> antes de descargar (el número no se convierte, solo el símbolo).</div>':"";
  $("#docForm").innerHTML=
+  '<div class="dnote">Solo necesitas el nombre tuyo y el de la marca; lo demás es <b>opcional</b>. Lo que escribas <b>se queda en este navegador</b>: no se envía ni se guarda en ningún servidor. <button type="button" class="lnk" data-act="docClear">Borrar mis datos de este navegador</button></div>'+
   (inApp?'<div class="dnote warn">El navegador de Instagram o TikTok no deja guardar PDF. Abre esta página en <b>Safari o Chrome</b> (menú ··· → Abrir en el navegador).</div>':"")+
   '<div class="dsec"><b class="h">Documento</b><div class="fg c2">'+
    '<div class="f w2"><label for="d_country">País desde el que cobras</label><div class="sel"><select id="d_country" data-d="country">'+Object.keys(PAIS).map(function(k){return '<option value="'+k+'"'+(d.country===k?" selected":"")+'>'+PAIS[k].n+'</option>'}).join("")+'</select></div></div>'+
    '<div class="f w2"><span class="lab">Tipo de documento</span><div class="seg">'+types.map(function(t){return '<button type="button" data-dseg="type" data-v="'+t+'" aria-checked="'+(d.type===t)+'">'+TIPO[t]+'</button>'}).join("")+'</div></div>'+
    dIn("date","Fecha",{type:"date"})+(cobro?"":dIn("valid","Válido durante",{u:"días",im:"numeric"}))+
   '</div>'+(cobro?'<div class="dnote" style="margin-top:10px">La <b>cuenta de cobro</b> es para personas naturales <b>no responsables de IVA</b> que no están obligadas a facturar electrónicamente.</div>':"")+curNote+'</div>'+
-  '<div class="dsec"><b class="h">Tus datos</b><div class="fg c2">'+dIn("me.name","Nombre o marca",{req:1})+dIn("me.id",p.id)+dIn("me.email","Email",{type:"email"})+dIn("me.tel","Teléfono")+dIn("me.addr","Ciudad o dirección",{w:1})+'</div></div>'+
-  '<div class="dsec"><b class="h">Para quién es</b><div class="fg c2">'+dIn("cli.name","Marca o empresa",{req:1})+dIn("cli.id",p.cid)+dIn("cli.contact","Persona de contacto",{w:1})+'</div></div>'+
+  '<div class="dsec"><b class="h">Tus datos</b><div class="fg c2">'+dIn("me.name","Nombre o marca",{req:1})+dIn("me.id",p.id.indexOf("opcional")<0?p.id+" (opcional)":p.id)+dIn("me.email","Email (opcional)",{type:"email"})+dIn("me.tel","Teléfono (opcional)")+dIn("me.addr","Ciudad o dirección (opcional)",{w:1})+'</div></div>'+
+  '<div class="dsec"><b class="h">Para quién es</b><div class="fg c2">'+dIn("cli.name","Marca o empresa",{req:1})+dIn("cli.id",p.cid.indexOf("opcional")<0?p.cid+" (opcional)":p.cid)+dIn("cli.contact","Persona de contacto (opcional)",{w:1})+'</div></div>'+
   (cobro?'<div class="dsec"><b class="h">Concepto</b><div class="fg c2">'+dIn("concept","Por concepto de",{w:1,ph:"Ej.: creación de contenido para la campaña de noviembre",h:"Si lo dejas vacío, se usa la lista de conceptos."})+'</div>'+
     '<label class="trow" style="margin-top:10px"><span class="ck"><input type="checkbox" class="sw" data-d="noiva"'+(d.noiva?" checked":"")+'> Incluir “No soy responsable de IVA”</span></label></div>':
    '<div class="dsec"><b class="h">Impuestos</b><div class="dnote" style="margin-bottom:10px">Actívalos solo si te corresponden. Si dudas, pregúntale a tu asesor/a o contador/a.</div>'+
     '<div class="trow"><label class="ck"><input type="checkbox" class="sw" data-d="tax.on"'+(d.tax.on?" checked":"")+'> Sumar impuesto</label><div class="inp nm"><input class="txt" data-d="tax.n" value="'+esc(d.tax.n)+'" aria-label="Nombre del impuesto"></div><div class="inp"><input class="txt" data-d="tax.p" inputmode="decimal" value="'+esc(d.tax.p)+'" aria-label="Porcentaje"><span class="u">%</span></div></div>'+
     '<div class="trow" style="margin-top:10px"><label class="ck"><input type="checkbox" class="sw" data-d="ret.on"'+(d.ret.on?" checked":"")+'> Restar retención</label><div class="inp nm"><input class="txt" data-d="ret.n" value="'+esc(d.ret.n)+'" aria-label="Nombre de la retención"></div><div class="inp"><input class="txt" data-d="ret.p" inputmode="decimal" value="'+esc(d.ret.p)+'" aria-label="Porcentaje"><span class="u">%</span></div></div></div>')+
-  '<div class="dsec"><b class="h">Pago y notas</b><div class="fg c2">'+dIn("pay","Datos para el pago",{w:1,area:1,ph:"Banco y número de cuenta, IBAN, CLABE, PayPal…"})+dIn("notes","Notas o condiciones",{w:1,area:1,ph:"Ej.: 50 % al aprobar y 50 % a la entrega."})+'</div></div>'+
-  '<div class="dnote">Tus datos se quedan guardados solo en este navegador para la próxima vez. No se envían a ningún sitio.</div>'}
+  '<div class="dsec"><b class="h">Pago y notas</b><div class="fg c2">'+dIn("pay","Datos para el pago (opcional)",{w:1,area:1,ph:"Banco y número de cuenta, IBAN, CLABE, PayPal…"})+dIn("notes","Notas o condiciones",{w:1,area:1,ph:"Ej.: 50 % al aprobar y 50 % a la entrega."})+'</div></div>'+
+  ''}
 function docSet(t,full){var path=t.getAttribute("data-d");if(!path)return;var d=D(),ks=path.split("."),o=d;$("#docErr").hidden=true;
  for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=t.type==="checkbox"?t.checked:t.value;
  if(path==="country"){var p=P();d.tax={on:false,n:p.tax[0],p:String(p.tax[1])};d.ret={on:false,n:p.ret[0],p:String(p.ret[1]||"")};
@@ -958,6 +981,21 @@ window.__cc={S:function(){return S},buildDoc:buildDoc,all:all,letras:letras};
 all();
 })();
 
+</script>
+<script>
+/* ===== CTA de agendar llamada =====
+   PERFECT FLOW: pega aquí el link de la LANDING DE LAS HOJAS DE RUTA.
+   Mientras esté vacío, el botón «Agenda tu llamada» abre el DM de Instagram del Campus. */
+(function(){
+  const AGENDA_URL="";
+  /* Versión alumnas: el armado lo cambia a true y quita el bloque de CTA. */
+  const SIN_CTA=false;
+  const ap=()=>{
+    if(SIN_CTA){document.querySelectorAll('[data-cta]').forEach(el=>el.remove());return}
+    if(AGENDA_URL)document.querySelectorAll('a[data-agenda]').forEach(a=>{if(a.getAttribute('href')!==AGENDA_URL)a.href=AGENDA_URL});
+  };
+  ap();new MutationObserver(ap).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

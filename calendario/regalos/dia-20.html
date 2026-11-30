@@ -142,7 +142,14 @@ input[type=range]:focus-visible{outline:3px solid var(--rojo);outline-offset:6px
 }
 @media (max-width:370px){.row{grid-template-columns:minmax(0,1fr) 116px}.card{padding:12px 10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+</style><style>
+.cta-campus{max-width:760px;margin:28px auto 10px;background:#5C0A22;color:#FFEFD9;border-radius:22px;padding:24px 20px;text-align:center}
+.cta-campus h3{margin:0 0 10px;font:900 24px/1.1 'Londrina Solid','Arial Black',Impact,sans-serif;letter-spacing:.02em;color:#fff}
+.cta-campus p{margin:0 auto 18px;max-width:58ch;font-size:15.5px;line-height:1.55;color:#FFEFD9}
+.cta-campus a{display:inline-block;background:#F18BC4;color:#5C0A22;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;box-shadow:0 4px 0 #C85C95}
+</style>
+<style id="movil-letra">@media (max-width:640px){.eyebrow{font-size:12.5px!important}.pill{font-size:12.5px!important}.foot p{font-size:12.5px!important}}</style>
+</head>
 <body>
 <div class="wrap">
   <div class="top"><span class="pill">Regalo 20 · Calendario de Adviento para Creadoras</span></div>
@@ -218,6 +225,11 @@ input[type=range]:focus-visible{outline:3px solid var(--rojo);outline-offset:6px
       </section>
     </aside>
   </div>
+<section class="cta-campus" data-cta>
+  <h3>Ya tienes tu número. ¿Y ahora? 💰</h3>
+  <p>Que no se quede en la pantalla 🙃 En el Campus te ayudamos a convertirlo en un plan de acción hecho para ti: qué vender, a quién y cuánto, para que en 2027 cada mes te acerque un poquito más. Agenda tu llamada y lo aterrizamos con tu caso.</p>
+  <a data-agenda href="https://ig.me/m/creaymonetizacampus" target="_blank" rel="noopener">Cuéntanos tu caso</a>
+</section>
   <div class="foot">
     <div class="ig"><a href="https://www.instagram.com/pierinaalves/" target="_blank" rel="noopener">@pierinaalves</a><a href="https://www.instagram.com/creaymonetizacampus/" target="_blank" rel="noopener">@creaymonetizacampus</a></div>
     <p>Regalo 20 de 24</p>
@@ -333,5 +345,20 @@ if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(en=
 update();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(update);
 }
+</script>
+<script>
+/* ===== CTA de agendar llamada =====
+   PERFECT FLOW: pega aquí el link de la LANDING DE LAS HOJAS DE RUTA.
+   Mientras esté vacío, el botón «Agenda tu llamada» abre el DM de Instagram del Campus. */
+(function(){
+  const AGENDA_URL="";
+  /* Versión alumnas: el armado lo cambia a true y quita el bloque de CTA. */
+  const SIN_CTA=false;
+  const ap=()=>{
+    if(SIN_CTA){document.querySelectorAll('[data-cta]').forEach(el=>el.remove());return}
+    if(AGENDA_URL)document.querySelectorAll('a[data-agenda]').forEach(a=>{if(a.getAttribute('href')!==AGENDA_URL)a.href=AGENDA_URL});
+  };
+  ap();new MutationObserver(ap).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body></html>

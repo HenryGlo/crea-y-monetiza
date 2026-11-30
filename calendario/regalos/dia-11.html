@@ -94,7 +94,7 @@ p{margin:0}
 .intro{justify-content:center;text-align:left}
 .intro .gift{width:120px;margin:0 0 6px -4px;animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-.intro h1{font-size:clamp(44px,13vw,72px);margin:12px 0 16px}
+.intro h1{font-size:clamp(38px,10.5vw,60px);margin:12px 0 16px}
 .intro .q-help{font-size:17px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
 .tag{display:inline-block;padding:7px 13px;border-radius:999px;background:var(--rosa-l);color:var(--frambuesa);font:900 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
@@ -206,7 +206,7 @@ p{margin:0}
   .q-body{margin-top:30px}
   .actions{position:static;background:none;margin:34px 0 0;padding:0;max-width:640px}
   .actions .btn.pri{flex:none}
-  .intro h1{font-size:clamp(60px,6.6vw,96px)}
+  .intro h1{font-size:clamp(52px,5.4vw,80px)}
   .intro .gift{width:150px}
   .fmts{grid-template-columns:1fr 1fr}
   .grid{grid-template-columns:1fr 1fr;gap:18px}
@@ -220,6 +220,7 @@ p{margin:0}
 @media(min-width:1180px){.sheet{border-radius:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>.cta h2.cta-s{font-size:clamp(26px,6.5vw,34px);margin:6px 0 10px;line-height:1}.cta .cta-in p{font-size:15px;margin:0 0 14px}</style><style id="movil-letra">@media (max-width:640px){.fmt small{font-size:12.5px!important}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -405,8 +406,8 @@ function intro(){
   setStage(`
    <img class="gift" src="${GIFT}" alt="">
    <span class="eyebrow">Creadora, abre tu regalo del día</span>
-   <h1>ANTES DE CREARLO, DISÉÑALO</h1>
-   <p class="q-help">Respóndeme 9 preguntas sobre tu idea y sal con el nombre, la oferta, la primera versión, un precio inicial y una prueba para saber si alguien lo quiere.</p>
+   <h1>APRENDE A CREAR TU PRIMER PRODUCTO DIGITAL</h1>
+   <p class="q-help">Respóndeme estas 9 preguntas sobre tu idea y sal con el nombre, la oferta, la primera versión, un precio inicial y una prueba para saber si alguien lo quiere.</p>
    <div class="meta"><span class="tag">9 preguntas</span><span class="tag">10 minutos (aprox.)</span><span class="tag">Se queda en tu navegador</span></div>
    <div class="actions" style="margin-top:0"><button class="btn pri" data-act="start">${has?'Seguir donde me quedé':'Empezar'}</button>${has?'<button class="back" data-act="restart">Empezar de nuevo</button>':''}</div>
   `,null,'intro');
@@ -491,20 +492,13 @@ function result(){
       <div><i style="background:var(--cereza)"></i><span><b style="color:var(--vino)">Rojo:</b> silencio total. Cambia el ángulo del mensaje, no te rindas con la idea.</span></div>
      </div></section>
    </div>
-   <section class="cta">
+   <section class="cta" data-cta>
      <svg class="spk" style="top:18px;right:22px" width="26" height="26" viewBox="-12 -12 24 24"><path d="M0-11Q0 0 11 0Q0 0 0 11Q0 0-11 0Q0 0 0-11Z" fill="#F5B83D"/></svg>
      <svg class="spk" style="top:56px;right:64px;animation-delay:1.2s" width="14" height="14" viewBox="-12 -12 24 24"><path d="M0-11Q0 0 11 0Q0 0 0 11Q0 0-11 0Q0 0 0-11Z" fill="#F18BC4"/></svg>
      <div class="cta-in">
-      <span class="eyebrow">Lo que sigue</span>
-      <h2>Tienes la ruta. <em>Falta construirla</em>, y no tienes que hacerlo sola.</h2>
-      <p>Tu propuesta ya tiene nombre, formato y primera prueba. Lo difícil viene ahora: crearla de verdad, terminarla y que se venda. Ahí es donde más creadoras se quedan en la idea, y ahí es donde te acompañamos en el Campus Crea y Monetiza.</p>
-      <div class="keep"><b>Tu punto de partida:</b> «${esc(p.nm.t)}»</div>
-      <ul>
-       <li><i>1</i><span>Pulimos tu propuesta contigo: nombre, promesa y precio.</span></li>
-       <li><i>2</i><span>Creamos tu primera versión con mentoras que te dan seguimiento en cada paso.</span></li>
-       <li><i>3</i><span>La lanzamos con contenido pensado para venderla.</span></li>
-      </ul>
-      <a class="btn sec" href="${CAMPUS}" target="_blank" rel="noopener">Conoce el Campus</a>
+      <h2 class="cta-s">Ya tienes la ruta. Falta construirla.</h2>
+      <p>Tu propuesta ya tiene nombre, formato y primera prueba. En el Campus te acompañamos con mentoras para crearla y lanzarla, y no hacerlo sola.</p>
+      <a class="btn sec" data-agenda href="https://ig.me/m/creaymonetizacampus" target="_blank" rel="noopener">Cuéntanos tu idea en una llamada</a>
      </div>
    </section>
    <div class="foot"><button class="btn pri" data-copy="all">Copiar mi propuesta</button><button class="btn ghost" data-act="restart">Hacer otra</button></div>
@@ -550,6 +544,21 @@ document.addEventListener('keydown',e=>{
 });
 
 render();
+</script>
+<script>
+/* ===== CTA de agendar llamada =====
+   PERFECT FLOW: pega aquí el link de la LANDING DE LAS HOJAS DE RUTA.
+   Mientras esté vacío, el botón «Agenda tu llamada» abre el DM de Instagram del Campus. */
+(function(){
+  const AGENDA_URL="";
+  /* Versión alumnas: el armado lo cambia a true y quita el bloque de CTA. */
+  const SIN_CTA=false;
+  const ap=()=>{
+    if(SIN_CTA){document.querySelectorAll('[data-cta]').forEach(el=>el.remove());return}
+    if(AGENDA_URL)document.querySelectorAll('a[data-agenda]').forEach(a=>{if(a.getAttribute('href')!==AGENDA_URL)a.href=AGENDA_URL});
+  };
+  ap();new MutationObserver(ap).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
