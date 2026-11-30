@@ -34,7 +34,7 @@ test('the form is asked once per device: no reconfirmation', () => {
 });
 
 test('keeps the approved campus destination and marks unfinished gift CTAs', () => {
-  assert.match(html, /campus:\s*'https:\/\/campuscreaymonetiza\.com\/'/);
+  assert.match(html, /campus:\s*'https:\/\/campuscreaymonetiza\.com\/hoja-de-ruta\/'/);
   assert.match(html, /if \(!day.enlace\) day.pendiente = true/);
   assert.doesNotMatch(html, /const PREVIEW = .*location.search/);
 });
