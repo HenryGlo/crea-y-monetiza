@@ -1,0 +1,107 @@
+{
+  "displayName": "Hojas de ruta · Reparto de la agenda por setter",
+  "trigger": {
+    "name": "trigger",
+    "valid": true,
+    "displayName": "Landing de hojas de ruta",
+    "nextAction": {
+      "name": "step_1",
+      "type": "CODE",
+      "valid": true,
+      "settings": {
+        "input": {
+          "payload": "{{trigger.body}}",
+          "headers": "{{trigger.headers}}",
+          "baseUrl": "http://fs:3000",
+          "apiToken": "",
+          "model": "contacto",
+          "ownerRelation": "contacto_setter",
+          "setters": {
+            "perezpaoola26@gmail.com": "paola",
+            "espinozamari444@gmail.com": "maria"
+          },
+          "stateMap": {
+            "contactada_pao": "paola",
+            "contactada_mari": "maria"
+          },
+          "allowedOrigins": [
+            "https://campuscreaymonetiza.com"
+          ]
+        },
+        "sampleData": {},
+        "sourceCode": {
+          "code": "// Reparto de la agenda por setter. Kept outside PerfectFlow core.\n//\n// La landing (hojas de ruta) pregunta con el correo de la persona y este flujo\n// responde SOLO de qué setter es: { setter: 'paola' | 'maria' | null }. Ningún\n// otro dato de la ficha sale de aquí, porque la página es pública y cualquiera\n// puede escribir un correo ajeno. La regla de qué closer atiende a cada setter,\n// los links de Calendly y el sorteo viven en la landing.\n//\n// De quién es el lead, en este orden:\n//   1. La relación `ownerRelation` de la ficha (la dueña anotada en el CRM).\n//   2. La etapa actual, según `stateMap` (p. ej. contactada_pao → paola).\n// Todo es configuración del paso, no código: otro cliente cambia los inputs.\nimport crypto from 'node:crypto';\nimport net from 'node:net';\n\nconst namespace = 'cym:agenda:';\nconst hash = value => crypto.createHash('sha256').update(value).digest('hex');\nconst parse = value => { if (typeof value !== 'string') return value; try { return JSON.parse(value); } catch { return undefined; } };\nconst response = (status, result) => ({ status, result });\n\nexport function redis(...args) {\n  return new Promise((resolve, reject) => {\n    const socket = net.createConnection({ host: 'redis', port: 6379 }); let buffer = Buffer.alloc(0);\n    const fail = () => { socket.destroy(); reject(new Error('State unavailable')); };\n    socket.setTimeout(5000, fail); socket.on('error', fail);\n    socket.on('connect', () => socket.write('*' + args.length + '\\r\\n' + args.map(v => { const t = String(v); return '$' + Buffer.byteLength(t) + '\\r\\n' + t + '\\r\\n'; }).join('')));\n    socket.on('data', chunk => {\n      buffer = Buffer.concat([buffer, chunk]);\n      const text = buffer.toString(), end = text.indexOf('\\r\\n');\n      if (end < 0) return;\n      socket.end();\n      if (text[0] === ':') resolve(Number(text.slice(1, end))); else if (text[0] === '-') fail(); else resolve(text.slice(1, end));\n    });\n  });\n}\nconst countScript = \"local n=redis.call('INCR',KEYS[1]);if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end;return n\";\n\n// Quién es la dueña según la ficha. `setters` mapea el correo de la usuaria\n// (lo que trae la relación) al código que entiende la landing.\nexport function ownerOf(record, { ownerRelation, setters, stateMap }) {\n  if (!record) return null;\n  const linked = record.relations?.[ownerRelation]?.records?.[0];\n  const byRelation = linked && setters[String(linked.email || '').toLowerCase()];\n  if (byRelation) return byRelation;\n  return stateMap[String(record.state || '')] || null;\n}\n\nexport function makeHandler({ state = redis, request = fetch } = {}) {\n  return async inputs => {\n    const p = parse(inputs.payload) || {}, headers = parse(inputs.headers) || {};\n    if (!(parse(inputs.allowedOrigins) || []).includes(String(headers.origin || ''))) return response(403, { ok: false });\n    if (p.action !== 'route') return response(400, { ok: false });\n    const ip = hash(String(headers['x-real-ip'] || String(headers['x-forwarded-for'] || '').split(',').pop().trim() || 'unknown'));\n    if (await state('EVAL', countScript, 1, namespace + 'rate:' + ip, 600) > 30) return response(429, { ok: false });\n    const email = String(p.email || '').trim().toLowerCase();\n    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) return response(200, { setter: null });\n    const setters = Object.fromEntries(Object.entries(parse(inputs.setters) || {}).map(([k, v]) => [k.toLowerCase(), v]));\n    const config = { ownerRelation: String(inputs.ownerRelation || ''), setters, stateMap: parse(inputs.stateMap) || {} };\n    const base = String(inputs.baseUrl || 'http://fs:3000').replace(/\\/$/, '');\n    const q = new URLSearchParams({ model: String(inputs.model || ''), email, limit: '1' });\n    const h = { Accept: 'application/json', 'X-Forwarded-Proto': 'https' };\n    if (inputs.apiToken) h.Authorization = 'Basic ' + Buffer.from('activepieces:' + inputs.apiToken).toString('base64');\n    // Si el CRM no responde, la landing reparte al azar: nadie se queda sin agendar.\n    try {\n      const r = await request(base + '/api/v1/automation/records/Entity?' + q, { headers: h, signal: AbortSignal.timeout(8000) });\n      if (!r.ok) throw new Error('lookup status ' + r.status);\n      const j = await r.json();\n      return response(200, { setter: ownerOf(j.records?.[0], config) });\n    } catch (error) {\n      console.error('owner lookup failed', error.message);\n      return response(200, { setter: null, unknown: true });\n    }\n  };\n}\nexport const code = makeHandler();\n",
+          "packageJson": "{\"dependencies\":{}}"
+        },
+        "errorHandlingOptions": {}
+      },
+      "nextAction": {
+        "name": "reply",
+        "type": "PIECE",
+        "valid": true,
+        "settings": {
+          "input": {
+            "fields": {
+              "body": "{{step_1.result}}",
+              "status": "{{step_1.status}}",
+              "headers": {
+                "Cache-Control": "no-store"
+              }
+            },
+            "respond": "stop",
+            "responseType": "json"
+          },
+          "pieceName": "@activepieces/piece-webhook",
+          "actionName": "return_response",
+          "sampleData": {},
+          "pieceVersion": "0.1.42",
+          "propertySettings": {
+            "fields": {
+              "type": "MANUAL",
+              "schema": {
+                "body": {
+                  "type": "JSON",
+                  "required": true,
+                  "displayName": "JSON Body"
+                },
+                "status": {
+                  "type": "NUMBER",
+                  "required": false,
+                  "displayName": "Status"
+                },
+                "headers": {
+                  "type": "OBJECT",
+                  "required": false,
+                  "displayName": "Headers"
+                }
+              }
+            }
+          },
+          "errorHandlingOptions": {}
+        },
+        "displayName": "Responder",
+        "lastUpdatedDate": "2026-11-30T14:53:23.963Z"
+      },
+      "displayName": "Decidir setter",
+      "lastUpdatedDate": "2026-11-30T14:53:23.891Z"
+    },
+    "lastUpdatedDate": "2026-11-30T14:53:23.881Z",
+    "type": "PIECE_TRIGGER",
+    "settings": {
+      "propertySettings": {
+        "authFields": {
+          "type": "MANUAL",
+          "schema": {}
+        }
+      },
+      "pieceName": "@activepieces/piece-webhook",
+      "pieceVersion": "0.1.42",
+      "triggerName": "catch_webhook",
+      "input": {
+        "authType": "none",
+        "authFields": {}
+      }
+    }
+  },
+  "schemaVersion": "20"
+}
