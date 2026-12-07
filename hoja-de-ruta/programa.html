@@ -2,6 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lanza tu primer producto como creadora">
+<meta property="og:description" content="Mira el video y agenda tu llamada de admisión al programa del Campus.">
+<meta property="og:url" content="https://campuscreaymonetiza.com/hoja-de-ruta/programa.html">
+<meta property="og:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-master.jpg?v=1">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-master.jpg?v=1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Programa · Crea y Monetiza Campus</title>
 <meta name="description" content="Programa del Campus de Crea y Monetiza: seis meses de acompañamiento para construir tu propio negocio como creadora con el equipo de Pieri.">
@@ -86,7 +95,7 @@ p{margin:0}
 .player .poster{display:none}.player.no-video .poster{display:block}.player.no-video video{display:none}
 .player::after{content:"";position:absolute;inset:0;background:rgba(58,8,16,.35);transition:opacity .3s;pointer-events:none}
 .player.playing::after{opacity:0}
-.unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:.6em;padding:.6em 1.1em;border:0;border-radius:999px;background:var(--lima);color:var(--vino);font:800 clamp(.8rem,.7rem + .4vw,1rem)/1.1 var(--body);cursor:pointer;animation:pulse 2.2s ease-in-out infinite;white-space:nowrap}
+.unmute{position:absolute;left:50%;top:auto;bottom:12%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.6em;padding:.6em 1.1em;border:0;border-radius:999px;background:var(--lima);color:var(--vino);font:800 clamp(.8rem,.7rem + .4vw,1rem)/1.1 var(--body);cursor:pointer;animation:pulse 2.2s ease-in-out infinite;white-space:nowrap}
 .unmute svg{width:1.4em;height:1.4em;flex:none}
 .player.started .unmute{display:none}
 .paused{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--lima);display:none;place-items:center}
@@ -94,8 +103,16 @@ p{margin:0}
 .player.started:not(.playing) .paused{display:grid}
 .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.2);z-index:2}
 .bar i{display:block;height:100%;width:0;background:var(--rosa);transition:width .25s linear}
-.marco .key{position:absolute;right:-30px;top:-38px;width:128px;z-index:4;--r:9deg;animation:bob 3.2s ease-in-out infinite}
+.marco .key{position:absolute;right:-24px;top:-30px;width:100px;z-index:4;--r:9deg;animation:bob 3.2s ease-in-out infinite}
 .marco .key:hover{animation-play-state:paused}
+.reloj{display:none;position:absolute;right:-6px;top:-20px;width:64px;height:64px;border-radius:50%;background:var(--lima);color:var(--vino);place-items:center;z-index:4;box-shadow:0 10px 22px -10px rgba(80,7,17,.6);font:800 .95rem/1 var(--body);font-variant-numeric:tabular-nums}
+.reloj.on{display:grid}
+.reloj svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.reloj circle{fill:none;stroke-width:3.5}
+.reloj .bg{stroke:rgba(80,7,17,.16)}
+.reloj .fg{stroke:var(--vino);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.reloj b{position:relative}
+.marco .reloj{}
 .vsl .s1{width:clamp(70px,9vw,130px);left:4%;top:20%;--r:-10deg}
 .vsl .s2{width:clamp(48px,5vw,76px);right:6%;bottom:14%;--r:10deg}
 .vsl .s3{width:clamp(80px,9vw,128px);left:6%;bottom:9%;--r:-6deg}
@@ -334,12 +351,14 @@ footer img{height:28px;width:auto}
   .cta-row .btn{flex:1;min-width:0;padding-inline:1.1em}
   .key{width:92px}
   .marco{min-width:0}
-  .marco .key{position:relative;display:block;width:118px;margin:14px auto 0;right:auto;top:auto}
+  .marco .key{width:76px;right:-4px;top:-10px}
+  .marco .reloj{width:54px;height:54px;right:0;top:-8px;font-size:.82rem}
+  .espera span{display:block;text-align:center}
   body.abierta .vsl{min-height:auto}
   body.abierta .vsl .wrap{justify-content:flex-start;padding-block:10px 22px}
   .vsl .wrap{gap:.8rem;padding-block:10px 22px}
   .down{margin-top:2px}
-  .vsl .s1,.vsl .s3{display:none}
+  .vsl .s1,.vsl .s2,.vsl .s3{display:none}
   .intro .s1,.intro .s2,.equipo-sec .s1,.incluye .s2,.encaje .s2,.cierre .s3,.ruta .s2{display:none}
   .intro .s3{width:70px;right:8px;bottom:12px}
   .ruta .s1{width:70px;right:8px;top:12px}
@@ -351,6 +370,18 @@ footer img{height:28px;width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
 .saltar{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));border:1.5px dashed var(--vino);background:var(--lima);color:var(--vino);font:600 .8rem var(--body);border-radius:999px;padding:.55em 1em;cursor:pointer}
+.espera{width:min(880px,100%);margin:0;text-align:left;align-self:center}
+.espera span{display:inline-block;background:var(--lima);color:var(--vino);padding:.6em 1.2em;border-radius:999px;font-weight:700;font-size:.98rem;line-height:1.3;box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+.ruta-video{list-style:none;margin:.4rem 0 0;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(.6rem,3vw,1.6rem);width:min(560px,100%);font-size:.85rem;font-weight:700;line-height:1.25;text-align:center}
+.ruta-video li{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:1;min-width:0;opacity:.4;transition:opacity .4s}
+.ruta-video small{display:block;font-size:.72rem;font-weight:800;opacity:.9}
+.ruta-video li.ok small{opacity:1}
+.ruta-video .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:background .3s,color .3s}
+.ruta-video svg{width:20px;height:20px}
+.ruta-video li.on{opacity:1}
+.ruta-video li.on .ic{background:var(--lima);border-color:var(--lima);color:var(--vino)}
+.ruta-video li.ok{opacity:1}
+.ruta-video li.ok .ic{background:var(--rosa);border-color:var(--rosa);color:var(--vino)}
 </style>
 </head>
 <body>
@@ -373,18 +404,21 @@ footer img{height:28px;width:auto}
   <div class="top"><img src="assets/logo-crema.png" alt="Crea y Monetiza Campus" width="440" height="129"></div>
   <div class="wrap">
     <h1 aria-label="Lanza tu primer producto como creadora"><span>Lanza</span> <span style="animation-delay:.08s">tu</span> <span style="animation-delay:.16s">primer</span> <span class="y" style="animation-delay:.24s">producto</span> <span style="animation-delay:.32s">como</span> <span style="animation-delay:.4s">creadora</span></h1>
-    <p class="sub">Te cuento cómo lanzar tu mentoría, curso, producto digital o comunidad con el Campus.</p>
+    <p class="sub">Te cuento en 10 minutos cómo lanzar tu mentoría, curso, producto digital o programa con el Campus.</p>
     <div class="marco" data-format="horizontal">
       <div class="player no-video" id="player">
         <!-- Video: súbelo como video/master.mp4 junto a esta página y pon VIDEO_SRC = 'video/master.mp4' en el script -->
-        <video id="vsl" playsinline muted preload="metadata" poster="assets/pieri-video.webp" aria-label="Video de Pieri"></video>
-        <img class="poster" src="assets/pieri-video.webp" alt="Pieri grabando un video" width="1600" height="899">
+        <img class="poster" src="assets/preview-master.jpg" alt="">
+        <video id="vsl" playsinline muted preload="metadata" aria-label="Video de Pieri"></video>
         <button class="unmute" id="unmute" type="button"><svg aria-hidden="true"><use href="#i-sound"/></svg>Haz clic y activa el sonido</button>
         <span class="paused" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
       </div>
       <a class="key tarde" data-agenda href="#agendar" aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479"></a>
+      <div class="reloj" id="reloj" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="relojA" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="relojT">0:30</b></div>
     </div>
+    <p class="espera"><span>Al finalizar el video podrás agendar tu llamada de admisión.</span></p>
+    <ol class="ruta-video" aria-label="Pasos"><li class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><small>Nivel 1</small>Mira el video para desbloquear tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Nivel 2</small>Agenda tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><small>Nivel 3</small>Inicia tu proceso de admisión</li></ol></li>
     <a class="down" href="#master"><svg aria-hidden="true"><use href="#i-down"/></svg>Sigue bajando</a>
   </div>
 </header>
@@ -600,7 +634,7 @@ footer img{height:28px;width:auto}
         <ul>
           <li><svg aria-hidden="true"><use href="#i-si"/></svg>Estás lista para comprometerte y pasar a la acción cada semana.</li>
           <li><svg aria-hidden="true"><use href="#i-si"/></svg>Ya tienes un negocio, una comunidad o ventas previas, aunque todavía no hayas vendido lo que quieres lanzar.</li>
-          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Quieres lanzar un producto digital, un servicio o una comunidad.</li>
+          <li><svg aria-hidden="true"><use href="#i-si"/></svg>Quieres lanzar un producto digital, un servicio o un programa.</li>
           <li><svg aria-hidden="true"><use href="#i-si"/></svg>Quieres aprender a lanzar y escalar tú misma, con un equipo que te acompañe.</li>
           <li><svg aria-hidden="true"><use href="#i-si"/></svg>Estás dispuesta a definir desde el inicio una meta de lanzamiento medible y a trabajar por ella.</li>
         </ul>
@@ -644,7 +678,7 @@ footer img{height:28px;width:auto}
     <div class="lista rv d1">
             <details><summary>¿Necesito experiencia previa?<i></i></summary><p>Sí. Necesitas un negocio, una comunidad o ventas previas. Lo que vas a lanzar puede ser nuevo.</p></details>
       <details><summary>¿Tengo que haber vendido ya lo que quiero lanzar?<i></i></summary><p>No. Lo que vas a lanzar puede ser nuevo.</p></details>
-      <details><summary>¿Sirve si quiero lanzar un servicio o una comunidad?<i></i></summary><p>Sí. El programa está pensado para lanzar un producto digital, un servicio, una mentoría o una comunidad.</p></details>
+      <details><summary>¿Sirve si quiero lanzar un servicio o un programa?<i></i></summary><p>Sí. El programa está pensado para lanzar un producto digital, un servicio, una mentoría o un programa.</p></details>
       <details><summary>¿Cuánto dura?<i></i></summary><p>El programa dura 6 meses y el acceso a la plataforma y a la comunidad dura 1 año. El seguimiento intensivo ocurre durante las fases de base estratégica, profesionalización y monetización. Al terminar los 6 meses ya no hay seguimiento personalizado: sigues teniendo acceso a la plataforma y a la comunidad hasta completar el año.</p></details>
       <details><summary>¿Quién forma parte del acompañamiento?<i></i></summary><p>Yo, Pierina Alves, y una mentora especializada dentro del campus. Tendrás las clases grupales y espacios 1 a 1 con el resto de mentoras en tu ruta personalizada.</p></details>
       <details><summary>¿Acompañar significa que ustedes ejecutan por mí?<i></i></summary><p>No. Acompañar es enseñarte a hacer un lanzamiento y a construir tu propio negocio como creadora, con estrategia, revisión de tu caso y feedback. La ejecución es tuya: tú creas, publicas y vendes. El equipo no ejecuta por ti.</p></details>
@@ -676,8 +710,11 @@ footer img{height:28px;width:auto}
     <form id="agForm" novalidate>
       <label for="agCorreo">Tu correo</label>
       <input id="agCorreo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+      <label for="agWa">Tu número de WhatsApp</label>
+      <div class="wa"><select id="agPais" name="pais" aria-label="Código de país"><option value="+57">+57</option><option value="+52">+52</option><option value="+34">+34</option><option value="+51">+51</option><option value="+54">+54</option><option value="+56">+56</option><option value="+1">+1</option><option value="+593">+593</option><option value="+58">+58</option><option value="+502">+502</option></select><input id="agWa" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12).replace(/(\d{3})(?=\d)/g,'$1 ')"></div>
+      <p class="aster">Te lo pedimos para confirmar la llamada.</p>
       <label for="agClave">Palabra clave del video</label>
-      <input id="agClave" name="palabra_clave" type="text" autocomplete="off" autocapitalize="characters" placeholder="La dice Pieri al final del video" required>
+      <input id="agClave" name="palabra_clave" type="text" autocomplete="off" autocapitalize="characters" placeholder="La digo al final del video" required>
       <label class="check" for="agInvertir"><input id="agInvertir" name="lista_para_invertir" type="checkbox" required><span>Puedo invertir al menos 1.300 € para empezar mi formación.*</span></label>
       <p class="aster">*Este no es el valor total del programa.</p>
       <p class="error" id="agError" role="alert"></p>
@@ -691,6 +728,12 @@ footer img{height:28px;width:auto}
 </div>
 
 
+<script>function ev(n){try{(window.dataLayer=window.dataLayer||[]).push({event:n,pagina:location.pathname.split('/').pop(),t:Date.now()});}catch(e){}}
+var _m={d:{},l:-1};
+function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
+  [25,50,75,90].forEach(function(k){ if(p>=k&&!_m.d[k]){ _m.d[k]=1; ev('video_'+k); } });
+  var b=Math.floor(s/10)*10; if(b>_m.l){ _m.l=b; (window.dataLayer=window.dataLayer||[]).push({event:'video_segundos',pagina:location.pathname.split('/').pop(),segundos:b,total:Math.floor(tot),t:Date.now()}); }
+}catch(e){}}</script>
 <script>
 {
   const VIDEO_SRC = 'assets/video-senior.mp4';
@@ -715,8 +758,8 @@ footer img{height:28px;width:auto}
     return CLOSERS[closer] + '?' + q.toString();
   }
   const CLAVE = 'LANZAMIENTO2027'; // palabra clave que dice Pieri en el video
-  const REVEAL_AT = 120;        // últimos 30 s: aparecen el resto de la página y el botón para agendar
-  const DEMO_LENGTH = 150;      // duración simulada mientras no hay video
+  const REVEAL_AT = 570;        // últimos 30 s: aparecen el resto de la página y el botón para agendar
+  const DEMO_LENGTH = 600;      // duración simulada mientras no hay video
   const KEY = 'master-lanzamientos-abierta';
 
   const body = document.body, player = document.getElementById('player'), video = document.getElementById('vsl');
@@ -737,15 +780,24 @@ footer img{height:28px;width:auto}
     });
   }, { threshold: .6 }) : null;
 
-  function reveal() {
+  const VENTANA = 30, DESBLOQUEO = 5; // el reloj aparece en los últimos 30 s; la tecla desbloquea cuando faltan 5 s
+  const reloj = document.getElementById('reloj'), relojT = document.getElementById('relojT'), relojA = document.getElementById('relojA');
+  function cuenta(left) {
     if (!rest.hidden) return;
-    rest.hidden = false; body.classList.add('abierta'); document.querySelectorAll('.tarde').forEach((el) => el.classList.add('on'));
+    if (left <= DESBLOQUEO) { reveal(); return; }
+    if (left <= VENTANA) { reloj.classList.add('on'); relojT.textContent = '0:' + ('0' + Math.ceil(left)).slice(-2); relojA.style.strokeDashoffset = String(100 * (1 - left / VENTANA)); }
+  }
+  function marca(n){ document.querySelectorAll('.ruta-video li').forEach((li,i) => { li.classList.toggle('on', i === n - 1); li.classList.toggle('ok', i < n - 1); }); }
+  function reveal(silencio) {
+    if (!rest.hidden) return;
+    if (silencio !== true) ev('reveal'); reloj.classList.remove('on');
+    rest.hidden = false; body.classList.add('abierta'); document.querySelectorAll('.espera').forEach((el) => { el.hidden = true; }); marca(2); document.querySelectorAll('.tarde').forEach((el) => el.classList.add('on'));
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
     document.querySelectorAll('.rv').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
     if (countIo) document.querySelectorAll('[data-count]').forEach((b) => countIo.observe(b));
   }
   let seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (seen) reveal();
+  if (seen) reveal(true);
 
   // Video real o simulación
   const hasVideo = !!VIDEO_SRC; let demo = { on: false, t: 0, timer: null };
@@ -753,17 +805,17 @@ footer img{height:28px;width:auto}
     player.classList.remove('no-video'); video.src = VIDEO_SRC; video.muted = true; video.play().catch(() => {});
     video.addEventListener('timeupdate', () => {
       if (!player.classList.contains('started')) return;
-      if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
-      const corte = video.duration > 40 ? video.duration - 30 : REVEAL_AT; if (video.currentTime >= corte) reveal();
+      if (video.duration) medir(video.currentTime, video.duration); if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
+      if (video.duration > 40) cuenta(video.duration - video.currentTime); else if (video.currentTime >= REVEAL_AT) reveal();
     });
     video.addEventListener('play', () => player.classList.add('playing'));
     video.addEventListener('pause', () => player.classList.remove('playing'));
-    video.addEventListener('ended', reveal);
+    video.addEventListener('ended', () => reveal());
   }
-  function tick() { demo.t += .25; bar.style.width = Math.min(demo.t / DEMO_LENGTH * 100, 100) + '%'; if (demo.t >= REVEAL_AT) reveal(); if (demo.t >= DEMO_LENGTH) stopDemo(); }
+  function tick() { demo.t += .25; bar.style.width = Math.min(demo.t / DEMO_LENGTH * 100, 100) + '%'; medir(demo.t, DEMO_LENGTH); cuenta(DEMO_LENGTH - demo.t); if (demo.t >= DEMO_LENGTH) stopDemo(); }
   function startDemo() { demo.on = true; player.classList.add('playing'); demo.timer = setInterval(tick, 250); }
   function stopDemo() { demo.on = false; player.classList.remove('playing'); clearInterval(demo.timer); }
-  unmute.addEventListener('click', (e) => { e.stopPropagation(); player.classList.add('started');
+  unmute.addEventListener('click', (e) => { e.stopPropagation(); player.classList.add('started'); ev('video_play');
     if (hasVideo) { video.muted = false; video.currentTime = 0; video.play().catch(() => {}); } else startDemo(); });
   player.addEventListener('click', () => {
     if (!player.classList.contains('started')) { unmute.click(); return; }
@@ -795,7 +847,7 @@ footer img{height:28px;width:auto}
   // Ventanas: agenda y capturas
   const ag = document.getElementById('agendar'), zoom = document.getElementById('zoom'), zimg = document.getElementById('zoomImg');
   document.querySelectorAll('[data-agenda]').forEach((a) => {
-    a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); ag.hidden = false; document.getElementById('agCorreo').focus(); });
+    a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); ev('agenda_abrir'); ag.hidden = false; document.getElementById('agCorreo').focus(); });
   });
   // Formulario de agenda: correo, palabra clave y compromiso de inversión
   const form = document.getElementById('agForm'), err = document.getElementById('agError'), ok = document.getElementById('agOk');
@@ -803,9 +855,12 @@ footer img{height:28px;width:auto}
     e.preventDefault();
     const correo = form.correo.value.trim(), clave = form.palabra_clave.value.replace(/\s+/g, '').toUpperCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { err.textContent = 'Escribe un correo válido.'; form.correo.focus(); return; }
-    if (clave !== CLAVE) { err.textContent = 'Esa no es la palabra clave. La dice Pieri en el video.'; form.palabra_clave.focus(); return; }
+    if (clave !== CLAVE) { err.textContent = 'Esa no es la palabra clave. La digo al final del video.'; form.palabra_clave.focus(); return; }
     if (!form.lista_para_invertir.checked) { err.textContent = 'Marca la casilla para continuar.'; return; }
     err.textContent = '';
+    let wa = form.whatsapp.value.replace(/\D/g, ''); wa = wa ? form.pais.value + wa : '';
+    if (window.hrMedicion) hrMedicion.identificar(correo, wa);
+    ev('agenda_enviar');
     const boton = form.querySelector('button[type=submit]'); boton.disabled = true; boton.textContent = 'Buscando tu calendario…';
     setterDe(correo.toLowerCase()).then((setter) => { form.hidden = true; ok.hidden = false; location.href = calendly(correo, setter); });
   });
@@ -814,5 +869,7 @@ footer img{height:28px;width:auto}
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ag.hidden = true; zoom.hidden = true; } });
 }
 </script>
+
+<script src="medicion.js" defer></script>
 </body>
 </html>

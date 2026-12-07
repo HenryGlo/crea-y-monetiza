@@ -1,4 +1,14 @@
 <title>Landing Creadoras</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tu contenido ya tiene valor. Aprende a cobrarlo.">
+<meta property="og:description" content="Mira el video y agenda tu llamada de admisión al programa Creadoras del Campus.">
+<meta property="og:url" content="https://campuscreaymonetiza.com/hoja-de-ruta/junior.html">
+<meta property="og:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-junior.jpg?v=1">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-junior.jpg?v=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +72,7 @@ p{margin:0}
 .marco{position:relative;width:100%;max-width:min(860px,calc((100svh - 230px) * 1.7778))}
 .player{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--vino);color:var(--blanco)}
 .player .foto{position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:50% 20%}
+.player .foto.full{inset:0;width:100%;height:100%;object-position:center}
 .player .velo{position:absolute;inset:0;background:var(--vino);opacity:.35}
 .play{position:absolute;inset:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
 .play .circle{width:clamp(66px,10vw,96px);aspect-ratio:1;border-radius:50%;background:var(--lima);display:grid;place-items:center;color:var(--vino);transition:transform .2s}
@@ -77,7 +88,32 @@ p{margin:0}
 .player.playing .foto,.player.playing .sound{display:none}
 .player .ph{position:absolute;right:12px;top:12px;z-index:3}
 .marco .s2{width:clamp(54px,7vw,86px);right:clamp(-34px,-3vw,-12px);top:-26px}
+.marco .key{position:absolute;right:-24px;top:-30px;width:100px;z-index:4;--r:9deg;animation:bob 3.2s ease-in-out infinite;display:block;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 14px 14px rgba(80,7,17,.32))}
+.marco .key img{display:block;width:100%;height:auto}
+.marco .key:hover{animation-play-state:paused}
+.tarde{visibility:hidden}.tarde.on{visibility:visible}
+@keyframes bob{0%,100%{transform:rotate(var(--r,8deg)) translateY(0)}50%{transform:rotate(var(--r,8deg)) translateY(-8px)}}
+.marco.fin .s2{display:none}
+.reloj{display:none;position:absolute;right:-6px;top:-20px;width:64px;height:64px;border-radius:50%;background:var(--lima);color:var(--vino);place-items:center;z-index:4;box-shadow:0 10px 22px -10px rgba(80,7,17,.6);font:800 .95rem/1 var(--body);font-variant-numeric:tabular-nums}
+.reloj.on{display:grid}
+.reloj svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.reloj circle{fill:none;stroke-width:3.5}
+.reloj .bg{stroke:rgba(80,7,17,.16)}
+.reloj .fg{stroke:var(--vino);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.reloj b{position:relative}
+
 .hint{font-size:.92rem;color:var(--suave);min-height:1.4em;text-align:center}
+.ruta-video{list-style:none;margin:.4rem 0 0;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(.6rem,3vw,1.6rem);width:min(560px,100%);font-size:.85rem;font-weight:700;line-height:1.25;text-align:center}
+.ruta-video li{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:1;min-width:0;opacity:.4;transition:opacity .4s}
+.ruta-video small{display:block;font-size:.72rem;font-weight:800;opacity:.9}
+.ruta-video li.ok small{opacity:1}
+.ruta-video .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:background .3s,color .3s}
+.ruta-video svg{width:20px;height:20px}
+.ruta-video li.on{opacity:1}
+.ruta-video li.on .ic{background:var(--lima);border-color:var(--lima);color:var(--vino)}
+.ruta-video li.ok{opacity:1}
+.ruta-video li.ok .ic{background:var(--rosa);border-color:var(--rosa);color:var(--vino)}
+.hint.espera{display:table;margin:0 auto;background:var(--lima);color:var(--vino);padding:.6em 1.2em;border-radius:999px;font-weight:700;font-size:.98rem;line-height:1.3;max-width:calc(100% - 32px);box-shadow:0 10px 22px -14px rgba(80,7,17,.55)}
 
 /* Resto */
 #resto.in{animation:aparece .8s ease both}
@@ -330,6 +366,8 @@ footer .logo{height:26px}
   .mentoras .s1{width:36px;left:8px;top:22px}
   .mentoras .s2{width:34px;right:10px;top:18px}
   .marco .s2{width:50px;right:-8px;top:-22px}
+  .marco .key{width:76px;right:-4px;top:-10px}
+  .marco .reloj{width:54px;height:54px;right:0;top:-8px;font-size:.82rem}
   .cierre .s1{width:84px;left:8px;top:14px}
   .cierre .s2{width:52px;right:12px;bottom:18px}
 }
@@ -379,18 +417,21 @@ footer .logo{height:26px}
     <h1>Tu contenido ya tiene valor. <span class="mark">Aprende a cobrarlo.</span></h1>
     <div class="marco">
       <div class="player" id="player">
-        <img class="foto" src="assets/mentora-pieri.jpg" alt="">
+        <img class="foto full" src="assets/preview-junior.jpg" alt="">
         <div class="velo"></div>
         <span class="sound">Haz clic y activa el sonido</span>
         <button class="play" id="play" type="button" aria-label="Reproducir el video">
           <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>
         </button>
-        <video id="video" playsinline preload="metadata" poster="assets/poster-junior.jpg" src="assets/video-junior.mp4"></video>
+        <video id="video" playsinline preload="metadata" poster="assets/preview-junior.jpg" src="assets/video-junior.mp4"></video>
         <div class="bar"><i id="barra"></i></div>
       </div>
       <img class="st s2 b" src="assets/star-rosa.webp" alt="">
+      <button class="key tarde" id="llave" type="button" data-agendar aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479"></button>
+      <div class="reloj" id="reloj" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="relojA" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="relojT">0:30</b></div>
     </div>
-    <p class="hint" id="hint"></p>
+    <p class="hint espera" id="hint">Al finalizar el video podrás agendar tu llamada de admisión.</p>
+    <ol class="ruta-video" aria-label="Pasos"><li class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><small>Nivel 1</small>Mira el video para desbloquear tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Nivel 2</small>Agenda tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><small>Nivel 3</small>Inicia tu proceso de admisión</li></ol></li>
   </div>
 </header>
 
@@ -654,8 +695,11 @@ footer .logo{height:26px}
     <form id="agForm" novalidate>
       <label for="agCorreo">Tu correo</label>
       <input id="agCorreo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+      <label for="agWa">Tu número de WhatsApp</label>
+      <div class="wa"><select id="agPais" name="pais" aria-label="Código de país"><option value="+57">+57</option><option value="+52">+52</option><option value="+34">+34</option><option value="+51">+51</option><option value="+54">+54</option><option value="+56">+56</option><option value="+1">+1</option><option value="+593">+593</option><option value="+58">+58</option><option value="+502">+502</option></select><input id="agWa" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12).replace(/(\d{3})(?=\d)/g,'$1 ')"></div>
+      <p class="aster">Te lo pedimos para confirmar la llamada.</p>
       <label for="agClave">Palabra clave del video</label>
-      <input id="agClave" name="palabra_clave" type="text" autocomplete="off" autocapitalize="characters" placeholder="La dice Pieri al final del video" required>
+      <input id="agClave" name="palabra_clave" type="text" autocomplete="off" autocapitalize="characters" placeholder="La digo al final del video" required>
       <label class="check" for="agInvertir"><input id="agInvertir" name="lista_para_invertir" type="checkbox" required><span>Puedo invertir al menos 950 € para empezar mi formación.*</span></label>
       <p class="aster">*Este no es el valor total del programa.</p>
       <p class="error" id="agError" role="alert"></p>
@@ -673,24 +717,37 @@ footer .logo{height:26px}
 </div>
 
 
+<script>function ev(n){try{(window.dataLayer=window.dataLayer||[]).push({event:n,pagina:location.pathname.split('/').pop(),t:Date.now()});}catch(e){}}
+var _m={d:{},l:-1};
+function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
+  [25,50,75,90].forEach(function(k){ if(p>=k&&!_m.d[k]){ _m.d[k]=1; ev('video_'+k); } });
+  var b=Math.floor(s/10)*10; if(b>_m.l){ _m.l=b; (window.dataLayer=window.dataLayer||[]).push({event:'video_segundos',pagina:location.pathname.split('/').pop(),segundos:b,total:Math.floor(tot),t:Date.now()}); }
+}catch(e){}}</script>
 <script>
 (function(){
-  // El resto de la página aparece en los últimos 30 s del video, y queda abierto
-  // en ese dispositivo: si vuelve, no tiene que verlo otra vez.
-  var APARECE_ANTES=30, VISTO='hr-video-visto-junior';
+  // Reloj en los últimos 30 s del video; la tecla desbloquea el resto cuando faltan 5 s.
+  // Una vez visto, queda abierto en ese dispositivo (sin volver a contar un «reveal»).
+  var VENTANA=30, DESBLOQUEO=5, VISTO='hr-video-visto-junior';
   var player=document.getElementById('player'), video=document.getElementById('video'), barra=document.getElementById('barra'),
       resto=document.getElementById('resto'), hint=document.getElementById('hint');
-  function mostrar(){ if(!resto.hidden) return; resto.hidden=false; resto.classList.add('in'); hint.textContent='Sigue bajando cuando quieras.';
+  function marca(n){ document.querySelectorAll('.ruta-video li').forEach(function(li,i){ li.classList.toggle('on',i===n-1); li.classList.toggle('ok',i<n-1); }); }
+  var marco=document.querySelector('.marco'), reloj=document.getElementById('reloj'), relojT=document.getElementById('relojT'), relojA=document.getElementById('relojA'), llave=document.getElementById('llave');
+  function cuenta(left){
+    if(!resto.hidden) return;
+    if(left<=DESBLOQUEO){ mostrar(); return; }
+    if(left<=VENTANA){ reloj.classList.add('on'); marco.classList.add('fin'); relojT.textContent='0:'+('0'+Math.ceil(left)).slice(-2); relojA.style.strokeDashoffset=String(100*(1-left/VENTANA)); }
+  }
+  function mostrar(silencio){ if(!resto.hidden) return; if(silencio!==true) ev('reveal'); reloj.classList.remove('on'); llave.classList.add('on'); marco.classList.add('fin'); resto.hidden=false; resto.classList.add('in'); hint.classList.remove('espera'); hint.textContent='Sigue bajando cuando quieras.'; marca(2);
     try{ localStorage.setItem(VISTO,'1'); }catch(e){} }
-  try{ if(localStorage.getItem(VISTO)) mostrar(); }catch(e){}
-  document.getElementById('play').addEventListener('click',function(){ player.classList.add('playing'); video.play(); });
+  try{ if(localStorage.getItem(VISTO)) mostrar(true); }catch(e){}
+  document.getElementById('play').addEventListener('click',function(){ ev('video_play'); player.classList.add('playing'); video.play(); });
   video.addEventListener('click',function(){ video.paused ? video.play() : video.pause(); });
   video.addEventListener('timeupdate',function(){
     if(!video.duration) return;
     barra.style.width=Math.min(100,video.currentTime/video.duration*100)+'%';
-    if(video.currentTime>=video.duration-APARECE_ANTES) mostrar();
+    medir(video.currentTime,video.duration); cuenta(video.duration-video.currentTime);
   });
-  video.addEventListener('ended',mostrar);
+  video.addEventListener('ended',function(){ mostrar(); });
 
   // Formulario de agenda: el correo dice de qué setter es la persona y se abre
   // el Calendly de su closer. Pao → Natha · Mari → Bárbara · sin setter → al azar.
@@ -718,9 +775,12 @@ footer .logo{height:26px}
     e.preventDefault();
     var correo=form.correo.value.trim(), clave=form.palabra_clave.value.replace(/\s+/g,'').toUpperCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)){ err.textContent='Escribe un correo válido.'; form.correo.focus(); return; }
-    if(clave!==CLAVE){ err.textContent='Esa no es la palabra clave. La dice Pieri al final del video.'; form.palabra_clave.focus(); return; }
+    if(clave!==CLAVE){ err.textContent='Esa no es la palabra clave. La digo al final del video.'; form.palabra_clave.focus(); return; }
     if(!form.lista_para_invertir.checked){ err.textContent='Marca la casilla para continuar.'; return; }
     err.textContent='';
+    var wa=form.whatsapp.value.replace(/\D/g,''); wa=wa ? form.pais.value+wa : '';
+    if(window.hrMedicion) hrMedicion.identificar(correo,wa);
+    ev('agenda_enviar');
     var boton=form.querySelector('button[type=submit]'); boton.disabled=true; boton.textContent='Buscando tu calendario…';
     setterDe(correo.toLowerCase()).then(function(setter){ form.hidden=true; ok.hidden=false; location.href=calendly(correo,setter); });
   });
@@ -745,9 +805,11 @@ footer .logo{height:26px}
 
   // Ventanas
   var ag=document.getElementById('agendaModal'), zoom=document.getElementById('zoom'), zimg=document.getElementById('zoomImg');
-  document.querySelectorAll('[data-agendar]').forEach(function(b){ b.addEventListener('click',function(){ form.hidden=false; ok.hidden=true; err.textContent=''; ag.hidden=false; form.correo.focus(); }); });
+  document.querySelectorAll('[data-agendar]').forEach(function(b){ b.addEventListener('click',function(){ ev('agenda_abrir'); form.hidden=false; ok.hidden=true; err.textContent=''; ag.hidden=false; form.correo.focus(); }); });
   document.querySelectorAll('[data-zoom]').forEach(function(b){ b.addEventListener('click',function(){ zimg.src=b.dataset.zoom; zimg.alt=b.querySelector('img').alt; zoom.hidden=false; zoom.querySelector('.cerrar').focus(); }); });
   [ag,zoom].forEach(function(m){ m.addEventListener('click',function(e){ if(e.target===m||e.target.hasAttribute('data-cerrar')) m.hidden=true; }); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ ag.hidden=true; zoom.hidden=true; } });
 })();
 </script>
+
+<script src="medicion.js" defer></script>
