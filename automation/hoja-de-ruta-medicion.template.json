@@ -1,0 +1,102 @@
+{
+  "displayName": "Hojas de ruta · Medición del video → CRM",
+  "trigger": {
+    "name": "trigger",
+    "valid": true,
+    "displayName": "Medición de las hojas de ruta",
+    "nextAction": {
+      "name": "step_1",
+      "type": "CODE",
+      "valid": true,
+      "settings": {
+        "input": {
+          "payload": "{{trigger.body}}",
+          "headers": "{{trigger.headers}}",
+          "baseUrl": "http://fs:3000",
+          "apiToken": "",
+          "model": "visita_hoja_ruta",
+          "pages": [
+            "junior",
+            "programa"
+          ],
+          "allowedOrigins": [
+            "https://campuscreaymonetiza.com"
+          ]
+        },
+        "sampleData": {},
+        "sourceCode": {
+          "code": "// Medición del video de las hojas de ruta → PerfectFlow. Kept outside PerfectFlow core.\n//\n// La página (hoja-de-ruta/medicion.js) manda el estado ACUMULADO de una visita:\n// una persona en una página es una ficha «Visita a hoja de ruta», y cada envío\n// la deja como está en el navegador (cuándo entró, dio play, llegó al final,\n// abrió y envió la agenda; segundos vistos; utm; correo cuando lo sabe).\n//\n// Por qué el estado y no los eventos sueltos: el navegador lo tiene ordenado y\n// nunca retrocede, así que un envío viejo que llega tarde (`seq` menor) se\n// descarta y no pisa uno nuevo. Ninguna cuenta depende de que lleguen todos.\n//\n// Lo único que confía en la página es su propio dato: es pública, así que todo\n// se valida, se recorta, y nada de la ficha sale en la respuesta.\nimport crypto from 'node:crypto';\nimport net from 'node:net';\n\nconst namespace = 'cym:hr:';\nconst hash = value => crypto.createHash('sha256').update(value).digest('hex');\nconst parse = value => { if (typeof value !== 'string') return value; try { return JSON.parse(value); } catch { return undefined; } };\nconst response = (status, result) => ({ status, result });\n\nexport function redis(...args) {\n  return new Promise((resolve, reject) => {\n    const socket = net.createConnection({ host: 'redis', port: 6379 }); let buffer = Buffer.alloc(0);\n    const fail = () => { socket.destroy(); reject(new Error('State unavailable')); };\n    socket.setTimeout(5000, fail); socket.on('error', fail);\n    socket.on('connect', () => socket.write('*' + args.length + '\\r\\n' + args.map(v => { const t = String(v); return '$' + Buffer.byteLength(t) + '\\r\\n' + t + '\\r\\n'; }).join('')));\n    socket.on('data', chunk => {\n      buffer = Buffer.concat([buffer, chunk]);\n      const text = buffer.toString(), end = text.indexOf('\\r\\n');\n      if (end < 0) return;\n      if (text[0] === '$') {\n        const len = Number(text.slice(1, end));\n        if (len < 0) { socket.end(); return resolve(null); }\n        if (buffer.length < end + 2 + len) return;\n        socket.end(); return resolve(text.slice(end + 2, end + 2 + len));\n      }\n      socket.end();\n      if (text[0] === ':') resolve(Number(text.slice(1, end))); else if (text[0] === '-') fail(); else resolve(text.slice(1, end));\n    });\n  });\n}\nconst countScript = \"local n=redis.call('INCR',KEYS[1]);if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end;return n\";\n// Acepta el envío sólo si su `seq` es mayor que el último aceptado de esa visita.\nconst seqScript = \"local c=tonumber(redis.call('GET',KEYS[1]) or '0');local n=tonumber(ARGV[1]);if n<=c then return 0 end;redis.call('SET',KEYS[1],n,'EX',ARGV[2]);return 1\";\nconst lockScript = \"if redis.call('SET',KEYS[1],'1','NX','PX',ARGV[1]) then return 1 end;return 0\";\n\nconst STAMPS = ['entro_at', 'play_at', 'reveal_at', 'agenda_abrir_at', 'agenda_enviar_at'];\nconst TEXTS = { utm_source: 120, utm_medium: 120, utm_campaign: 160, utm_content: 200, referrer: 300 };\nconst MILESTONES = [0, 25, 50, 75, 90];\nconst DAY = 86400;\n\nconst stamp = (value, now) => {\n  const t = Date.parse(String(value || ''));\n  // Ni del futuro ni de hace más de 60 días: un reloj mal puesto no inventa fechas.\n  return Number.isFinite(t) && t <= now + 300000 && t >= now - 60 * DAY * 1000 ? new Date(t).toISOString() : null;\n};\nconst int = (value, max) => { const n = Math.floor(Number(value)); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : null; };\n\n// Lo que la página manda → los campos de la ficha. null = no lo sabe todavía.\nexport function fieldsFrom(p, { pages, now = Date.now() }) {\n  const id = String(p.visita_id || '');\n  if (!/^[A-Za-z0-9_-]{12,64}$/.test(id) || !pages.includes(p.pagina)) return null;\n  const f = { visita_id: id, pagina: p.pagina };\n  for (const k of STAMPS) f[k] = stamp(p[k], now);\n  f.segundos = int(p.segundos, 6 * 3600);\n  f.duracion = int(p.duracion, 6 * 3600);\n  f.hito = MILESTONES.includes(Number(p.hito)) ? Number(p.hito) : 0;\n  const email = String(p.correo || '').trim().toLowerCase();\n  f.correo = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) && email.length <= 254 ? email : null;\n  const wa = String(p.whatsapp || '').replace(/[^\\d+]/g, '');\n  f.whatsapp = /^\\+?\\d{7,16}$/.test(wa) ? wa : null;\n  for (const [k, max] of Object.entries(TEXTS)) f[k] = String(p[k] || '').trim().slice(0, max) || null;\n  return f;\n}\n\nexport function makeHandler({ state = redis, request = fetch, now = () => Date.now() } = {}) {\n  return async inputs => {\n    const p = parse(inputs.payload) || {}, headers = parse(inputs.headers) || {};\n    if (!(parse(inputs.allowedOrigins) || []).includes(String(headers.origin || ''))) return response(403, { ok: false });\n    const ip = hash(String(headers['x-real-ip'] || String(headers['x-forwarded-for'] || '').split(',').pop().trim() || 'unknown'));\n    if (await state('EVAL', countScript, 1, namespace + 'rate:' + ip, 600) > 300) return response(429, { ok: false });\n\n    const fields = fieldsFrom(p, { pages: parse(inputs.pages) || [], now: now() });\n    const seq = int(p.seq, 1e9);\n    if (!fields || !seq) return response(400, { ok: false });\n    if (!(await state('EVAL', seqScript, 1, namespace + 'seq:' + fields.visita_id, seq, 30 * DAY))) return response(200, { ok: true, stale: true });\n\n    const base = String(inputs.baseUrl || 'http://fs:3000').replace(/\\/$/, '') + '/api/v1/automation';\n    const model = String(inputs.model || 'visita_hoja_ruta');\n    const h = { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Forwarded-Proto': 'https' };\n    if (inputs.apiToken) h.Authorization = 'Basic ' + Buffer.from('activepieces:' + inputs.apiToken).toString('base64');\n    const call = async (method, path, body) => {\n      const r = await request(base + path, { method, headers: h, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8000) });\n      if (!r.ok) throw new Error(method + ' ' + path.split('?')[0] + ' → ' + r.status + ' ' + (await r.text()).slice(0, 300));\n      return r.json();\n    };\n\n    // Lo que no se sabe no se escribe: un envío sin correo no borra el que ya estaba.\n    const custom_fields = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== null));\n    const name = (fields.correo || 'Visita anónima') + ' · ' + fields.pagina;\n    const idKey = namespace + 'rec:' + fields.visita_id;\n    let recordId = await state('GET', idKey), created = false;\n    if (!recordId) {\n      // Dos envíos casi juntos de la misma visita: sólo uno crea la ficha; el\n      // otro espera y después la actualiza con lo suyo.\n      for (let i = 0; i < 20 && !(await state('EVAL', lockScript, 1, namespace + 'lock:' + fields.visita_id, 5000)); i++) {\n        await new Promise(r => setTimeout(r, 250));\n      }\n      try {\n        recordId = await state('GET', idKey);\n        if (!recordId) {\n          const found = await call('GET', '/records/Entity?' + new URLSearchParams({ model, visita_id: fields.visita_id, limit: '1' }));\n          recordId = found.records?.[0]?.id;\n        }\n        if (!recordId) {\n          const saved = await call('POST', '/records/Entity?model=' + encodeURIComponent(model), { record: { full_name: name, custom_fields } });\n          recordId = saved.id ?? saved.record?.id; created = true;\n        }\n        if (recordId) await state('SET', idKey, String(recordId), 'EX', 30 * DAY);\n      } finally {\n        await state('DEL', namespace + 'lock:' + fields.visita_id);\n      }\n    }\n    if (!created) await call('PATCH', '/records/Entity/' + encodeURIComponent(recordId), { record: { full_name: name, custom_fields } });\n    return response(200, { ok: true });\n  };\n}\nexport const code = makeHandler();\n",
+          "packageJson": "{\"dependencies\":{}}"
+        },
+        "errorHandlingOptions": {}
+      },
+      "nextAction": {
+        "name": "reply",
+        "type": "PIECE",
+        "valid": true,
+        "settings": {
+          "input": {
+            "fields": {
+              "body": "{{step_1.result}}",
+              "status": "{{step_1.status}}",
+              "headers": {
+                "Cache-Control": "no-store"
+              }
+            },
+            "respond": "stop",
+            "responseType": "json"
+          },
+          "pieceName": "@activepieces/piece-webhook",
+          "actionName": "return_response",
+          "sampleData": {},
+          "pieceVersion": "0.1.42",
+          "propertySettings": {
+            "fields": {
+              "type": "MANUAL",
+              "schema": {
+                "body": {
+                  "type": "JSON",
+                  "required": true,
+                  "displayName": "JSON Body"
+                },
+                "status": {
+                  "type": "NUMBER",
+                  "required": false,
+                  "displayName": "Status"
+                },
+                "headers": {
+                  "type": "OBJECT",
+                  "required": false,
+                  "displayName": "Headers"
+                }
+              }
+            }
+          },
+          "errorHandlingOptions": {}
+        },
+        "displayName": "Responder",
+        "lastUpdatedDate": "2026-11-30T14:53:23.963Z"
+      },
+      "displayName": "Guarda la visita en el CRM",
+      "lastUpdatedDate": "2026-11-30T14:53:23.891Z"
+    },
+    "lastUpdatedDate": "2026-11-30T14:53:23.881Z",
+    "type": "PIECE_TRIGGER",
+    "settings": {
+      "propertySettings": {
+        "authFields": {
+          "type": "MANUAL",
+          "schema": {}
+        }
+      },
+      "pieceName": "@activepieces/piece-webhook",
+      "pieceVersion": "0.1.42",
+      "triggerName": "catch_webhook",
+      "input": {
+        "authType": "none",
+        "authFields": {}
+      }
+    }
+  },
+  "schemaVersion": "20"
+}
