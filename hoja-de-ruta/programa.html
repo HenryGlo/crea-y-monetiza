@@ -6,11 +6,11 @@
 <meta property="og:title" content="Lanza tu primer producto como creadora">
 <meta property="og:description" content="Mira el video y agenda tu llamada de admisión al programa del Campus.">
 <meta property="og:url" content="https://campuscreaymonetiza.com/hoja-de-ruta/programa.html">
-<meta property="og:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-master.jpg?v=1">
+<meta property="og:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-ruta.jpg?v=2">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-master.jpg?v=1">
+<meta name="twitter:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-ruta.jpg?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Programa · Crea y Monetiza Campus</title>
 <meta name="description" content="Programa del Campus de Crea y Monetiza: seis meses de acompañamiento para construir tu propio negocio como creadora con el equipo de Pieri.">
@@ -760,7 +760,6 @@ function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
   const CLAVE = 'LANZAMIENTO2027'; // palabra clave que dice Pieri en el video
   const REVEAL_AT = 570;        // últimos 30 s: aparecen el resto de la página y el botón para agendar
   const DEMO_LENGTH = 600;      // duración simulada mientras no hay video
-  const KEY = 'master-lanzamientos-abierta';
 
   const body = document.body, player = document.getElementById('player'), video = document.getElementById('vsl');
   const unmute = document.getElementById('unmute'), bar = document.getElementById('bar'), rest = document.getElementById('resto');
@@ -780,7 +779,7 @@ function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
     });
   }, { threshold: .6 }) : null;
 
-  const VENTANA = 30, DESBLOQUEO = 5; // el reloj aparece en los últimos 30 s; la tecla desbloquea cuando faltan 5 s
+  const VENTANA = 30, DESBLOQUEO = 30; // la tecla y el resto aparecen cuando faltan 30 s, en cada visita
   const reloj = document.getElementById('reloj'), relojT = document.getElementById('relojT'), relojA = document.getElementById('relojA');
   function cuenta(left) {
     if (!rest.hidden) return;
@@ -792,12 +791,9 @@ function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
     if (!rest.hidden) return;
     if (silencio !== true) ev('reveal'); reloj.classList.remove('on');
     rest.hidden = false; body.classList.add('abierta'); document.querySelectorAll('.espera').forEach((el) => { el.hidden = true; }); marca(2); document.querySelectorAll('.tarde').forEach((el) => el.classList.add('on'));
-    try { localStorage.setItem(KEY, '1'); } catch (e) {}
     document.querySelectorAll('.rv').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
     if (countIo) document.querySelectorAll('[data-count]').forEach((b) => countIo.observe(b));
   }
-  let seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (seen) reveal(true);
 
   // Video real o simulación
   const hasVideo = !!VIDEO_SRC; let demo = { on: false, t: 0, timer: null };

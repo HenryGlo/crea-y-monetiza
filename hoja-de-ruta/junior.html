@@ -3,11 +3,11 @@
 <meta property="og:title" content="Tu contenido ya tiene valor. Aprende a cobrarlo.">
 <meta property="og:description" content="Mira el video y agenda tu llamada de admisión al programa Creadoras del Campus.">
 <meta property="og:url" content="https://campuscreaymonetiza.com/hoja-de-ruta/junior.html">
-<meta property="og:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-junior.jpg?v=1">
+<meta property="og:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-ruta.jpg?v=2">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-junior.jpg?v=1">
+<meta name="twitter:image" content="https://campuscreaymonetiza.com/hoja-de-ruta/assets/preview-ruta.jpg?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -725,9 +725,9 @@ function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
 }catch(e){}}</script>
 <script>
 (function(){
-  // Reloj en los últimos 30 s del video; la tecla desbloquea el resto cuando faltan 5 s.
-  // Una vez visto, queda abierto en ese dispositivo (sin volver a contar un «reveal»).
-  var VENTANA=30, DESBLOQUEO=5, VISTO='hr-video-visto-junior';
+  // La tecla y el resto de la página aparecen cuando faltan 30 s del video, cada
+  // vez que se entra (la clienta no quiere que queden abiertos de una visita a otra).
+  var VENTANA=30, DESBLOQUEO=30;
   var player=document.getElementById('player'), video=document.getElementById('video'), barra=document.getElementById('barra'),
       resto=document.getElementById('resto'), hint=document.getElementById('hint');
   function marca(n){ document.querySelectorAll('.ruta-video li').forEach(function(li,i){ li.classList.toggle('on',i===n-1); li.classList.toggle('ok',i<n-1); }); }
@@ -737,9 +737,7 @@ function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
     if(left<=DESBLOQUEO){ mostrar(); return; }
     if(left<=VENTANA){ reloj.classList.add('on'); marco.classList.add('fin'); relojT.textContent='0:'+('0'+Math.ceil(left)).slice(-2); relojA.style.strokeDashoffset=String(100*(1-left/VENTANA)); }
   }
-  function mostrar(silencio){ if(!resto.hidden) return; if(silencio!==true) ev('reveal'); reloj.classList.remove('on'); llave.classList.add('on'); marco.classList.add('fin'); resto.hidden=false; resto.classList.add('in'); hint.classList.remove('espera'); hint.textContent='Sigue bajando cuando quieras.'; marca(2);
-    try{ localStorage.setItem(VISTO,'1'); }catch(e){} }
-  try{ if(localStorage.getItem(VISTO)) mostrar(true); }catch(e){}
+  function mostrar(silencio){ if(!resto.hidden) return; if(silencio!==true) ev('reveal'); reloj.classList.remove('on'); llave.classList.add('on'); marco.classList.add('fin'); resto.hidden=false; resto.classList.add('in'); hint.classList.remove('espera'); hint.textContent='Sigue bajando cuando quieras.'; marca(2); }
   document.getElementById('play').addEventListener('click',function(){ ev('video_play'); player.classList.add('playing'); video.play(); });
   video.addEventListener('click',function(){ video.paused ? video.play() : video.pause(); });
   video.addEventListener('timeupdate',function(){
