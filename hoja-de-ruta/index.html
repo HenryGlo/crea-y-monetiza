@@ -60,6 +60,10 @@ h1{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15;font-size:cl
 .dx-open:active{transform:translateY(5px);box-shadow:0 1px 0 #c9649c}
 .dx-open:focus-visible{outline:3px solid var(--lima);outline-offset:4px}
 .dx-hint{margin:-.6rem 0 0;font-size:.9rem;color:#e9cfd4;text-align:center}
+.legal-foot{margin:.4rem 0 0;font-size:.82rem;color:#d9bcc2;text-align:center}
+.legal-foot a{color:#f3dde1;text-underline-offset:2px}
+.dx-priv{margin:12px 0 0;font-size:.84rem;color:#d9bcc2;max-width:52ch}
+.dx-priv a{color:var(--lima);text-underline-offset:2px}
 .dx{position:fixed;inset:0;z-index:50;background:var(--vino);color:var(--papel);display:flex;flex-direction:column;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .dx-top{display:flex;align-items:center;gap:12px;padding:16px max(16px,4vw) 0;max-width:760px;width:100%;margin:0 auto}
 .dx-back,.dx-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--vino-2);color:var(--papel);cursor:pointer;display:grid;place-items:center}
@@ -176,6 +180,7 @@ body.dx-lock{overflow:hidden}
   </div>
   <button class="dx-open" type="button" id="dx-open"><img src="assets/star-azul.webp" alt="">¿No sabes cuál es el tuyo? Haz el diagnóstico gratis</button>
   <p class="dx-hint">Unas preguntas rápidas y te digo cuál va contigo.</p>
+  <p class="legal-foot"><a href="../privacidad.html">Política de Privacidad</a> · <a href="../aviso-legal.html">Aviso legal</a></p>
 </main>
 <div class="dx" id="dx" hidden role="dialog" aria-modal="true" aria-label="Diagnóstico gratuito">
   <div class="dx-top">
@@ -279,7 +284,8 @@ body.dx-lock{overflow:hidden}
         html=`<div class="dx-step">${n}<h2>${q.h}</h2><p class="dx-sub">${q.sub}</p>
         <form id="dx-f" novalidate><input class="dx-in" id="dx-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com" value="${esc(mail)}" aria-label="Tu correo" aria-describedby="dx-err" required>
         <p class="dx-err" id="dx-err" role="alert"></p>
-        <button class="dx-go" type="submit">Ver mi resultado ${ARROW}</button></form></div>`;
+        <button class="dx-go" type="submit">Ver mi resultado ${ARROW}</button>
+        <p class="dx-priv">Al enviar tus datos aceptas nuestra <a href="../privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. Responsable: Crea y Monetiza.</p></form></div>`;
       }else if(q.t==='multi'){
         const sel=ans[i]||[];
         html=`<div class="dx-step">${n}<h2>${q.h}</h2><p class="dx-eg">${q.eg}</p><div class="dx-ops">${q.o.map((o,k)=>
