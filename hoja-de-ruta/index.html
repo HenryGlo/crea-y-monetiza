@@ -53,6 +53,75 @@ h1{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15;font-size:cl
   .deco{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Diagnóstico: botón bajo los caminos y panel a pantalla completa, una pregunta por pantalla, opciones como teclas grandes. */
+.dx-open{display:inline-flex;align-items:center;gap:.6rem;border:0;cursor:pointer;background:var(--rosa);color:var(--vino);font:700 1rem/1.25 var(--body);padding:.85em 1.3em;border-radius:999px;box-shadow:0 6px 0 #c9649c;transition:transform .15s ease,box-shadow .15s ease;text-align:left;max-width:100%}
+.dx-open img{width:30px;height:30px;flex:none}
+.dx-open:hover{transform:translateY(-2px)}
+.dx-open:active{transform:translateY(5px);box-shadow:0 1px 0 #c9649c}
+.dx-open:focus-visible{outline:3px solid var(--lima);outline-offset:4px}
+.dx-hint{margin:-.6rem 0 0;font-size:.9rem;color:#e9cfd4;text-align:center}
+.dx{position:fixed;inset:0;z-index:50;background:var(--vino);color:var(--papel);display:flex;flex-direction:column;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dx-top{display:flex;align-items:center;gap:12px;padding:16px max(16px,4vw) 0;max-width:760px;width:100%;margin:0 auto}
+.dx-back,.dx-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--vino-2);color:var(--papel);cursor:pointer;display:grid;place-items:center}
+.dx-back svg,.dx-x svg{width:20px;height:20px}
+.dx-back[disabled]{visibility:hidden}
+.dx-back:focus-visible,.dx-x:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+.dx-bar{flex:1;height:12px;border-radius:99px;background:var(--vino-2);position:relative}
+.dx-bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--lima);width:0;transition:width .35s ease}
+.dx-bar img{position:absolute;top:50%;width:34px;transform:translate(-50%,-50%);left:0;transition:left .35s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.dx-stage{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:760px;margin:0 auto;padding:clamp(20px,5vw,48px) max(16px,4vw) 40px}
+.dx-step{animation:dxIn .35s ease both}
+@keyframes dxIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.dx-n{display:inline-block;background:var(--papel);color:var(--vino);font-weight:700;font-size:.9rem;border-radius:99px;padding:.2em .8em;margin-bottom:14px}
+.dx h2{margin:0 0 8px;font-weight:800;letter-spacing:-.02em;line-height:1.12;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.4rem);text-wrap:balance}
+.dx-sub{margin:0 0 22px;color:#e9cfd4;max-width:52ch}
+.dx-ops{display:grid;gap:12px}
+.dx-op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;cursor:pointer;background:var(--papel);color:var(--ink);font:600 1.02rem/1.35 var(--body);padding:16px 18px;border-radius:20px;box-shadow:0 6px 0 #d9c9bf;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.dx-op:hover{transform:translateY(-2px)}
+.dx-op:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+.dx-op b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--vino);background:var(--c)}
+.dx-op.on{background:var(--lima);box-shadow:0 2px 0 #c9cd4a;transform:translateY(4px)}
+.dx-op.on b{background:var(--vino);color:var(--lima)}
+.dx-in{width:100%;font:500 1.1rem/1.4 var(--body);color:var(--ink);background:var(--papel);border:0;border-radius:18px;padding:16px 18px;resize:vertical}
+.dx-in:focus{outline:3px solid var(--lima);outline-offset:2px}
+textarea.dx-in{min-height:130px}
+.dx-go{margin-top:18px;display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;background:var(--lima);color:var(--vino);font:800 1.05rem/1 var(--body);padding:.95em 1.5em;border-radius:999px;box-shadow:0 6px 0 #c9cd4a;min-height:48px}
+.dx-go svg{width:1.1em;height:1.1em}
+.dx-go[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.dx-go:active{transform:translateY(4px);box-shadow:0 2px 0 #c9cd4a}
+.dx-go:focus-visible{outline:3px solid var(--papel);outline-offset:3px}
+.dx-skip{margin:14px 0 0 6px;background:none;border:0;color:#e9cfd4;font:500 .95rem var(--body);text-decoration:underline;cursor:pointer;padding:10px 4px}
+.dx-res{border-radius:28px;padding:clamp(22px,4vw,36px);color:var(--vino);position:relative}
+.dx-res.j{background:var(--lima)}
+.dx-res.s{background:var(--azul)}
+.dx-res .st{position:absolute;top:-22px;right:18px;width:64px;filter:drop-shadow(0 6px 8px rgba(58,8,16,.25))}
+.dx-res h2{color:var(--vino);max-width:18ch}
+.dx-res p{margin:0 0 16px;max-width:56ch;font-weight:500}
+.dx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.dx-chips li{background:rgba(255,255,255,.55);border-radius:99px;padding:.35em .9em;font-weight:600;font-size:.95rem}
+.dx-quote{background:var(--papel);border-radius:18px;padding:14px 16px;margin:0 0 18px;font-weight:500}
+.dx-quote span{display:block;font-size:.88rem;color:var(--suave);margin-bottom:4px}
+.dx-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--vino);color:var(--papel);text-decoration:none;border-radius:999px;padding:.95em 1.5em;font-weight:800;min-height:48px}
+.dx-cta svg{width:1.1em;height:1.1em}
+.dx-cta:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+.dx-alt{display:block;margin-top:18px;color:var(--papel);font-weight:500}
+.dx-alt a{color:var(--lima);font-weight:700}
+.dx-switch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;background:var(--papel);color:var(--vino);border-radius:22px;padding:16px 18px;font-weight:700}
+.dx-switch a{display:inline-flex;align-items:center;gap:.5rem;background:var(--sw);color:var(--vino);text-decoration:none;border-radius:999px;padding:.8em 1.3em;font-weight:800;min-height:48px;box-shadow:0 5px 0 rgba(80,7,17,.25)}
+.dx-switch a svg{width:1.1em;height:1.1em}
+.dx-switch a:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+.dx-alt button{background:none;border:0;color:#e9cfd4;text-decoration:underline;font:500 .95rem var(--body);cursor:pointer;padding:10px 0}
+.dx-fall{position:fixed;top:-80px;width:48px;pointer-events:none;z-index:60;animation:dxFall 2.2s ease-in forwards}
+@keyframes dxFall{to{transform:translateY(115vh) rotate(var(--r))}}
+.dx-eg{margin:0 0 20px;background:var(--vino-2);border-radius:14px;padding:10px 14px;color:#f3dde1;font-size:.95rem;max-width:60ch}
+.dx-err{margin:8px 2px 0;color:var(--lima);font-weight:600;min-height:1.4em}
+.dx-res.m{background:var(--rosa)}
+.dx-res .dx-tag{font-weight:700;margin:0 0 10px}
+body.dx-lock{overflow:hidden}
+.dx[hidden]{display:none}
+@media (max-width:640px){.dx-op{padding:14px;font-size:1rem}.dx-res .st{width:52px}.dx-open{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.dx-step{animation:none}.dx-fall{display:none}}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -105,6 +174,205 @@ h1{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15;font-size:cl
     <div class="caras" aria-hidden="true"><img src="assets/alumna-1.jpg" alt=""><img src="assets/alumna-2.jpg" alt=""><img src="assets/alumna-3.jpg" alt=""><img src="assets/alumna-4.jpg" alt=""><img src="assets/alumna-5.jpg" alt=""><img src="assets/alumna-6.jpg" alt=""><img src="assets/alumna-7.jpg" alt=""><img src="assets/alumna-8.jpg" alt=""></div>
     <p style="margin:0">+270 creadoras formadas en el Campus</p>
   </div>
+  <button class="dx-open" type="button" id="dx-open"><img src="assets/star-azul.webp" alt="">¿No sabes cuál es el tuyo? Haz el diagnóstico gratis</button>
+  <p class="dx-hint">Unas preguntas rápidas y te digo cuál va contigo.</p>
 </main>
-
+<div class="dx" id="dx" hidden role="dialog" aria-modal="true" aria-label="Diagnóstico gratuito">
+  <div class="dx-top">
+    <button class="dx-back" id="dx-back" type="button" aria-label="Volver a la pregunta anterior"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dx-bar" aria-hidden="true"><i id="dx-fill"></i><img id="dx-star" src="assets/star-lima.webp" alt=""></div>
+    <button class="dx-x" id="dx-x" type="button" aria-label="Cerrar el diagnóstico"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="dx-stage" id="dx-stage" aria-live="polite"></div>
+</div>
+<script>
+{
+  const URL_J='junior.html';
+  const URL_S='programa.html';
+  const ARROW='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const COLS=['var(--rosa)','var(--azul)','var(--lima)','#f6c7a8','#c9b6f2'];
+  // Cada opción: [texto, puntos monetizar (j), puntos lanzar algo propio (s)]. Diferencia menor a 3: perfil en el medio.
+  const Q=[
+    {t:'name',h:'Primero lo primero: ¿cómo te llamo?',sub:'Así te hablo por tu nombre.'},
+    {t:'multi',h:'¿Qué te gustaría hacer hoy?',eg:'Puedes elegir varias.',launch:3,o:[
+      ['Crear contenido con más estructura'],
+      ['Hacer contratos con marcas'],
+      ['Profesionalizar mi servicio'],
+      ['Lanzar algo propio: un producto, un curso, una mentoría o cualquier proyecto']]},
+    {h:'¿Ya te han pagado por crear contenido?',eg:'Cuenta todo: canjes, videos UGC, colaboraciones con marcas o servicios de contenido para alguien.',o:[
+      ['Todavía no, pero ganas no me faltan',2,0],
+      ['Algún canje o una colaboración suelta',2,0],
+      ['Sí, tengo marcas o clientas que me pagan seguido',0,2],
+      ['Sí, y ya vendo algo mío: un servicio, una mentoría, un curso…',0,3]]},
+    {h:'Tu comunidad hoy, siendo sinceras:',eg:'Aquí hablamos de tus redes. Lo que sabes fuera de ellas viene en la siguiente.',o:[
+      ['Estoy empezando y por ahora me siguen sobre todo mis amigas y mi familia',2,0],
+      ['Tengo seguidoras, pero no sé cómo pasar de likes a ingresos',2,0],
+      ['Me escriben para pedirme consejos o preguntarme cómo lo hago',0,2],
+      ['Ya me compran y tengo clientas que repiten',0,3]]},
+    {h:'Y fuera de las redes, ¿alguien ya ha confiado en lo que sabes?',eg:'Por ejemplo: diste clases, asesoraste a alguien, tuviste clientas en tu profesión, trabajaste en una agencia o eres a quien todas le preguntan por un tema.',o:[
+      ['Todavía no, estoy aprendiendo',2,0],
+      ['Ayudo gratis a quien me pregunta, y me preguntan bastante',1,1],
+      ['Sí, marcas ya han confiado en mí para crear su contenido',1,1],
+      ['Sí, he tenido clientas o alumnas por mi profesión o mi experiencia',0,2],
+      ['Sí, llevo años en mi tema y me buscan por eso',0,3]]},
+    {h:'Si mañana te invitan a dar una clase, ¿de qué sería?',eg:'No hace falta tener seguidoras para tener algo que enseñar.',o:[
+      ['Uff, todavía no sabría qué enseñar',2,0],
+      ['De crear contenido: grabar, editar, sacar ideas',1,1],
+      ['De mi profesión o lo que más domino: nutrición, finanzas, idiomas, moda…',0,2],
+      ['Tengo tantos temas que no sabría con cuál quedarme',0,2]]},
+    {h:'¿Cómo te llevas con vender?',eg:'Vender también es cotizarle a una marca, recomendar algo o cerrar un trato.',o:[
+      ['Me da vergüenza hasta poner el link en la bio',2,0],
+      ['Vendo cuando me escriben, pero sin método',1,1],
+      ['No he vendido nada mío, pero tengo muchas ganas de enseñar lo que sé',1,2],
+      ['Ya vendí algo mío y quiero hacerlo con estrategia',0,3]]},
+    {t:'open',h:'¿Qué quieres tener resuelto dentro de 6 meses?',sub:'Escríbelo como se lo dirías a una amiga. Por ejemplo: «cobrar mis primeras colaboraciones» o «tener mi mentoría lista y vendiéndose». Si prefieres, sáltala.'},
+    {t:'mail',h:'Tu resultado está listo',sub:'Déjame tu correo para guardar tu diagnóstico. Así, si agendas tu llamada, ya lo tenemos en tu ficha.'}
+  ];
+  const R={
+    j:{cls:'j',st:'assets/star-lima.webp',url:URL_J,
+      h:n=>`${n?n+', lo':'Lo'} tuyo es empezar a cobrar por lo que creas`,
+      tag:'Te recomiendo el programa para monetizar en diferentes formatos.',
+      p:'Ganas y talento tienes, lo que te falta es método. Ahí empezamos: crear con estructura, armar tu portafolio, ponerle precio a tu contenido y salir a buscar tus primeras colaboraciones pagadas, con las mentoras a tu lado.',
+      chips:['6 meses de acompañamiento','4 mentoras','+95 clases','1 año de comunidad'],
+      cta:'Ver mi programa',alt:'¿Te ves más lanzando algo propio?',altUrl:URL_S},
+    s:{cls:'s',st:'assets/rayo-rosa.webp',url:URL_S,
+      h:n=>`${n?n+', lo':'Lo'} tuyo es lanzar lo que ya sabes`,
+      tag:'Te recomiendo el programa para lanzar algo propio.',
+      p:'Ya tienes experiencia y gente que confía en ti, aunque todavía no se note en tus redes. Ahora toca convertir eso en tu mentoría, curso, producto o servicio y lanzarlo con estrategia. Lancé mi academia con mi equipo. Ahora lo hacemos contigo.',
+      chips:['6 meses de acompañamiento','Mentorías antes, durante y después del lanzamiento','+95 clases','1 año de comunidad'],
+      cta:'Ver mi programa',alt:'¿Te ves más empezando a monetizar?',altUrl:URL_J},
+    m:{cls:'m',st:'assets/star-azul.webp',url:URL_S,
+      h:n=>`${n?n+', estás':'Estás'} justo entre los dos caminos`,
+      tag:'Te recomiendo agendar en el programa para lanzar algo propio.',
+      p:'Tienes un poco de los dos: ganas de monetizar tu contenido y también experiencia que podrías convertir en algo tuyo. Agenda tu llamada y ahí lo terminamos de definir juntas. Si vemos que te conviene más empezar por monetizar, te lo decimos con toda sinceridad.',
+      chips:['Llamada para definir tu camino','6 meses de acompañamiento','+95 clases','1 año de comunidad'],
+      cta:'Ver el programa y agendar',alt:'¿Prefieres ver primero el de monetizar?',altUrl:URL_J}
+  };
+  const $=id=>document.getElementById(id);
+  const dx=$('dx'),stage=$('dx-stage'),back=$('dx-back');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const track=(e,x)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},x||{}))}catch(_){}};
+  const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  let i=-1,ans={},name='',open='',mail='',lastFocus=null;
+  const total=Q.length;
+  function prog(){const p=i<0?0:Math.min(i/total,1);$('dx-fill').style.width=(p*100)+'%';$('dx-star').style.left=(p*100)+'%';back.disabled=i<0}
+  function draw(){
+    prog();
+    let html='';
+    if(i<0){
+      html=`<div class="dx-step"><h2>Holaaa, creadora. ¿No sabes cuál es tu camino?</h2>
+      <p class="dx-sub">Respóndeme unas preguntas rapiditas y te digo yo cuál va contigo. No hay respuestas correctas, solo sé sincera.</p>
+      <button class="dx-go" type="button" data-go>Empezar el diagnóstico ${ARROW}</button></div>`;
+    }else if(i>=total){return result()}
+    else{
+      const q=Q[i],n=`<span class="dx-n">${i+1} de ${total}</span>`;
+      if(q.t==='name'){
+        html=`<div class="dx-step">${n}<h2>${q.h}</h2><p class="dx-sub">${q.sub}</p>
+        <form id="dx-f"><input class="dx-in" id="dx-name" maxlength="40" autocomplete="given-name" placeholder="Tu nombre" value="${esc(name)}" aria-label="Tu nombre">
+        <button class="dx-go" type="submit">Seguir ${ARROW}</button></form></div>`;
+      }else if(q.t==='open'){
+        html=`<div class="dx-step">${n}<h2>${q.h}</h2><p class="dx-sub">${q.sub}</p>
+        <form id="dx-f"><textarea class="dx-in" id="dx-open-t" maxlength="400" placeholder="Dentro de 6 meses quiero…" aria-label="Qué quieres tener resuelto dentro de 6 meses">${esc(open)}</textarea>
+        <button class="dx-go" type="submit">Seguir ${ARROW}</button></form>
+        <button class="dx-skip" type="button" data-skip>Saltar esta pregunta</button></div>`;
+      }else if(q.t==='mail'){
+        html=`<div class="dx-step">${n}<h2>${q.h}</h2><p class="dx-sub">${q.sub}</p>
+        <form id="dx-f" novalidate><input class="dx-in" id="dx-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com" value="${esc(mail)}" aria-label="Tu correo" aria-describedby="dx-err" required>
+        <p class="dx-err" id="dx-err" role="alert"></p>
+        <button class="dx-go" type="submit">Ver mi resultado ${ARROW}</button></form></div>`;
+      }else if(q.t==='multi'){
+        const sel=ans[i]||[];
+        html=`<div class="dx-step">${n}<h2>${q.h}</h2><p class="dx-eg">${q.eg}</p><div class="dx-ops">${q.o.map((o,k)=>
+          `<button class="dx-op${sel.includes(k)?' on':''}" type="button" data-m="${k}" aria-pressed="${sel.includes(k)}" style="--c:${COLS[k]}"><b>${sel.includes(k)?'✓':'ABCD'[k]}</b><span>${o[0]}</span></button>`).join('')}</div>
+        <button class="dx-go" type="button" data-next${sel.length?'':' disabled'}>Seguir ${ARROW}</button></div>`;
+      }else{
+        html=`<div class="dx-step">${n}<h2>${q.h}</h2>${q.eg?`<p class="dx-eg">${q.eg}</p>`:''}<div class="dx-ops">${q.o.map((o,k)=>
+          `<button class="dx-op${ans[i]===k?' on':''}" type="button" data-k="${k}" style="--c:${COLS[k]}"><b>${'ABCDE'[k]}</b><span>${o[0]}</span></button>`).join('')}</div></div>`;
+      }
+    }
+    stage.innerHTML=html;
+    const f=stage.querySelector('input,textarea,.dx-op.on,.dx-op,.dx-go');
+    if(f)f.focus({preventScroll:true});
+    dx.scrollTop=0;
+  }
+  function result(){
+    let j=0,s=0;
+    let launch=false;
+    for(const k in ans){
+      if(Q[k].t==='multi'){if(ans[k].includes(Q[k].launch)){launch=true;s+=2}continue}
+      const o=Q[k].o[ans[k]];j+=o[1];s+=o[2]}
+    // Sin querer lanzar algo propio no aplica al programa de lanzamiento.
+    const r=!launch?'j':s-j>=3?'s':j-s>=3?'j':'m';
+    const d=R[r],n=esc(name.trim());
+    const respuestas={};for(const k in ans)respuestas[Q[k].h]=Q[k].t==='multi'?ans[k].map(x=>Q[k].o[x][0]).join(' | '):Q[k].o[ans[k]][0];
+    track('diagnostico_resultado',{resultado:{j:'monetizar',s:'lanzar',m:'en_el_medio'}[r],email:mail.trim(),nombre:name.trim(),meta_6_meses:open.trim(),puntos_monetizar:j,puntos_lanzar:s,respuestas});
+    stage.innerHTML=`<div class="dx-step"><div class="dx-res ${d.cls}"><img class="st" src="${d.st}" alt="">
+      <h2>${d.h(n)}</h2><p class="dx-tag">${d.tag}</p><p>${d.p}</p>
+      <ul class="dx-chips">${d.chips.map(c=>`<li>${c}</li>`).join('')}</ul>
+      ${open.trim()?`<div class="dx-quote"><span>Lo que quieres tener resuelto en 6 meses:</span>${esc(open.trim())}</div>`:''}
+      <a class="dx-cta" href="${d.url}">${d.cta} ${ARROW}</a></div>
+      <div class="dx-switch"><span>${d.alt}</span><a href="${d.altUrl}" style="--sw:${d.altUrl===URL_S?'var(--azul)':'var(--lima)'}">${d.altUrl===URL_S?'Ver lanzamiento':'Ver monetizar'} ${ARROW}</a></div>
+      <span class="dx-alt"><button type="button" data-restart>Volver a hacer el diagnóstico</button></span></div>`;
+    $('dx-fill').style.width='100%';$('dx-star').style.left='100%';
+    stage.querySelector('.dx-cta').focus({preventScroll:true});
+    dx.scrollTop=0;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const imgs=['assets/star-lima.webp','assets/star-azul.webp','assets/rayo-rosa.webp','assets/rayo-azul.webp'];
+      for(let k=0;k<14;k++){const im=document.createElement('img');im.className='dx-fall';im.alt='';im.src=imgs[k%4];
+        im.style.left=(Math.random()*95)+'vw';im.style.animationDelay=(Math.random()*.6)+'s';im.style.setProperty('--r',(Math.random()*540-270)+'deg');
+        document.body.appendChild(im);setTimeout(()=>im.remove(),3200)}
+    }
+  }
+  function go(){i++;draw()}
+  function reset(){i=-1;ans={};name='';open='';mail=''}
+  function openDx(){
+    lastFocus=document.activeElement;reset();
+    dx.hidden=false;document.body.classList.add('dx-lock');draw();track('diagnostico_abrir');
+    if(location.hash!=='#diagnostico'){try{history.replaceState(null,'','#diagnostico')}catch(_){}}
+  }
+  function closeDx(){
+    dx.hidden=true;document.body.classList.remove('dx-lock');
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+    if(lastFocus)lastFocus.focus();
+  }
+  $('dx-open').addEventListener('click',openDx);
+  $('dx-x').addEventListener('click',closeDx);
+  back.addEventListener('click',()=>{if(i>=0){i=Math.min(i,total)-1;draw()}});
+  document.addEventListener('keydown',e=>{if(!dx.hidden&&e.key==='Escape')closeDx()});
+  stage.addEventListener('submit',e=>{
+    e.preventDefault();
+    const t=Q[i].t;
+    if(t==='name')name=$('dx-name').value.slice(0,40);
+    else if(t==='open')open=$('dx-open-t').value.slice(0,400);
+    else if(t==='mail'){
+      const v=$('dx-mail').value;
+      if(!okMail(v)){$('dx-err').textContent='Revisa tu correo, parece que le falta algo.';$('dx-mail').focus();return}
+      mail=v.trim().slice(0,120);
+    }
+    go();
+  });
+  stage.addEventListener('click',e=>{
+    const t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-go')){track('diagnostico_empezar');go()}
+    else if(t.hasAttribute('data-skip')){open='';go()}
+    else if(t.hasAttribute('data-restart')){reset();draw()}
+    else if(t.dataset.m!=null){
+      const k=+t.dataset.m,sel=ans[i]||[];
+      ans[i]=sel.includes(k)?sel.filter(x=>x!==k):sel.concat(k).sort();
+      t.classList.toggle('on');t.setAttribute('aria-pressed',t.classList.contains('on'));
+      t.querySelector('b').textContent=t.classList.contains('on')?'✓':'ABCD'[k];
+      stage.querySelector('[data-next]').disabled=!ans[i].length;
+    }
+    else if(t.hasAttribute('data-next')){if((ans[i]||[]).length)go()}
+    else if(t.dataset.k!=null){
+      ans[i]=+t.dataset.k;
+      stage.querySelectorAll('.dx-op').forEach(b=>b.classList.toggle('on',b===t));
+      stage.style.pointerEvents='none';
+      setTimeout(()=>{stage.style.pointerEvents='';go()},280);
+    }
+  });
+  const fromHash=()=>{if(location.hash==='#diagnostico'&&dx.hidden)openDx()};
+  addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
 <script src="medicion.js" defer></script>
