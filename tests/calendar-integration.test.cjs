@@ -103,6 +103,6 @@ test('the student page is a separate copy, gated by the access token, without re
   assert.equal(run(ok + '.sig'), null);
   assert.equal(run(old + '.sig'), '/alumnas/');
   assert.equal(run(null), '/alumnas/');
-  for (const day of ['dia-03/index.html', 'dia-13.html', 'dia-16/index.html', 'dia-17.html', 'dia-24.html'])
+  for (const day of ['dia-03/index.html', 'dia-13.html', 'dia-16/index.html', 'dia-17.html', 'dia-19/index.html', 'dia-24.html'])
     assert.match(fs.readFileSync('calendario/alumnas/regalos/' + day, 'utf8'), /const SIN_CTA\s*=\s*true/);
 });
