@@ -646,6 +646,27 @@
 
   :root{color-scheme:dark}
 </style>
+<!-- MEDICIÓN (Google Tag Manager → GA4) con Modo de consentimiento v2 (avanzado).
+     Antes de que la persona elija, Google solo recibe señales SIN cookies; si acepta, GA4 usa sus cookies.
+     GTM-NGN2WSVF lo rellena armar.py (variable GTM_ID). Si está vacío, no se carga nada de Google. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var c = null; try{ c = localStorage.getItem('cym-cookies'); }catch(e){}
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage: c === 'si' ? 'granted' : 'denied', wait_for_update: 500});
+  gtag('set', 'url_passthrough', true);
+  dataLayer.push({calendario_version: 'alumnas'});
+  var id = 'GTM-NGN2WSVF';
+  if (id && id.indexOf('GTM-') === 0){
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+    document.head.appendChild(s);
+  }
+})();
+</script>
+
 </head>
 <body class="intro-on">
 
@@ -777,9 +798,9 @@ const DIAS = [
   /* 18 */ { titulo: 'Series que enganchan 📺', tipo: 'PDF',
            texto: 'Ideas de series de contenido que no son aburridas, con nombre, concepto y frecuencia.',
            boton: 'Ver las ideas', enlace: 'pdf/dia-18.pdf' },
-  /* 19 */ { titulo: 'Fotos de producto con IA 📸', tipo: 'Guía interactiva',
-           texto: '20 prompts con su foto de referencia, un generador de prompts y un glosario de luz y cámara.',
-           boton: 'Abrir la guía', enlace: 'regalos/dia-19/index.html' },
+  /* 19 */ { titulo: 'Foto de producto con IA 📸', tipo: 'Guía interactiva',
+           texto: '20 prompts para crear fotos de producto con IA, cada uno con la foto que genera, más un generador para armar los tuyos y un glosario de luz y cámara.',
+           boton: 'Ver los prompts', enlace: 'regalos/dia-19/index.html' },
   /* 20 */ { titulo: 'Tu número para vivir de esto 💰', tipo: 'Herramienta web',
            texto: 'Calcula cuánto necesitas generar según tus gastos y objetivos, y analiza los números de tu negocio.',
            boton: 'Calcular mi número', enlace: 'regalos/dia-20.html' },
@@ -861,7 +882,7 @@ el('stop', {offset:'100%','stop-color':'#FFEFD9','stop-opacity':0}, glow);
 el('circle', {cx:550,cy:760,r:640,fill:'url(#glow)'});
 
 // luna y estrellas
-el('path', {d:'M170 150 A58 58 0 1 0 216 252 A46 46 0 1 1 170 150 Z', fill:CREAM});
+el('path', {id:'luna', d:'M170 150 A58 58 0 1 0 216 252 A46 46 0 1 1 170 150 Z', fill:CREAM});
 for (let i=0;i<60;i++){
   const x = -350 + rnd()*1800, y = -1000 + rnd()*1640;
   if (Math.hypot(x-170, y-200) < 90) continue;
@@ -1616,8 +1637,8 @@ box(448,1416,204,14,ROSE,svg,1.2);
 box(448,1428,204,4,BURG,svg,.6,{opacity:.2});
 
 // abetos escalonados
-function abeto(cx, base, o){
-  const g = el('g', {});
+function abeto(cx, base, o, id){
+  const g = el('g', id ? {id} : {});
   box(cx-o.trunk/2, base-o.trunkH, o.trunk, o.trunkH, '#3A0516', g, 1);
   for (let i=0;i<o.tiers;i++){
     const hw = o.hw0 - i*o.dhw, yb = base - o.trunkH*0.7 - i*o.step, ya = yb - o.th;
@@ -1627,6 +1648,7 @@ function abeto(cx, base, o){
     [[-0.5,-0.22],[0.08,-0.4],[0.5,-0.2]].forEach(([fx,fy],k)=> el('circle', {cx:cx+hw*fx, cy:yb+o.th*fy, r:o.dot, fill:[CREAM,PINK,CREAM][k]}, g));
   }
   star8(g, cx, base - o.trunkH*0.7 - (o.tiers-1)*o.step - o.th - o.th*0.12, o.th*0.24, o.th*0.1, CREAM);
+  return g;
 }
 // junto a la entrada
 const chico = {tiers:4, hw0:56, dhw:10, step:35, th:58, trunk:18, trunkH:26, c1:'#0E5A33', c2:'#1B7A47', dot:4};
@@ -1634,8 +1656,8 @@ abeto(432, 1405, chico);
 abeto(668, 1405, chico);
 // grandes, en los extremos, tapando un poco la casa
 const grande = {tiers:7, hw0:112, dhw:13, step:66, th:104, trunk:30, trunkH:44, c1:'#4A0D2B', c2:'#6E1A41', dot:6};
-abeto(24, 1500, grande);
-abeto(1076, 1500, grande);
+abeto(24, 1500, grande, 'abeto-izq');
+abeto(1076, 1500, grande, 'abeto-der');
 
 svg = ROOT;
 
@@ -2114,7 +2136,7 @@ document.body.classList.add('d4');
   </div>
 </div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-<nav class="legal" aria-label="Información legal"><a href="https://campuscreaymonetiza.com/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a><span aria-hidden="true">·</span><a href="https://campuscreaymonetiza.com/privacidad.html#calendario" target="_blank" rel="noopener">Privacidad</a></nav>
+<nav class="legal" aria-label="Información legal"><a href="https://campuscreaymonetiza.com/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a><span aria-hidden="true">·</span><a href="https://campuscreaymonetiza.com/privacidad.html#calendario" target="_blank" rel="noopener">Privacidad</a><span aria-hidden="true">·</span><a href="#cookies" data-cookies>Cookies</a></nav>
 <div class="demo-barra" id="demo-barra">
   <b>VISTA</b>
   <div class="seg" role="group" aria-label="Vista previa">
@@ -2692,6 +2714,48 @@ document.body.classList.add('d4');
 
   pintarEstados();
   AdventClock.watch(ANIO, pintarEstados);
+})();
+</script>
+
+<style>
+  .cym-ck{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:420px;margin:0 auto;background:#fff;color:#5C0A22;border-radius:18px;
+    box-shadow:0 14px 34px rgba(42,6,18,.45);padding:14px 16px;font:400 13.5px/1.45 'Agrandir','DM Sans',system-ui,sans-serif;
+    transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
+  .cym-ck.on{transform:none}
+  .cym-ck p{margin:0 0 10px}
+  .cym-ck a{color:#A3254F}
+  .cym-ck .b{display:flex;gap:8px}
+  .cym-ck button{flex:1;border:0;border-radius:999px;padding:10px 12px;font:900 14px/1 'Londrina Solid','Agrandir',system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+  .cym-ck .si{background:#5C0A22;color:#fff}
+  .cym-ck .no{background:#F9CFDB;color:#5C0A22}
+  @media (prefers-reduced-motion:reduce){.cym-ck{transition:none}}
+</style>
+<div class="cym-ck" id="cym-ck" role="dialog" aria-live="polite" aria-label="Cookies de medición">
+  <p>🍪 Usamos cookies de medición para saber qué regalos te gustan más y mejorar el calendario. ¿Nos dejas? <a href="https://campuscreaymonetiza.com/privacidad.html#cookies" target="_blank" rel="noopener">Más info</a></p>
+  <div class="b"><button type="button" class="no">Rechazar</button><button type="button" class="si">Aceptar</button></div>
+</div>
+<script>
+(function(){
+  var box = document.getElementById('cym-ck'); if (!box) return;
+  var c = null; try{ c = localStorage.getItem('cym-cookies'); }catch(e){}
+  function elegir(v){
+    try{ localStorage.setItem('cym-cookies', v); }catch(e){}
+    gtag('consent', 'update', {analytics_storage: v === 'si' ? 'granted' : 'denied'});
+    dataLayer.push({event: 'cookies_' + (v === 'si' ? 'aceptadas' : 'rechazadas')});
+    box.classList.remove('on');
+  }
+  box.querySelector('.si').addEventListener('click', function(){ elegir('si'); });
+  box.querySelector('.no').addEventListener('click', function(){ elegir('no'); });
+  // para cambiar de opinión: cualquier enlace con data-cookies vuelve a mostrar el aviso
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-cookies]'); if (a){ e.preventDefault(); box.classList.add('on'); } });
+  if (c !== 'si' && c !== 'no'){
+    // en la casita espera a que termine la intro del bosque
+    var mostrar = function(){ setTimeout(function(){ box.classList.add('on'); }, 1200); };
+    if (document.body.classList.contains('intro-on')){
+      var ob = new MutationObserver(function(){ if (!document.body.classList.contains('intro-on')){ ob.disconnect(); mostrar(); } });
+      ob.observe(document.body, {attributes:true, attributeFilter:['class']});
+    } else mostrar();
+  }
 })();
 </script>
 </body>

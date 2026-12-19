@@ -301,6 +301,27 @@ h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;lin
 .cta-campus a[data-agenda],.cta-campus a[data-cta-link]{display:inline-block;margin-top:16px;background:#F18BC4;color:#5C0A22;font-family:'Londrina Solid',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:22px;letter-spacing:.02em;border-radius:999px;padding:12px 26px 10px;text-decoration:none;box-shadow:0 4px 0 #C85C95}
 .cta-campus a[data-agenda]:active,.cta-campus a[data-cta-link]:active{transform:translateY(3px);box-shadow:0 1px 0 #C85C95}
 .cta-campus .cta-btns{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}.cta-campus a.sec{background:#fff;border:3px solid #F18BC4;padding:9px 23px 7px;box-shadow:0 4px 0 #F9CFDB}.cta-campus .cta-btns a{margin-top:16px}</style>
+<!-- MEDICIÓN (Google Tag Manager → GA4) con Modo de consentimiento v2 (avanzado).
+     Antes de que la persona elija, Google solo recibe señales SIN cookies; si acepta, GA4 usa sus cookies.
+     GTM-NGN2WSVF lo rellena armar.py (variable GTM_ID). Si está vacío, no se carga nada de Google. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var c = null; try{ c = localStorage.getItem('cym-cookies'); }catch(e){}
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage: c === 'si' ? 'granted' : 'denied', wait_for_update: 500});
+  gtag('set', 'url_passthrough', true);
+  dataLayer.push({calendario_version: 'alumnas'});
+  var id = 'GTM-NGN2WSVF';
+  if (id && id.indexOf('GTM-') === 0){
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+    document.head.appendChild(s);
+  }
+})();
+</script>
+
 </head>
 <body>
 <div class="cielo" id="cielo" aria-hidden="true"></div>
@@ -870,7 +891,7 @@ const h=location.hash.slice(1);if(ORDEN.includes(h))irA(h,true);
    PERFECT FLOW: pega aquí el link de la LANDING DE LAS HOJAS DE RUTA.
    Mientras esté vacío, el botón abre el DM de Instagram del Campus. */
 (function(){
-  const AGENDA_URL="";
+  const AGENDA_URL="https://campuscreaymonetiza.com/hoja-de-ruta/?utm_source=calendario-adviento&utm_medium=web&utm_campaign=calendario-2026&utm_content=regalo-dia-03";
   /* Versión alumnas: el armado lo cambia a true y quita el bloque de CTA. */
   const SIN_CTA=true;
   const ap=()=>{
@@ -878,6 +899,48 @@ const h=location.hash.slice(1);if(ORDEN.includes(h))irA(h,true);
     if(AGENDA_URL)document.querySelectorAll('a[data-agenda]').forEach(a=>{if(a.getAttribute('href')!==AGENDA_URL)a.href=AGENDA_URL});
   };
   ap();new MutationObserver(ap).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<style>
+  .cym-ck{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:420px;margin:0 auto;background:#fff;color:#5C0A22;border-radius:18px;
+    box-shadow:0 14px 34px rgba(42,6,18,.45);padding:14px 16px;font:400 13.5px/1.45 'Agrandir','DM Sans',system-ui,sans-serif;
+    transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
+  .cym-ck.on{transform:none}
+  .cym-ck p{margin:0 0 10px}
+  .cym-ck a{color:#A3254F}
+  .cym-ck .b{display:flex;gap:8px}
+  .cym-ck button{flex:1;border:0;border-radius:999px;padding:10px 12px;font:900 14px/1 'Londrina Solid','Agrandir',system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+  .cym-ck .si{background:#5C0A22;color:#fff}
+  .cym-ck .no{background:#F9CFDB;color:#5C0A22}
+  @media (prefers-reduced-motion:reduce){.cym-ck{transition:none}}
+</style>
+<div class="cym-ck" id="cym-ck" role="dialog" aria-live="polite" aria-label="Cookies de medición">
+  <p>🍪 Usamos cookies de medición para saber qué regalos te gustan más y mejorar el calendario. ¿Nos dejas? <a href="https://campuscreaymonetiza.com/privacidad.html#cookies" target="_blank" rel="noopener">Más info</a></p>
+  <div class="b"><button type="button" class="no">Rechazar</button><button type="button" class="si">Aceptar</button></div>
+</div>
+<script>
+(function(){
+  var box = document.getElementById('cym-ck'); if (!box) return;
+  var c = null; try{ c = localStorage.getItem('cym-cookies'); }catch(e){}
+  function elegir(v){
+    try{ localStorage.setItem('cym-cookies', v); }catch(e){}
+    gtag('consent', 'update', {analytics_storage: v === 'si' ? 'granted' : 'denied'});
+    dataLayer.push({event: 'cookies_' + (v === 'si' ? 'aceptadas' : 'rechazadas')});
+    box.classList.remove('on');
+  }
+  box.querySelector('.si').addEventListener('click', function(){ elegir('si'); });
+  box.querySelector('.no').addEventListener('click', function(){ elegir('no'); });
+  // para cambiar de opinión: cualquier enlace con data-cookies vuelve a mostrar el aviso
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-cookies]'); if (a){ e.preventDefault(); box.classList.add('on'); } });
+  if (c !== 'si' && c !== 'no'){
+    // en la casita espera a que termine la intro del bosque
+    var mostrar = function(){ setTimeout(function(){ box.classList.add('on'); }, 1200); };
+    if (document.body.classList.contains('intro-on')){
+      var ob = new MutationObserver(function(){ if (!document.body.classList.contains('intro-on')){ ob.disconnect(); mostrar(); } });
+      ob.observe(document.body, {attributes:true, attributeFilter:['class']});
+    } else mostrar();
+  }
 })();
 </script>
 </body>
