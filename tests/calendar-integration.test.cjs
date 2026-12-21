@@ -108,7 +108,7 @@ test('the student page is a separate copy, gated by the access token, without re
 });
 
 test('every inline script in the public and student calendars parses cleanly', () => {
-  for (const file of ['calendario/index.html', 'calendario/alumnas/index.html']) {
+  for (const file of ['calendario/index.html', 'calendario/alumnas/index.html', 'alumnas/index.html']) {
     const html = fs.readFileSync(file, 'utf8');
     const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
     let m, count = 0;
@@ -119,4 +119,8 @@ test('every inline script in the public and student calendars parses cleanly', (
     }
     assert.ok(count > 0, `expected inline scripts in ${file}`);
   }
+  new vm.Script(fs.readFileSync('alumnas/acceso.js', 'utf8'), { filename: 'alumnas/acceso.js' });
+  const gate = fs.readFileSync('alumnas/index.html', 'utf8');
+  assert.match(gate, /<script src="acceso\.js"><\/script>/);
+  assert.match(gate, /href="\/calendario\/"/);
 });
