@@ -106,3 +106,17 @@ test('the student page is a separate copy, gated by the access token, without re
   for (const day of ['dia-03/index.html', 'dia-13.html', 'dia-16/index.html', 'dia-17.html', 'dia-19/index.html', 'dia-24.html'])
     assert.match(fs.readFileSync('calendario/alumnas/regalos/' + day, 'utf8'), /const SIN_CTA\s*=\s*true/);
 });
+
+test('every inline script in the public and student calendars parses cleanly', () => {
+  for (const file of ['calendario/index.html', 'calendario/alumnas/index.html']) {
+    const html = fs.readFileSync(file, 'utf8');
+    const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+    let m, count = 0;
+    while ((m = re.exec(html))) {
+      if (/src\s*=/.test(m[1] || '')) continue;
+      count++;
+      new vm.Script(m[2], { filename: `${file}#script-${count}` });
+    }
+    assert.ok(count > 0, `expected inline scripts in ${file}`);
+  }
+});
