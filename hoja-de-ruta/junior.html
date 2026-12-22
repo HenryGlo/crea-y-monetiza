@@ -81,6 +81,20 @@ p{margin:0}
 .sound{position:absolute;top:clamp(10px,2vw,18px);left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;background:var(--lima);color:var(--vino);font:700 clamp(.8rem,.7rem + .3vw,.95rem)/1 var(--body);padding:.7em 1.1em;border-radius:999px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.2);z-index:2}
 .bar i{display:block;height:100%;width:0;background:var(--rosa)}
+.bar.seek{height:10px;touch-action:none}
+.bar.seek::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-16px}
+.bar.seek i{position:relative;pointer-events:none}
+.player.seekable .bar.seek{cursor:pointer}
+.ctrl{position:absolute;left:12px;bottom:18px;z-index:5;display:none;align-items:center;gap:8px}
+.player.seekable .ctrl{display:flex}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,2,6,.62);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .12s,background .12s}
+.ctrl button:hover{background:rgba(20,2,6,.82)}
+.ctrl button:active{transform:scale(.92)}
+.ctrl button:focus-visible{outline:3px solid #F4F978;outline-offset:2px}
+.ctrl svg{width:22px;height:22px}
+.ctrl .t{background:rgba(20,2,6,.62);color:#fff;font-weight:600;font-size:13px;border-radius:99px;padding:5px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:600px){.ctrl{left:8px;bottom:14px;gap:6px}.ctrl button{width:40px;height:40px}.ctrl svg{width:20px;height:20px}.ctrl .t{font-size:12px;padding:4px 8px}}
+.player.seekable .bar.seek i::after{content:"";position:absolute;right:-9px;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .player .now{position:absolute;inset:0;display:none;place-items:center;font-size:.95rem;color:var(--rosa-soft);z-index:1}
 .player.playing .play,.player.playing .velo{display:none}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;z-index:1}
@@ -424,14 +438,14 @@ footer .logo{height:26px}
           <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>
         </button>
         <video id="video" playsinline preload="metadata" poster="assets/preview-junior.jpg" src="assets/video-junior.mp4"></video>
-        <div class="bar"><i id="barra"></i></div>
+        <div class="ctrl" id="ctrl"><button type="button" data-salto="-10" aria-label="Atrasar 10 segundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><text x="12" y="15.5" fill="currentColor" stroke="none" font-size="8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">10</text></svg></button><button type="button" data-pp aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor"><rect class="pa" x="6" y="5" width="4" height="14" rx="1"/><rect class="pa" x="14" y="5" width="4" height="14" rx="1"/><path class="pl" d="M7 4.5l12 7.5-12 7.5z" style="display:none"/></svg></button><button type="button" data-salto="10" aria-label="Adelantar 10 segundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><text x="12" y="15.5" fill="currentColor" stroke="none" font-size="8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">10</text></svg></button><span class="t" id="ctrlT">0:00</span></div><div class="bar seek" id="seek" role="slider" tabindex="0" aria-label="Adelantar o retroceder el video"><i id="barra"></i></div>
       </div>
       <img class="st s2 b" src="assets/star-rosa.webp" alt="">
       <button class="key tarde" id="llave" type="button" data-agendar aria-label="Agenda tu llamada"><img src="assets/tecla-agendar.webp" alt="Clic para agendar" width="560" height="479"></button>
       <div class="reloj" id="reloj" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="relojA" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="relojT">0:30</b></div>
     </div>
-    <p class="hint espera" id="hint">Al finalizar el video podrás agendar tu llamada de admisión.</p>
-    <ol class="ruta-video" aria-label="Pasos"><li class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><small>Nivel 1</small>Mira el video para desbloquear tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Nivel 2</small>Agenda tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><small>Nivel 3</small>Inicia tu proceso de admisión</li></ol></li>
+    <p class="hint espera" id="hint" hidden></p>
+    <ol class="ruta-video" aria-label="Pasos"><li class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><small>Nivel 1</small>Mira el video y encuentra la palabra clave</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Nivel 2</small>Agenda tu llamada</li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><small>Nivel 3</small>Inicia tu proceso de admisión</li></ol></li>
   </div>
 </header>
 
@@ -739,9 +753,37 @@ function medir(s,tot){try{ if(!tot)return; s=Math.floor(s); var p=s/tot*100;
     if(left<=DESBLOQUEO){ mostrar(); return; }
     if(left<=VENTANA){ reloj.classList.add('on'); marco.classList.add('fin'); relojT.textContent='0:'+('0'+Math.ceil(left)).slice(-2); relojA.style.strokeDashoffset=String(100*(1-left/VENTANA)); }
   }
-  function mostrar(silencio){ if(!resto.hidden) return; if(silencio!==true) ev('reveal'); reloj.classList.remove('on'); llave.classList.add('on'); marco.classList.add('fin'); resto.hidden=false; resto.classList.add('in'); hint.classList.remove('espera'); hint.textContent='Sigue bajando cuando quieras.'; marca(2); }
-  document.getElementById('play').addEventListener('click',function(){ ev('video_play'); player.classList.add('playing'); video.play(); });
+  function mostrar(silencio){ if(!resto.hidden) return; if(silencio!==true) ev('reveal'); reloj.classList.remove('on'); llave.classList.add('on'); marco.classList.add('fin'); resto.hidden=false; resto.classList.add('in'); hint.classList.remove('espera'); marca(2); }
+  document.getElementById('play').addEventListener('click',function(){ ev('video_play'); player.classList.add('playing','seekable'); mostrar(); video.play(); });
   video.addEventListener('click',function(){ video.paused ? video.play() : video.pause(); });
+  function cur(){ return video.currentTime || 0; }
+  function activarBarra(el,getDur,setT){
+    var down=false;
+    function pos(e){ var r=el.getBoundingClientRect(); var x=(e.touches?e.touches[0].clientX:e.clientX); return Math.max(0,Math.min(1,(x-r.left)/r.width)); }
+    function go(e){ if(!el.closest('.player').classList.contains('seekable')) return; var d=getDur(); if(!d) return; setT(pos(e)*d); }
+    el.addEventListener('pointerdown',function(e){ e.stopPropagation(); if(!el.closest('.player').classList.contains('seekable')) return; down=true; try{el.setPointerCapture(e.pointerId);}catch(_){} go(e); });
+    el.addEventListener('pointermove',function(e){ if(down) go(e); });
+    el.addEventListener('pointerup',function(){ if(down){ down=false; ev('video_adelantar'); } });
+    el.addEventListener('click',function(e){ e.stopPropagation(); });
+    el.addEventListener('keydown',function(e){ var d=getDur(); if(!d) return; if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); setT(Math.max(0,Math.min(d,cur()+(e.key==='ArrowRight'?10:-10)))); ev('video_adelantar'); } });
+  }
+  activarBarra(document.getElementById('seek'),function(){ return video.duration; },function(s){
+    video.currentTime=s; if(video.duration) barra.style.width=Math.min(100,s/video.duration*100)+'%';
+    if(video.paused) video.play().catch(function(){});
+  });
+  function controles(getDur,setT,isPlaying,toggle){
+    var box=document.getElementById('ctrl'), tt=document.getElementById('ctrlT'), pp=box.querySelector('[data-pp]');
+    function f(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+    function upd(){ var d=getDur(); tt.textContent=f(cur())+' / '+f(d); var on=isPlaying(); pp.querySelector('.pl').style.display=on?'none':''; pp.querySelectorAll('.pa').forEach(function(r){ r.style.display=on?'':'none'; }); pp.setAttribute('aria-label',on?'Pausar':'Reproducir'); }
+    box.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest('button'); if(!b) return; var d=getDur(); if(!d) return;
+      if(b.hasAttribute('data-pp')) toggle(); else { setT(Math.max(0,Math.min(d-0.5,cur()+(+b.dataset.salto)))); ev('video_adelantar'); }
+      upd(); });
+    setInterval(upd,300); upd();
+  }
+  controles(function(){ return video.duration; },
+    function(s){ video.currentTime=s; if(video.duration){ barra.style.width=Math.min(100,s/video.duration*100)+'%'; medir(s,video.duration); } },
+    function(){ return !video.paused; },
+    function(){ video.paused ? video.play().catch(function(){}) : video.pause(); });
   video.addEventListener('timeupdate',function(){
     if(!video.duration) return;
     barra.style.width=Math.min(100,video.currentTime/video.duration*100)+'%';
